@@ -8,6 +8,7 @@ These tests pin the check that replaces that with one clear message.
 from __future__ import annotations
 
 import subprocess
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -168,6 +169,12 @@ def broken_x11(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("XDG_SESSION_TYPE", "x11")
     monkeypatch.setattr(displaycheck.ctypes.util, "find_library", lambda name: None)
     monkeypatch.setattr(displaycheck, "notify", lambda message: True)
+    # `check_display` only looks at Linux, and its default platform is the real one. Without this a
+    # Mac skips the check, drops the offscreen setting above, and really starts Qt: the first macOS
+    # run of the desktop-platforms workflow hung here, in the event loop, for 30 minutes.
+    monkeypatch.setattr(
+        displaycheck, "check_display", partial(displaycheck.check_display, platform="linux")
+    )
 
 
 def test_the_window_refuses_to_start_and_says_what_to_install(
