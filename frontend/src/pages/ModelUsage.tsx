@@ -42,7 +42,7 @@ export function ModelUsage() {
             <input
               value={modelId}
               onChange={(e) => setModelId(e.target.value)}
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-slate-100 focus:border-accent-a focus:outline-none"
+              className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-slate-100 focus:border-accent-a"
             />
           </label>
           <label className="flex flex-col gap-1 text-sm">
@@ -50,7 +50,7 @@ export function ModelUsage() {
             <input
               value={application}
               onChange={(e) => setApplication(e.target.value)}
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-slate-100 focus:border-accent-a focus:outline-none"
+              className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-slate-100 focus:border-accent-a"
             />
           </label>
           <button

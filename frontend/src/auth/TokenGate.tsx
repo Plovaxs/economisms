@@ -69,7 +69,7 @@ export function TokenGate({ children }: TokenGateProps) {
             onChange={(event) => setDraft(event.target.value)}
             placeholder="Bearer token"
             autoFocus
-            className="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-accent-a focus:outline-none"
+            className="rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-accent-a"
           />
           <button
             type="submit"

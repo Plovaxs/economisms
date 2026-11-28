@@ -295,19 +295,25 @@ export function onAccent(t: ThemeDef): Rgb {
   return candidates.reduce((best, c) => (worst(c) > worst(best) ? c : best));
 }
 
-/** A colour-vision-safe categorical palette (Okabe and Ito), lightness-adjusted for the scheme. */
+/** A colour-vision-safe categorical palette: four of the Okabe and Ito (2008) picks (sky blue or
+ * blue, orange, bluish green, reddish purple), each moved the least amount that keeps all four
+ * apart. Held by `vision.test.ts`: at least 8 (they are 10) OKLab units apart under simulated
+ * protanopia, deuteranopia and tritanopia, at least 15 for normal vision, and at least 3:1 against
+ * every surface a chart is drawn on in every theme of the scheme. The unmodified Okabe-Ito picks
+ * as lightened for this app earlier did not meet that: the dark set was 3.3 apart under tritanopia
+ * and 2.9:1 on one surface, the light set 5.2 apart. */
 export const CVD_SAFE: Record<Scheme, readonly Rgb[]> = {
   dark: [
-    [86, 180, 233],
-    [230, 159, 0],
-    [0, 188, 140],
-    [204, 121, 167],
+    [65, 208, 254],
+    [231, 158, 19],
+    [24, 189, 137],
+    [193, 132, 204],
   ],
   light: [
     [0, 114, 178],
-    [190, 85, 0],
-    [0, 115, 85],
-    [150, 40, 115],
+    [194, 91, 10],
+    [19, 92, 57],
+    [159, 49, 120],
   ],
 };
 

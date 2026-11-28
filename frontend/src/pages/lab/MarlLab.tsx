@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { GlassCard } from "../../components/GlassCard";
+import { HatchPattern } from "../../components/HatchPattern";
+import { hatchUrl } from "../../components/hatch";
 import { NumberField } from "../../components/NumberField";
 import { PageHeader } from "../../components/PageHeader";
 import { RunJobPanel } from "../../components/RunJobPanel";
@@ -72,8 +74,11 @@ export function MarlLab() {
                 <YAxis stroke={chart.axis} fontSize={12} />
                 <Tooltip contentStyle={{ background: chart.tooltipBackground, border: `1px solid ${chart.tooltipBorder}`, color: chart.ink }} />
                 <Legend />
+                <defs>
+                  <HatchPattern id="marl-hatch" colour={chart.series[0]} />
+                </defs>
                 <Bar dataKey="single-agent" fill={chart.series[3]} radius={[6, 6, 0, 0]} />
-                <Bar dataKey="co-learning" fill={chart.series[0]} radius={[6, 6, 0, 0]} />
+                <Bar dataKey="co-learning" fill={hatchUrl("marl-hatch")} stroke={chart.series[0]} strokeWidth={1.5} radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </GlassCard>

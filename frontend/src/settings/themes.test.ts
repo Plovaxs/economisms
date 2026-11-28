@@ -60,6 +60,12 @@ describe.each(THEMES.map((t) => [t.id, t] as const))("theme %s", (_id, theme) =>
     }
   });
 
+  it.each(Object.entries(surfaces))("draws the focus ring (accent-c) at 3:1 or better on the %s surface", (_n, surface) => {
+    // tokens.css draws every keyboard focus ring as 2px of accent-c, outside the control, so it sits on
+    // whatever surface surrounds the control: WCAG 1.4.11 (and the intent of 2.4.7) asks for 3:1.
+    expect(contrastRatio(theme.accents[2], surface)).toBeGreaterThanOrEqual(3);
+  });
+
   it.each(Object.entries(transient))("reads at 4.5:1 or better on a %s surface, from the brightest stop to slate-200", (_n, surface) => {
     for (const stop of [50, 100, 200]) {
       expect(contrastRatio(scale[stop], surface), `slate-${stop}`).toBeGreaterThanOrEqual(4.5);

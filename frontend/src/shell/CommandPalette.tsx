@@ -89,7 +89,7 @@ export function CommandPalette({ open, onClose, commands }: Props) {
               run(results[active]);
             }
           }}
-          className="w-full border-b border-white/10 bg-transparent px-5 py-4 text-base text-slate-50 placeholder:text-slate-400 focus:outline-none"
+          className="w-full border-b border-white/10 bg-transparent px-5 py-4 text-base text-slate-50 placeholder:text-slate-400 focus-visible:-outline-offset-2"
         />
         <ul id={listId} role="listbox" aria-label="Results" className="max-h-[50vh] overflow-y-auto p-2">
           {results.map((c, index) => (

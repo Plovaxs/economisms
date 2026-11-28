@@ -199,7 +199,7 @@ export function Atlas() {
                   role="button"
                   aria-pressed={on}
                   aria-label={`${p.node.label}, ${p.node.kind}`}
-                  className="cursor-pointer outline-none focus-visible:[&>*]:stroke-cyan-200"
+                  className="cursor-pointer outline-none [&:focus-visible>*:not(text)]:stroke-accent-c [&:focus-visible>*:not(text)]:stroke-[3]"
                   onClick={() => setSelected(p.node.id)}
                   onFocus={() => setHover(p.node.id)}
                   onBlur={() => setHover(null)}

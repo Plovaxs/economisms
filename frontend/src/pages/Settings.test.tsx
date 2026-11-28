@@ -32,6 +32,36 @@ describe("the Settings page", () => {
     expect(within(group).getByRole("radio", { name: /Aurora/ })).toHaveAttribute("aria-checked", "true");
   });
 
+  it("is ONE tab stop, on the selected theme, as a radio group should be", () => {
+    setup();
+    const radios = within(screen.getByRole("radiogroup", { name: "Theme" })).getAllByRole("radio");
+    const stops = radios.filter((r) => (r as HTMLElement).tabIndex >= 0);
+    expect(stops).toHaveLength(1);
+    expect(stops[0]).toHaveAccessibleName(/Aurora/);
+  });
+
+  it("moves and selects a theme with the arrow keys, wrapping, and honours Home and End", () => {
+    setup();
+    const group = screen.getByRole("radiogroup", { name: "Theme" });
+    const radios = () => within(group).getAllByRole("radio");
+    const checked = () => radios().findIndex((r) => r.getAttribute("aria-checked") === "true");
+    const at = THEMES.findIndex((t) => t.id === "aurora") + 1; // the system option is first
+    expect(checked()).toBe(at);
+    fireEvent.keyDown(radios()[at], { key: "ArrowRight" });
+    expect(checked()).toBe(at + 1);
+    expect(document.activeElement).toBe(radios()[at + 1]);
+    expect(root().getAttribute("data-theme")).toBe(THEMES[at].id); // the theme after Aurora
+    fireEvent.keyDown(radios()[at + 1], { key: "ArrowLeft" });
+    expect(checked()).toBe(at);
+    fireEvent.keyDown(radios()[at], { key: "End" });
+    expect(checked()).toBe(THEMES.length);
+    fireEvent.keyDown(radios()[THEMES.length], { key: "ArrowDown" });
+    expect(checked()).toBe(0); // wrapped round to the system option
+    expect(document.activeElement).toBe(radios()[0]);
+    fireEvent.keyDown(radios()[0], { key: "ArrowUp" });
+    expect(checked()).toBe(THEMES.length);
+  });
+
   it("applies a theme at once, marks it selected and saves it", () => {
     setup();
     fireEvent.click(screen.getByRole("radio", { name: /Gruvbox/ }));

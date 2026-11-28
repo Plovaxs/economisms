@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { Field, Segmented, Switch } from "../components/controls";
 import { GlassCard } from "../components/GlassCard";
+import { useRadioGroup } from "../components/useRadioGroup";
 import { PageHeader } from "../components/PageHeader";
 import { StatusBadge } from "../components/StatusBadge";
 import {
@@ -42,13 +43,30 @@ function Section({ title, description, children }: { title: string; description?
   );
 }
 
-function ThemeCard({ theme, selected, onSelect }: { theme: ThemeDef; selected: boolean; onSelect: () => void }) {
+type RadioProps = Pick<ReturnType<typeof useRadioGroup>, "ref" | "tabIndex" | "onKeyDown">;
+
+function ThemeCard({
+  theme,
+  selected,
+  onSelect,
+  group,
+  index,
+}: {
+  theme: ThemeDef;
+  selected: boolean;
+  onSelect: () => void;
+  group: RadioProps;
+  index: number;
+}) {
   return (
     <button
+      ref={group.ref(index)}
       type="button"
       role="radio"
       aria-checked={selected}
+      tabIndex={group.tabIndex(index)}
       onClick={onSelect}
+      onKeyDown={(e) => group.onKeyDown(e, index)}
       className={`flex flex-col gap-2 rounded-xl border p-3 text-left transition-colors ${
         selected ? "border-accent-a bg-accent-a/10 ring-1 ring-inset ring-accent-a/60" : "border-white/10 bg-white/5 hover:bg-white/10"
       }`}
@@ -87,6 +105,9 @@ export function Settings() {
   const [message, setMessage] = useState<{ tone: "good" | "bad"; text: string } | null>(null);
   const set = <K extends keyof SettingsShape>(key: K) => (value: SettingsShape[K]) => update({ [key]: value } as Partial<SettingsShape>);
   const systemName = themeById(systemTheme(environment.prefersDark)).name;
+  // One radio group of thirteen: the system option, then every theme. One tab stop; arrows move it.
+  const themeChoices = ["system", ...THEMES.map((t) => t.id)];
+  const themeGroup = useRadioGroup(themeChoices.length, themeChoices.indexOf(settings.theme), (i) => update({ theme: themeChoices[i] }));
 
   return (
     <div className="flex flex-col gap-6">
@@ -106,10 +127,13 @@ export function Settings() {
       <Section title="Theme" description="Palettes in the spirit of the omarchy and Hyprland rices. Every one is checked in the tests to WCAG contrast.">
         <div role="radiogroup" aria-label="Theme" className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
           <button
+            ref={themeGroup.ref(0)}
             type="button"
             role="radio"
             aria-checked={settings.theme === "system"}
+            tabIndex={themeGroup.tabIndex(0)}
             onClick={() => update({ theme: "system" })}
+            onKeyDown={(e) => themeGroup.onKeyDown(e, 0)}
             className={`flex flex-col justify-center gap-1 rounded-xl border p-3 text-left ${
               settings.theme === "system" ? "border-accent-a bg-accent-a/10 ring-1 ring-inset ring-accent-a/60" : "border-white/10 bg-white/5 hover:bg-white/10"
             }`}
@@ -117,8 +141,8 @@ export function Settings() {
             <span className="text-sm font-medium text-slate-100">Follow the system</span>
             <span className={`text-xs ${settings.theme === "system" ? "text-slate-100" : "text-slate-400"}`}>Now: {systemName}</span>
           </button>
-          {THEMES.map((t) => (
-            <ThemeCard key={t.id} theme={t} selected={settings.theme === t.id} onSelect={() => update({ theme: t.id })} />
+          {THEMES.map((t, i) => (
+            <ThemeCard key={t.id} theme={t} selected={settings.theme === t.id} onSelect={() => update({ theme: t.id })} group={themeGroup} index={i + 1} />
           ))}
         </div>
       </Section>

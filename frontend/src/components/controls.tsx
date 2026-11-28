@@ -1,5 +1,7 @@
-import { useId, useRef } from "react";
-import type { KeyboardEvent, ReactNode } from "react";
+import { useId } from "react";
+import type { ReactNode } from "react";
+
+import { useRadioGroup } from "./useRadioGroup";
 
 // The few form controls the settings use, built to the WAI-ARIA patterns they are named after:
 // a radio group (one tab stop, arrows move and select) and a switch.
@@ -13,27 +15,11 @@ interface SegmentedProps<T extends string | number> {
 
 export function Segmented<T extends string | number>({ label, value, options, onChange }: SegmentedProps<T>) {
   const id = useId();
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const move = (from: number, step: number) => {
-    const next = (from + step + options.length) % options.length;
-    onChange(options[next].value);
-    refs.current[next]?.focus();
-  };
-  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      event.preventDefault();
-      move(index, 1);
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      event.preventDefault();
-      move(index, -1);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      move(0, 0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      move(options.length - 1, 0);
-    }
-  };
+  const group = useRadioGroup(
+    options.length,
+    options.findIndex((o) => o.value === value),
+    (index) => onChange(options[index].value),
+  );
   return (
     <div role="radiogroup" aria-labelledby={id} className="flex flex-col gap-2">
       <span id={id} className="text-sm font-medium text-slate-200">
@@ -45,16 +31,14 @@ export function Segmented<T extends string | number>({ label, value, options, on
           return (
             <button
               key={String(o.value)}
-              ref={(el) => {
-                refs.current[index] = el;
-              }}
+              ref={group.ref(index)}
               type="button"
               role="radio"
               aria-checked={on}
-              tabIndex={on ? 0 : -1}
+              tabIndex={group.tabIndex(index)}
               title={o.hint}
               onClick={() => onChange(o.value)}
-              onKeyDown={(e) => onKeyDown(e, index)}
+              onKeyDown={(e) => group.onKeyDown(e, index)}
               className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
                 on
                   ? "border-accent-a bg-accent-a/10 text-slate-50 ring-1 ring-inset ring-accent-a/60"
