@@ -12,6 +12,7 @@ import json
 import os
 import sqlite3
 import stat
+import sys
 import time
 import types
 from collections.abc import Callable
@@ -37,6 +38,15 @@ from prometheus.desktop.session import (
 )
 from prometheus.jobs.store import ERROR_CODES, JobError, QueuePolicy
 from prometheus.orchestration.recipes import RUNNERS, default_recipe
+
+# These tests submit a job to the real queue and run it in the real isolated worker, which needs
+# Linux (parent-death signalling, resource limits). On any other platform `LocalSession` has no
+# worker and says so (`test_a_platform_without_the_isolated_worker_says_so_instead_of_pretending`),
+# so a test that waits for a job to run could only fail, slowly (each waits 90 s). Found on macOS.
+needs_worker = pytest.mark.skipif(
+    sys.platform != "linux",
+    reason="the isolated job worker needs Linux; elsewhere jobs are unavailable by design",
+)
 
 
 def small_inflationcast() -> dict[str, Any]:
@@ -171,6 +181,7 @@ def test_a_recipe_beyond_the_resource_limits_is_rejected_before_it_is_queued(
 # ------------------------------------------------------------------ a whole job, for real
 
 
+@needs_worker
 def test_a_job_runs_in_a_child_process_and_its_verified_result_is_readable(
     session: LocalSession,
 ) -> None:
@@ -197,6 +208,7 @@ def test_a_job_runs_in_a_child_process_and_its_verified_result_is_readable(
     assert child_pids() == [], "the child process is gone when the job is"
 
 
+@needs_worker
 def test_a_finished_job_survives_closing_and_reopening_the_session(tmp_path: Path) -> None:
     first = LocalSession(tmp_path / "state")
     job = first.submit("inflationcast", small_inflationcast())
@@ -207,6 +219,7 @@ def test_a_finished_job_survives_closing_and_reopening_the_session(tmp_path: Pat
     assert second.audit_head() == first.audit_head()
 
 
+@needs_worker
 def test_an_empty_queue_returns_nothing_to_do(session: LocalSession) -> None:
     assert session.work_once() is None
 
@@ -218,6 +231,7 @@ def test_jobs_are_listed_newest_first_and_bounded(session: LocalSession) -> None
     assert [job.job_id for job in session.jobs(limit=2)] == ids[::-1][:2]
 
 
+@needs_worker
 def test_cancelling_a_queued_job_is_immediate_and_it_never_runs(session: LocalSession) -> None:
     job = session.submit("inflationcast", small_inflationcast())
     assert session.cancel(job.job_id).status == "cancelled"
@@ -227,6 +241,7 @@ def test_cancelling_a_queued_job_is_immediate_and_it_never_runs(session: LocalSe
     assert session.cancel(job.job_id).status == "cancelled", "cancelling twice is harmless"
 
 
+@needs_worker
 def test_a_job_that_runs_out_of_time_is_recorded_as_timed_out(session: LocalSession) -> None:
     job = session.submit("rl_hedge", slow_rl_hedge(), timeout_seconds=1.0)
     finished = session.work_once()
@@ -250,6 +265,7 @@ def test_an_unknown_job_id_is_reported(session: LocalSession) -> None:
 # ------------------------------------------------------------------ results are verified on read
 
 
+@needs_worker
 def test_a_result_edited_after_the_fact_is_refused_not_displayed(session: LocalSession) -> None:
     job = session.submit("inflationcast", small_inflationcast())
     finished = session.work_once()
@@ -264,6 +280,7 @@ def test_a_result_edited_after_the_fact_is_refused_not_displayed(session: LocalS
         session.result(job.job_id)
 
 
+@needs_worker
 def test_a_missing_result_file_is_reported_not_raised_raw(session: LocalSession) -> None:
     job = session.submit("inflationcast", small_inflationcast())
     finished = session.work_once()
@@ -275,6 +292,7 @@ def test_a_missing_result_file_is_reported_not_raised_raw(session: LocalSession)
         session.result(job.job_id)
 
 
+@needs_worker
 def test_a_result_belonging_to_another_job_is_not_shown_as_this_ones(
     session: LocalSession,
 ) -> None:
@@ -297,6 +315,7 @@ def test_a_result_belonging_to_another_job_is_not_shown_as_this_ones(
         session.result(second.job_id)
 
 
+@needs_worker
 def test_exporting_a_result_writes_a_verified_copy_and_never_overwrites(
     session: LocalSession, tmp_path: Path
 ) -> None:
@@ -318,6 +337,7 @@ def test_exporting_a_result_writes_a_verified_copy_and_never_overwrites(
 # ------------------------------------------------------------------ presenting a job
 
 
+@needs_worker
 def test_a_summary_stops_the_clock_for_a_finished_job_and_runs_it_for_a_live_one(
     session: LocalSession,
 ) -> None:
@@ -363,6 +383,7 @@ def test_thread_pools_default_to_one_but_never_override_the_user() -> None:
 # ------------------------------------------------------------------ the worker thread
 
 
+@needs_worker
 def test_the_loop_works_through_the_queue_while_the_caller_is_free(session: LocalSession) -> None:
     loop = WorkerLoop(session)
     loop.start()
@@ -413,6 +434,7 @@ def test_a_platform_that_can_never_work_ends_the_loop_with_the_reason(
     assert loop.last_error == "needs Linux"
 
 
+@needs_worker
 def test_stopping_cancels_the_running_job_and_leaves_no_process_behind(
     session: LocalSession,
 ) -> None:
