@@ -13,11 +13,9 @@ from __future__ import annotations
 import io
 import json
 import math
-import os
 import subprocess
 import sys
 import time
-from pathlib import Path
 from typing import Any
 
 import pytest
@@ -29,6 +27,7 @@ from prometheus.desktop import compute_child, explorers
 from prometheus.desktop.explorer_runner import ExplorerError, ExplorerTask, run_explorer
 from prometheus.desktop.explorers import EXPLORERS, compute, defaults, explorer, validate
 from prometheus.desktop.results import analyze_payload
+from tests.unit import desktop_ui_support as support
 
 NAMES = [e.name for e in EXPLORERS]
 
@@ -43,18 +42,7 @@ def params_for(name: str, **changes: Any) -> dict[str, Any]:
 
 
 def child_processes() -> list[int]:
-    found = []
-    for entry in Path("/proc").iterdir():
-        if not entry.name.isdigit():
-            continue
-        try:
-            parent = int((entry / "stat").read_text().rsplit(")", 1)[1].split()[1])
-            command = (entry / "cmdline").read_bytes()
-        except (OSError, ValueError, IndexError):
-            continue
-        if parent == os.getpid() and b"prometheus.desktop.compute_child" in command:
-            found.append(int(entry.name))
-    return found
+    return support.child_processes(b"prometheus.desktop.compute_child")
 
 
 # ------------------------------------------------------------------ the registry
@@ -478,6 +466,9 @@ def test_a_task_can_be_cancelled() -> None:
     assert task.error == "cancelled" and child_processes() == []
 
 
+@support.linux_only(
+    "the child's resource limits are applied only on Linux (compute_child._limit_resources)"
+)
 def test_the_childs_cpu_limit_is_a_backstop_not_the_wall_limit() -> None:
     """Run in a subprocess: applying an rlimit to the test process itself would be reckless."""
     code = (

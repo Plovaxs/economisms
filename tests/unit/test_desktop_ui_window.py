@@ -9,7 +9,7 @@ only the operating system's file dialogs and the "really close?" question.
 from __future__ import annotations
 
 import json
-import os
+import sys
 import types
 from pathlib import Path
 from typing import Any
@@ -67,18 +67,7 @@ _FINDINGS = len(findings_module.load().findings)  # derived, so adding a finding
 
 
 def child_pids() -> list[int]:
-    found = []
-    for entry in Path("/proc").iterdir():
-        if not entry.name.isdigit():
-            continue
-        try:
-            parent = int((entry / "stat").read_text().rsplit(")", 1)[1].split()[1])
-            command = (entry / "cmdline").read_bytes()
-        except (OSError, ValueError, IndexError):
-            continue
-        if parent == os.getpid() and b"prometheus.jobs.child" in command:
-            found.append(int(entry.name))
-    return found
+    return support.child_processes(b"prometheus.jobs.child")
 
 
 def wait(window: MainWindow, until: Any, *, timeout: float = 90.0) -> bool:
@@ -138,7 +127,10 @@ def test_the_status_bar_is_idle_until_a_job_runs(window: MainWindow) -> None:
     window.tick()
     assert window.job_label.text() == "No job running"
     assert window.job_progress.isHidden() and window.job_cancel.isHidden()
-    assert window.worker_error.text() == ""
+    if sys.platform == "linux":
+        assert window.worker_error.text() == ""
+    else:  # no worker here: the window says so, in the place a worker error would be shown
+        assert "needs Linux" in window.worker_error.text()
 
 
 def test_every_interactive_widget_has_an_accessible_name_and_can_take_focus(
@@ -185,6 +177,7 @@ def test_every_interactive_widget_has_an_accessible_name_and_can_take_focus(
 # ------------------------------------------------------------------ a lab, end to end
 
 
+@support.needs_worker
 def test_a_lab_runs_for_real_and_its_result_is_shown_verified(window: MainWindow) -> None:
     job_id = run_small_inflationcast(window)
     labs = window.labs
@@ -206,6 +199,7 @@ def test_a_lab_runs_for_real_and_its_result_is_shown_verified(window: MainWindow
     assert child_pids() == []
 
 
+@support.needs_worker
 def test_the_overview_and_history_follow_the_job(window: MainWindow) -> None:
     job_id = run_small_inflationcast(window)
     window.show_page("history")
@@ -262,6 +256,7 @@ def test_each_labs_form_is_judged_and_admitted_from_its_defaults(window: MainWin
         assert window.labs.validate_now() is True, (kind, window.labs.admission.text())
 
 
+@support.needs_worker
 def test_cancelling_a_running_job_stops_it_and_leaves_no_process(window: MainWindow) -> None:
     window.show_page("labs")
     window.labs.select_kind("rl_hedge")
@@ -283,6 +278,7 @@ def test_cancelling_a_running_job_stops_it_and_leaves_no_process(window: MainWin
     assert wait(window, lambda: window.job_label.text() == "No job running")
 
 
+@support.needs_worker
 def test_the_status_bar_can_cancel_the_running_job_too(window: MainWindow) -> None:
     window.show_page("labs")
     window.labs.select_kind("rl_hedge")
@@ -294,6 +290,7 @@ def test_the_status_bar_can_cancel_the_running_job_too(window: MainWindow) -> No
     assert wait(window, lambda: window.session.get(job_id).status == "cancelled", timeout=30)
 
 
+@support.needs_worker
 def test_a_past_jobs_settings_come_back_into_the_form_and_the_result_can_be_exported(
     window: MainWindow, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -317,6 +314,7 @@ def test_a_past_jobs_settings_come_back_into_the_form_and_the_result_can_be_expo
     assert window.history.audit_text.text().startswith("✓  Exported")
 
 
+@support.needs_worker
 def test_the_audit_chain_can_be_verified_from_the_history(window: MainWindow) -> None:
     run_small_inflationcast(window)
     window.show_page("history")
@@ -327,6 +325,7 @@ def test_the_audit_chain_can_be_verified_from_the_history(window: MainWindow) ->
     )
 
 
+@support.needs_worker
 def test_a_finished_job_can_be_reopened_from_the_history_row(window: MainWindow) -> None:
     job_id = run_small_inflationcast(window)
     window.labs.result.clear()
@@ -570,7 +569,8 @@ def test_the_storage_card_says_where_the_work_is_kept(window: MainWindow) -> Non
     ][0]
     cells = {table.cell(r, 0): table.cell(r, 1) for r in range(table.rowCount())}
     assert cells["State directory"] == str(window.session.root)
-    assert cells["Isolated job worker"] == "available" and cells["Jobs"] == "none yet"
+    expected_worker = "available" if sys.platform == "linux" else "needs Linux"
+    assert cells["Isolated job worker"] == expected_worker and cells["Jobs"] == "none yet"
 
 
 def test_the_overview_leads_with_the_standing_and_offers_the_next_steps(window: MainWindow) -> None:
@@ -591,6 +591,7 @@ def test_the_overview_leads_with_the_standing_and_offers_the_next_steps(window: 
 # ------------------------------------------------------------------ closing
 
 
+@support.needs_worker
 def test_closing_with_a_job_running_asks_first_and_cancels_it_on_yes(
     qapp: Any, ui_session: Any, theme_dark: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -819,7 +820,9 @@ def test_about_states_the_version_the_gate_and_the_disclaimer_as_plain_text(
 
     monkeypatch.setattr(QMessageBox, "exec", capture)
     window.action_about.trigger()
-    assert shown["title"] == "About ECONOSIM" and shown["format"] == Qt.TextFormat.PlainText
+    if sys.platform != "darwin":  # Qt: macOS ignores a QMessageBox's window title
+        assert shown["title"] == "About ECONOSIM"
+    assert shown["format"] == Qt.TextFormat.PlainText
     for expected in (
         health.app_version(),
         "NO-GO",
@@ -968,6 +971,7 @@ def test_a_log_that_cannot_be_written_does_not_make_things_worse(
     assert told and "still reported" in told[0] and "still reported" in capsys.readouterr().err
 
 
+@support.needs_worker
 def test_the_window_shows_a_logged_error_and_keeps_showing_it(window: MainWindow) -> None:
     window.errorLogged.emit("An internal error was logged to errors.log: ValueError: x")
     support.settle()
@@ -1011,6 +1015,7 @@ def test_a_short_window_drops_the_explanatory_text_and_a_tall_one_brings_it_back
     assert not window.labs.subheading.isHidden() and not window.labs.kind_summary.isHidden()
 
 
+@support.needs_worker
 def test_at_the_smallest_size_no_button_of_the_lab_page_is_clipped(window: MainWindow) -> None:
     from prometheus.desktop.ui.main_window import MINIMUM_SIZE
 

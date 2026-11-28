@@ -10,12 +10,15 @@ the Windows leg of that workflow can run it.
 
 from __future__ import annotations
 
+import subprocess
 import sys
+import time
 
 import pytest
 
 from prometheus import cli
 from prometheus.desktop import displaycheck
+from tests.unit import desktop_ui_support as support
 
 
 def test_windows_is_refused_and_the_message_says_what_to_do() -> None:
@@ -56,3 +59,26 @@ def test_a_supported_platform_reaches_the_desktop_module(monkeypatch: pytest.Mon
     monkeypatch.setattr(sys, "platform", "linux")
     assert cli.main(["desktop", "--check"]) == 0
     assert called == [["--check"]]
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="needs /bin/ps")
+def test_children_are_found_through_ps_where_there_is_no_proc(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """macOS has no /proc: the desktop tests count worker children through `ps` there. Exercised on
+    every platform that has `ps` by pretending /proc is absent."""
+    monkeypatch.setattr(support.Path, "is_dir", lambda self: False)
+    child = subprocess.Popen(  # noqa: S603 - fixed argv, this interpreter
+        [sys.executable, "-c", "import time; time.sleep(60)  # econosim-marker-7f3a"]
+    )
+    try:
+        deadline = time.monotonic() + 10
+        found: list[int] = []
+        while time.monotonic() < deadline and child.pid not in found:
+            found = support.child_processes(b"econosim-marker-7f3a")
+            time.sleep(0.05)
+        assert child.pid in found
+        assert support.child_processes(b"a-marker-nothing-has-5c1e") == []
+    finally:
+        child.kill()
+        child.wait()

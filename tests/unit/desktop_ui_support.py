@@ -8,8 +8,11 @@ broken install cannot quietly turn every window test into a skip.
 from __future__ import annotations
 
 import os
+import subprocess
+import sys
 import time
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -86,3 +89,44 @@ def focus(widget: Any) -> None:
     widget.setFocus()
     QApplication.sendEvent(widget, QFocusEvent(QEvent.Type.FocusIn, Qt.FocusReason.TabFocusReason))
     settle(0.05)
+
+
+def linux_only(reason: str) -> pytest.MarkDecorator:
+    """Skip a test off Linux, saying why (found on a macOS runner: `desktop-platforms`)."""
+    return pytest.mark.skipif(sys.platform != "linux", reason=reason)
+
+
+# The isolated job worker needs Linux (parent-death signalling, resource limits). Elsewhere
+# `LocalSession` has no worker and says so, so a test that waits for a job to run could only fail.
+needs_worker = linux_only(
+    "the isolated job worker needs Linux; elsewhere jobs are unavailable by design"
+)
+
+
+def child_processes(marker: bytes) -> list[int]:
+    """PIDs of the children of THIS process whose command line contains `marker`.
+
+    `/proc` on Linux; `ps` elsewhere (macOS has no `/proc`). No extra dependency either way.
+    """
+    proc = Path("/proc")
+    found: list[int] = []
+    if proc.is_dir():
+        for entry in proc.iterdir():
+            if not entry.name.isdigit():
+                continue
+            try:
+                parent = int((entry / "stat").read_text().rsplit(")", 1)[1].split()[1])
+                command = (entry / "cmdline").read_bytes()
+            except (OSError, ValueError, IndexError):
+                continue
+            if parent == os.getpid() and marker in command:
+                found.append(int(entry.name))
+        return found
+    listing = subprocess.run(  # noqa: S603 - fixed argv
+        ["/bin/ps", "-wwaxo", "pid=,ppid=,command="], capture_output=True, text=True, check=True
+    ).stdout
+    for line in listing.splitlines():
+        parts = line.split(None, 2)
+        if len(parts) == 3 and int(parts[1]) == os.getpid() and marker.decode() in parts[2]:
+            found.append(int(parts[0]))
+    return found
