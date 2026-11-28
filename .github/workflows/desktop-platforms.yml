@@ -70,7 +70,7 @@ jobs:
           python-version: "3.12"
       - name: Bootstrap pinned package tool with verified wheel hashes
         run: python -m pip install --require-hashes --only-binary=':all:' -r requirements/bootstrap.txt
-      - name: Install the locked dependencies (every extra, as the Linux CI does: the explorers import the quantum models)
+      - name: Install the locked dependencies, every extra as the Linux CI does (the explorers import the quantum models)
         run: uv sync --locked --all-extras --python 3.12
       - name: Which platform is this
         run: uv run --no-sync --python 3.12 python -c "import platform, sys; print(sys.platform, platform.platform(), platform.machine(), sys.version)"

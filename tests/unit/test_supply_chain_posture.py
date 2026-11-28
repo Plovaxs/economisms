@@ -4,9 +4,9 @@ configuration. They exist so the posture cannot erode silently -- an unpinned
 action, a workflow with write permissions or no timeout, or a weakened ruff
 configuration fails here, in the same run that would have shipped it.
 
-The workflows are scanned line by line rather than parsed: PyYAML is not a
-dependency of this project, and the invariants below are about the shape of a
-few well-known lines, not about YAML semantics."""
+The workflows are scanned line by line here, because the invariants below are
+about the shape of a few well-known lines. That cannot see a YAML syntax error,
+so `test_workflows_parse.py` parses every workflow file."""
 
 from __future__ import annotations
 
