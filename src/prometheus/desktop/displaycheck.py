@@ -44,6 +44,25 @@ class DisplayProblem:
         return f"{self.summary}\n  {self.remedy}"
 
 
+WINDOWS_PROBLEM = DisplayProblem(
+    "the desktop application does not run on Windows.",
+    "It was built and tested on Linux. Its one-window lock, its private state directory and its "
+    "resource-limited job worker use POSIX features (fcntl, user ids, process groups) that Windows "
+    "does not provide in that form, so the program cannot even be imported there. "
+    "Use Linux, or open the web app's demo edition in any browser.",
+)
+
+
+def platform_problem(platform: str | None = None) -> DisplayProblem | None:
+    """Is this an operating system the desktop application cannot run on at all?
+
+    Answered by name, before anything that would fail to import is imported. Only Windows is
+    refused: it is the one case measured to fail (see `docs/INTERFACE_AND_ACCESSIBILITY.md`).
+    It does not say the window works elsewhere, only that this known cause is absent.
+    """
+    return WINDOWS_PROBLEM if (sys.platform if platform is None else platform) == "win32" else None
+
+
 def effective_platform(environ: Mapping[str, str] | None = None) -> str:
     """The Qt platform that would be used: `offscreen`, `xcb` (X11), `wayland` or `none`."""
     env = os.environ if environ is None else environ

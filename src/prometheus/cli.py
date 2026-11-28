@@ -25,6 +25,14 @@ from importlib.metadata import PackageNotFoundError, version
 
 
 def _desktop_main(argv: list[str] | None) -> int:
+    from prometheus.desktop import displaycheck
+
+    # Before the desktop module is imported: on Windows that import itself fails (`fcntl`).
+    problem = displaycheck.platform_problem()
+    if problem is not None:
+        print(f"econosim desktop: {problem.text()}", file=sys.stderr)
+        return 2
+
     from prometheus.desktop.__main__ import main
 
     return main(argv)

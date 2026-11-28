@@ -19,8 +19,11 @@ because there is no service.
   `docs/RESULTS_AND_LIMITATIONS.md`. The window shows the disclaimer on every page.
 - It is not a security boundary against the local user: whoever can run the program can read its
   state directory. The directory is created `0700` and refused if it is not private, nothing more.
-- The isolated job worker needs Linux (parent-death signalling, resource limits). On another
-  platform the window opens, the explorers work, and running a job is reported as unavailable.
+- The isolated job worker needs Linux (parent-death signalling, resource limits). It was built
+  and tested on Linux. On Windows `econosim desktop` refuses to start with a message (the modules
+  use `fcntl` and POSIX user ids and cannot be imported there: measured, not assumed). macOS is
+  measured by the `desktop-platforms` workflow; see `docs/INTERFACE_AND_ACCESSIBILITY.md` for the
+  result and what it does not show.
 - The web stack (`webgateway`, `dashboard`, `service`) still exists and is still tested; this is
   an additional front door, not a replacement that deleted the old one.
 
