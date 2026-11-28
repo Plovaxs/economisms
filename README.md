@@ -305,8 +305,11 @@ The labs read the committed `data_cache/` next to the source tree and a wheel do
 wheel install opens but its data-driven labs cannot run (found by testing a clean install; the wheel is
 still published for the API). The installer pins every dependency to `uv.lock`, so `econosim doctor`
 agrees with the install, and was tested here from nothing to "desktop check: all clear" (real job run,
-data files verified). **Not tested:** Windows and macOS (no installer, jobs need Linux there), and a
-graphical launch from the menu entry on a machine other than this one.
+data files verified). **Platforms:** Linux is the supported system. On macOS the desktop tests pass on a
+CI runner (697 passed, 27 skipped with a reason; the window opens and the explorers work, running a job is reported unavailable, and
+nothing was put on a real screen); on Windows the desktop cannot run, and `econosim desktop` says so (details in
+[docs/INTERFACE_AND_ACCESSIBILITY.md](./docs/INTERFACE_AND_ACCESSIBILITY.md)). **Not tested:** a graphical launch from the menu entry on
+a machine other than this one.
 
 Every tagged release (`v*`) is built by [`release.yml`](./.github/workflows/release.yml) and published as
 GitHub Release files: the reproducibly built wheel (desktop and API), the web build as a tarball, the SBOM

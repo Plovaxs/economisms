@@ -16,6 +16,21 @@ semantic-version history that never happened before `0.2.0`. Newest first.
 
 ## [Unreleased]
 
+- **Colour vision, keyboard and screen-reader structure, and the desktop on Windows and macOS: measured instead of "not checked".**
+  A colour-vision simulator (Machado 2009 with an OKLab distance, `frontend/src/settings/vision.ts`) showed the
+  "colour-vision-safe" chart colours were not safe (3.3 to 5.2 apart under tritanopia, deuteranopia and protanopia, against a floor
+  of 8, and 2.9:1 on one surface); they are replaced by the nearest set that meets the floors, held by 15 new tests that the old
+  values fail. A second chart cue is no longer colour alone (the MARL lab stripes its second series, a metric's good or bad tone
+  carries a check mark or a cross and the word, and a source guard requires it of any multi-series chart). A new reproducible
+  tool, `tools/audit_web_keyboard.py`, tabs through every page in headless Firefox and asks the browser's own accessibility
+  engine for each stop's role and name (it is not a screen reader and no speech was heard); it found and the project fixed a theme
+  choice that was 13 tab stops with no arrow keys (one shared `useRadioGroup` now), text fields and the command palette's search
+  field with no proper focus ring, and 2D Atlas nodes whose focus stroke never matched (a Tailwind variant-order trap, now
+  guarded). Last runs: 487 + 1,620 + 1,284 Tab stops, no problem. A new `desktop-platforms` workflow runs the desktop tests on
+  macOS and Windows runners: on Windows the desktop cannot be imported (`fcntl`), so `econosim desktop` now refuses with a
+  message (exit 2, tested on a real Windows runner), and macOS runs the desktop tests green on a real runner (697 pass, 27 are skipped with a reason, none fail; 22 of the skips need the Linux-only job worker), after the first runs found tests that assumed Linux (`/proc`, a worker, resource limits, a fixture that really started Qt and hung, a message-box title macOS ignores), all fixed; CI also gained a test that parses every workflow
+  (`ci.yml` had once been rejected by GitHub for three weeks over an unquoted colon). Frontend 466 tests, Python 5,518 passed locally.
+
 - **Accuracy and quality audit of the interface.** A new reproducible tool, `tools/audit_web_pages.py`, drives headless
   Firefox through the gateway and measures every text element's real contrast, plus accessible names, ids, heading levels
   and landmarks, for 15 pages in all 12 themes (13,788 text elements; the last run found nothing under 4.5:1). Its first

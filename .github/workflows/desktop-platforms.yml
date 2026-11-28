@@ -14,10 +14,11 @@ name: desktop-platforms
 # macOS runs every desktop test. Windows runs only the check that the program refuses to start with
 # a message (the desktop modules cannot be imported there; see tests/unit/test_desktop_platform.py).
 #
-# Both legs are `experimental`: a failure shows as a red leg in the run but does not fail the
-# workflow, because the application is built and supported on Linux and a red leg here is a fact to
-# read, not a regression. A leg moves out of `experimental` only once it has been green and its
-# remaining limits are written in docs/INTERFACE_AND_ACCESSIBILITY.md.
+# The Windows leg is a real check (it fails the workflow if the program stops refusing cleanly). The
+# macOS leg is `experimental`: a failure shows as a red leg but does not fail the workflow, because
+# the application is built and supported on Linux and one green macOS run (697 passed, 27 skipped
+# with a reason) is not yet a history. Its remaining limits are written in
+# docs/INTERFACE_AND_ACCESSIBILITY.md.
 on:
   workflow_dispatch:
   push:
@@ -63,7 +64,7 @@ jobs:
           - os: macos-latest
             experimental: true
           - os: windows-latest
-            experimental: true
+            experimental: false
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
