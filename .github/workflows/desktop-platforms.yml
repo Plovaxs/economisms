@@ -51,7 +51,7 @@ jobs:
   desktop:
     name: desktop (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 30
     continue-on-error: ${{ matrix.experimental }}
     defaults:
       run:
@@ -79,7 +79,9 @@ jobs:
         run: uv run --no-sync --python 3.12 python -c "import platform, sys; print(sys.platform, platform.platform(), platform.machine(), sys.version)"
       - name: Desktop tests (the result per test is in the log; nothing is deselected)
         if: runner.os != 'Windows'
-        run: uv run --no-sync --python 3.12 python -m pytest -q -rfEs --tb=line tests/unit/test_desktop*.py
+        # -v names every test as it starts; faulthandler_timeout prints every thread's stack if one test
+        # runs longer than 90 s. The first macOS run stopped at about 10% with no test named.
+        run: uv run --no-sync --python 3.12 python -m pytest -v -rfEs --tb=short -o faulthandler_timeout=90 -p no:cacheprovider tests/unit/test_desktop*.py
       # Windows: the first run of this workflow measured that the desktop modules cannot be imported
       # there (`No module named 'fcntl'`, 9 collection errors). So the check is that the program says
       # so in a sentence and exits 2, not that its window tests pass.
