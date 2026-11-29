@@ -23,6 +23,7 @@ import audit_screen_reader as sr  # noqa: E402 - needs the tools directory on th
 
 ORCA_LOG = """\
 21:31:12.307320 - SPEECH OUTPUT: 'Screen reader on.' {'established': False}
+21:40:48.362382 - SPEECH OUTPUT: 'Screen reader on.' {'established': False, 'family': {'name': None, 'gender': None, 'lang': None, 'dialect': None, 'variant': None}}
 21:31:24.737276 - SPEECH OUTPUT: 'Mozilla Firefox frame.' {'established': False}
 21:31:25.865551 - AXHypertext: Child at offset 0 is [link: 'Skip to content']
 21:31:26.670278 - SPEECH OUTPUT: 'Skip to content'
@@ -43,6 +44,7 @@ def test_the_speech_lines_of_a_real_orca_log_are_read_and_the_rest_ignored() -> 
     heard = sr.parse_speech(ORCA_LOG)
     assert [u.text for u in heard] == [
         "Screen reader on.",
+        "Screen reader on.",  # with a speech server running, Orca adds a nested dict at the end
         "Mozilla Firefox frame.",
         "Skip to content",
         "link",

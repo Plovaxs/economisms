@@ -57,11 +57,12 @@ from capture_web_screenshots import STORAGE_KEY, Driver
 ROOT = Path(__file__).resolve().parent.parent
 
 # Orca's line for a string it presents: `21:31:26.670278 - SPEECH OUTPUT: 'Skip to content'`, with
-# a trailing `{'established': False}` on some. A quote inside the string is not escaped, so the
+# a trailing dict on some (`{'established': False}`, and with a speech server running a nested
+# `{'established': False, 'family': {...}}`). A quote inside the string is not escaped, so the
 # pattern is anchored at the end of the line.
 SPEECH_LINE = re.compile(
     r"^(?P<h>\d{2}):(?P<m>\d{2}):(?P<s>\d{2}\.\d+) - SPEECH OUTPUT: "
-    r"'(?P<text>.*?)'(?: \{[^}]*\})?\s*$"
+    r"'(?P<text>.*?)'(?: \{.*\})?\s*$"
 )
 
 # What Orca says for each ARIA/HTML role the browser reports, in the words of Orca 46 in English.
@@ -267,7 +268,7 @@ class Stack:
         runtime.chmod(0o700)
         (home / ".libao").write_text("default_driver=null\n")
         (home / ".config" / "speech-dispatcher" / "speechd.conf").write_text(
-            f'LogLevel 4\nLogDir "{self.work / "speechd"}"\n'
+            f'LogLevel 2\nLogDir "{self.work / "speechd"}"\n'
             'AudioOutputMethod "libao"\n'
             'AddModule "espeak-ng" "sd_espeak-ng" "espeak-ng.conf"\nDefaultModule espeak-ng\n'
         )
