@@ -538,14 +538,23 @@ def open_page(stack: Stack, route: str) -> list[str]:
 
 
 def focus_content(stack: Stack) -> None:
-    """Put keyboard focus in the page itself (a navigation can leave it in the address bar)."""
+    """Put keyboard focus in the page itself.
+
+    After WebDriver loads a page the keyboard focus can still be in Firefox's address bar: Tab then
+    walks the toolbar, and Orca is still in focus mode (an editable field), where it switches its
+    reading keys off. `document.hasFocus()` says whether the page has the focus; F6 is Firefox's
+    own way to move it from the address bar to the page."""
     stack.focus_window()
-    handle = stack.driver.call("GET", stack.driver.at("/window"))
-    stack.driver.call("POST", stack.driver.at("/window"), {"handle": handle})
-    stack.driver.script(
-        "window.focus(); if (document.activeElement) document.activeElement.blur();"
-    )
-    time.sleep(1.0)  # Orca is still busy with the new document; keys sent now are answered late
+    for _ in range(3):
+        if stack.driver.script("return document.hasFocus()"):
+            break
+        mark = stack.listener.mark()
+        stack.key("F6")
+        stack.listener.settle(mark)
+    else:
+        raise SystemExit("could not put keyboard focus in the page (document.hasFocus() is false)")
+    stack.driver.script("if (document.activeElement) document.activeElement.blur();")
+    time.sleep(0.5)
 
 
 def read_by_lines(stack: Stack, limit: int = 150) -> tuple[list[str], bool]:
@@ -556,11 +565,17 @@ def read_by_lines(stack: Stack, limit: int = 150) -> tuple[list[str], bool]:
     Orca's "Say All" (keypad plus) is not bound in this setup (the key is only echoed as '+'), and
     Orca does not read a page when it loads; both were learned from its log, not assumed."""
     mark = stack.listener.mark()
-    stack.key("Tab")  # onto the first link: Orca leaves focus mode (where its reading keys are off)
-    stack.listener.settle(mark)
-    mark = stack.listener.mark()
     stack.key("ctrl+Home")
     heard = stack.listener.settle(mark)
+    if not heard:
+        # Orca can still be in focus mode, where this key is not its own. A control that is not
+        # editable takes it back to browse mode (it says so); then try again.
+        mark = stack.listener.mark()
+        stack.key("Tab")
+        stack.listener.settle(mark)
+        mark = stack.listener.mark()
+        stack.key("ctrl+Home")
+        heard = stack.listener.settle(mark)
     if not heard and stack.verbose:
         print(
             "      ctrl+Home said nothing; Orca's log:",
