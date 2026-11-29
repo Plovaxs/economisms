@@ -182,15 +182,19 @@ class Listener:
 
     def __init__(self, path: Path) -> None:
         self.path = path
+        self.last: list[Utterance] = []  # the utterances of the last settle, with their clocks
 
     def mark(self) -> int:
         return self.path.stat().st_size if self.path.exists() else 0
 
-    def texts_since(self, mark: int) -> list[str]:
+    def utterances_since(self, mark: int) -> list[Utterance]:
         with self.path.open("rb") as handle:
             handle.seek(mark)
             chunk = handle.read().decode("utf-8", "replace")
-        return [u.text for u in parse_speech(chunk)]
+        return parse_speech(chunk)
+
+    def texts_since(self, mark: int) -> list[str]:
+        return [u.text for u in self.utterances_since(mark)]
 
     def settle(
         self, mark: int, *, first: float = 4.0, quiet: float = 2.5, limit: float = 25.0
@@ -219,7 +223,10 @@ class Listener:
             elif now - last >= quiet or now - began >= limit:
                 break
             time.sleep(0.05)
-        return drop_key_echo(self.texts_since(mark))
+        self.last = [
+            u for u in self.utterances_since(mark) if u.text.strip().casefold() not in KEY_ECHO
+        ]
+        return [u.text for u in self.last]
 
     def debug_since(self, mark: int, limit: int = 10) -> list[str]:
         """Lines of Orca's log about keys, focus and the caret since `mark`: why it was silent."""
@@ -239,6 +246,7 @@ class Stack:
         self.dist = dist
         self.base_url = base_url
         self.verbose = verbose
+        self.nudge = False
         self.work = Path(tempfile.mkdtemp(prefix="screen-reader-audit-"))
         self.procs: list[subprocess.Popen[bytes]] = []
         self.env = dict(os.environ)
@@ -437,10 +445,17 @@ class Stack:
         self.window = found[0]
         self.run([tool("xdotool"), "windowfocus", "--sync", self.window])
 
-    def key(self, *names: str) -> None:
+    def key(self, *names: str) -> float:
+        """Press keys; returns the time of the press as seconds since midnight (Orca's log clock)."""
+        pressed = time.localtime()
+        clock = pressed.tm_hour * 3600 + pressed.tm_min * 60 + pressed.tm_sec + (time.time() % 1)
         result = self.run([tool("xdotool"), "key", "--clearmodifiers", *names])
         if result.returncode != 0:
             raise SystemExit(f"xdotool could not press {names}")
+        if self.nudge:
+            time.sleep(0.5)
+            self.run([tool("xdotool"), "key", "Shift_L"])
+        return clock
 
     def stop(self) -> None:
         if self._driver is not None and self._driver.session:
@@ -508,6 +523,9 @@ def read_by_lines(stack: Stack, limit: int = 150) -> tuple[list[str], bool]:
     Orca's "Say All" (keypad plus) is not bound in this setup (the key is only echoed as '+'), and
     Orca does not read a page when it loads; both were learned from its log, not assumed."""
     mark = stack.listener.mark()
+    stack.key("Tab")  # onto the first link: Orca leaves focus mode (where its reading keys are off)
+    stack.listener.settle(mark)
+    mark = stack.listener.mark()
     stack.key("ctrl+Home")
     heard = stack.listener.settle(mark)
     if not heard and stack.verbose:
@@ -563,7 +581,7 @@ def tab_walk(stack: Stack, route: str) -> tuple[list[str], int, list[str]]:
     stops = 0
     for _ in range(MAX_STOPS):
         mark = stack.listener.mark()
-        stack.key("Tab")
+        pressed = stack.key("Tab")
         spoken = stack.listener.settle(mark)
         stop = ask(stack.driver, "stop")
         if stop["none"]:
@@ -577,6 +595,9 @@ def tab_walk(stack: Stack, route: str) -> tuple[list[str], int, list[str]]:
         role, label = accessible(stack.driver)
         name = f"{route} {stop['tag'].lower()} '{stop['text']}'"
         transcript.append(f"{role:12s} {label[:40]!r:44s} -> {' | '.join(spoken)}")
+        if stack.verbose:
+            when = [f"+{u.clock - pressed:.1f}s {u.text!r}" for u in stack.listener.last]
+            transcript.append(f"        timeline: {'; '.join(when)}")
         if not spoken and stack.verbose:
             transcript += [f"        dbg: {line}" for line in stack.listener.debug_since(mark)]
         if stop["tag"] == "SUMMARY":
@@ -808,6 +829,7 @@ def main() -> int:
         "--only-self-test", action="store_true", help="the self-test and nothing else"
     )
     parser.add_argument("--quick", action="store_true", help="skip the dialog check")
+    parser.add_argument("--nudge", action="store_true", help="press Shift after every key")
     parser.add_argument(
         "--verbose", action="store_true", help="print what was said at every Tab stop"
     )
@@ -816,6 +838,7 @@ def main() -> int:
     if not (args.dist or args.base_url or args.only_self_test):
         parser.error("give --dist, --base-url or --only-self-test")
     stack = Stack(args.dist, args.base_url, args.verbose)
+    stack.nudge = args.nudge
     status = 0
     try:
         stack.boot()

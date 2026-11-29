@@ -71,6 +71,12 @@ jobs:
           bash tools/run_screen_reader_audit.sh
           uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
           --only-self-test --verbose --keep-logs "$RUNNER_TEMP/sr-self"
+      - name: The same self-test with Shift pressed after every key (does a nudge release late answers)
+        if: always()
+        run: >
+          bash tools/run_screen_reader_audit.sh
+          uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
+          --only-self-test --nudge --verbose --keep-logs "$RUNNER_TEMP/sr-nudge"
       - name: What Orca says for the app
         if: ${{ always() && inputs.app != false }}
         run: >
