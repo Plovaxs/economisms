@@ -61,6 +61,21 @@ jobs:
           orca --version
           firefox --version
           geckodriver --version | head -1
+      - name: Throwaway - start the gateway by hand and look at it
+        if: always()
+        run: |
+          uv run --no-sync --python 3.12 python -m prometheus.webgateway serve --dist frontend/dist --port 18080 > "$RUNNER_TEMP/gw.log" 2>&1 &
+          gw=$!
+          sleep 6
+          echo "-- gateway log"; cat "$RUNNER_TEMP/gw.log" || true
+          echo "-- curl"; curl -sv -m 5 http://127.0.0.1:18080/health/live 2>&1 | head -30 || true
+          echo "-- python urllib"; uv run --no-sync --python 3.12 python -c "import urllib.request as u; r=u.urlopen('http://127.0.0.1:18080/health/live', timeout=5); print(r.status, r.read()[:80])" 2>&1 | tail -3 || true
+          kill "$gw" 2>/dev/null || true
+      - name: Throwaway - which keys make Orca read
+        if: always()
+        run: >
+          bash tools/run_screen_reader_audit.sh
+          uv run --no-sync --python 3.12 python tools/_explore_orca_keys.py
       - name: The checker checks itself (a clean page, and a page with three planted defects)
         run: >
           bash tools/run_screen_reader_audit.sh
@@ -77,11 +92,11 @@ jobs:
         if: failure()
         run: |
           for d in sr-self sr-app; do
-            echo "== $d"; ls -la "$RUNNER_TEMP/$d" 2>/dev/null || continue
+            echo "== $d"; ls -la "$RUNNER_TEMP/$d" 2>/dev/null || { echo "(no such directory)"; continue; }
             echo "-- last 40 spoken strings"
-            grep -h "SPEECH OUTPUT" "$RUNNER_TEMP/$d/orca.debug" | tail -40 | cut -c1-200
-            echo "-- orca.out"; tail -20 "$RUNNER_TEMP/$d/orca.out"
-            echo "-- speech-dispatcher"; tail -15 "$RUNNER_TEMP/$d"/speechd-speech-dispatcher.log 2>/dev/null
-            echo "-- gateway"; cat "$RUNNER_TEMP/$d/gateway.log" 2>/dev/null
-            echo "-- geckodriver"; tail -10 "$RUNNER_TEMP/$d/geckodriver.log"
+            grep -h "SPEECH OUTPUT" "$RUNNER_TEMP/$d/orca.debug" | tail -40 | cut -c1-200 || true
+            echo "-- orca.out"; tail -20 "$RUNNER_TEMP/$d/orca.out" || true
+            echo "-- speech-dispatcher"; tail -15 "$RUNNER_TEMP/$d"/speechd-speech-dispatcher.log 2>/dev/null || true
+            echo "-- gateway"; cat "$RUNNER_TEMP/$d/gateway.log" 2>/dev/null || true
+            echo "-- geckodriver"; tail -10 "$RUNNER_TEMP/$d/geckodriver.log" || true
           done
