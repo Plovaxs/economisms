@@ -82,5 +82,6 @@ jobs:
             grep -h "SPEECH OUTPUT" "$RUNNER_TEMP/$d/orca.debug" | tail -40 | cut -c1-200
             echo "-- orca.out"; tail -20 "$RUNNER_TEMP/$d/orca.out"
             echo "-- speech-dispatcher"; tail -15 "$RUNNER_TEMP/$d"/speechd-speech-dispatcher.log 2>/dev/null
+            echo "-- gateway"; cat "$RUNNER_TEMP/$d/gateway.log" 2>/dev/null
             echo "-- geckodriver"; tail -10 "$RUNNER_TEMP/$d/geckodriver.log"
           done

@@ -444,6 +444,20 @@ def focus_content(stack: Stack) -> None:
     )
 
 
+def say_all(stack: Stack) -> list[str]:
+    """Orca's own "read everything": caret to the top of the document, then Say All (keypad plus).
+
+    This is how a screen-reader user reads a page that is not a list of controls. Orca does not
+    read a page by itself when it loads (a first version of this tool assumed it did; that was a
+    side effect of running with no speech server)."""
+    mark = stack.listener.mark()
+    stack.key("ctrl+Home")
+    stack.listener.settle(mark, first=3.0, quiet=0.8)
+    mark = stack.listener.mark()
+    stack.key("KP_Add")
+    return stack.listener.settle(mark, first=6.0, quiet=3.0, limit=240.0)
+
+
 def read_page(stack: Stack, route: str, spoken: list[str]) -> list[str]:
     heading = stack.driver.script(
         "const h=document.querySelector('h1');return h?h.textContent.trim():''"
@@ -567,8 +581,14 @@ def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tup
         stored = json.dumps({"theme": theme})
         stack.driver.script(f"localStorage.setItem('{STORAGE_KEY}', {json.dumps(stored)})")
     for route in pages:
-        spoken = open_page(stack, route)
+        announced = open_page(stack, route)
+        focus_content(stack)
+        spoken = say_all(stack)
         found = read_page(stack, route, spoken)
+        if stack.verbose:
+            print(f"      say-all ({len(spoken)} strings): {' | '.join(spoken)[:1500]}")
+        open_page(stack, route)  # a clean load: Tab starts from the top, not from Say All's caret
+        focus_content(stack)
         walked, stops, transcript = tab_walk(stack, route)
         found += walked
         if not quick and route == "/":
@@ -579,7 +599,7 @@ def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tup
             found += radio_check(stack, route)
         total_stops += stops
         print(
-            f"{route:22s}{stops:4d} stops, {len(spoken):4d} spoken on load  "
+            f"{route:22s}{stops:4d} stops, {len(announced):3d} on load, {len(spoken):4d} in say-all  "
             f"{'ok' if not found else f'{len(found)} problem(s)'}",
             flush=True,
         )
