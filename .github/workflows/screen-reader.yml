@@ -1,0 +1,16 @@
+name: screen-reader
+
+# Placeholder: the real workflow lands from a branch once it has been shown to run. It exists on
+# main first because a workflow can only be dispatched by name when the default branch has it.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: echo "placeholder"
