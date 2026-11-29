@@ -1,23 +1,86 @@
 name: screen-reader
 
+# Does a real screen reader say sensible things when it reads the web app? Until this workflow
+# existed the answer was "no screen reader was run" (README, docs/INTERFACE_AND_ACCESSIBILITY.md).
+# This runs Orca (the GNOME screen reader) in a virtual X display on a Linux runner, with Firefox
+# driven by geckodriver and keys sent as real X key events, and reads Orca's own debug log for what
+# it sent to speech. The text goes through speech-dispatcher to the eSpeak NG synthesiser and the
+# audio is discarded (libao's null driver), so nobody hears anything: the words are what is checked.
+#
+# What this is evidence for, and what it is not: it says what ORCA says for these pages, in English.
+# It is not NVDA, JAWS or VoiceOver (what most people actually use), not a person, not a statement
+# that the pages are pleasant or fast to use with a screen reader. The tool first checks itself on
+# two fixture pages (one clean, one with three planted defects) and fails unless it finds every
+# planted defect and nothing on the clean page.
+#
+# The apt packages are Ubuntu's, signed by the Ubuntu archive but not hash-locked the way the Python
+# and npm dependencies are; they are used only to run this check, never to build what is shipped.
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  probe:
+  orca:
+    name: orca (ubuntu-24.04)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - name: Install Orca and the X server
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Bootstrap pinned package tool with verified wheel hashes
+        run: python -m pip install --require-hashes --only-binary=':all:' -r requirements/bootstrap.txt
+      - name: Install the locked Python dependencies (the gateway serves the app)
+        run: uv sync --locked --python 3.12
+      - name: Build the demo edition of the web app
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build:demo
+      - name: Install Orca, the virtual display and the speech stack
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends xvfb xdotool orca at-spi2-core dbus-x11 speech-dispatcher speech-dispatcher-espeak-ng python3-gi gir1.2-atspi-2.0 gsettings-desktop-schemas dconf-gsettings-backend dconf-service
-          orca --version; firefox --version; dpkg -l | grep -E 'orca|speech-dispatcher|at-spi2-core' | awk '{print $2,$3}'
-      - name: Probe
-        run: bash tools/_probe_orca.sh
+          sudo apt-get install -y -q --no-install-recommends \
+            xvfb xdotool orca at-spi2-core dbus-x11 gsettings-desktop-schemas \
+            dconf-gsettings-backend dconf-service python3-gi gir1.2-atspi-2.0 \
+            speech-dispatcher speech-dispatcher-espeak-ng espeak-ng-data libao4
+          orca --version
+          firefox --version
+          geckodriver --version | head -1
+      - name: The checker checks itself (a clean page, and a page with three planted defects)
+        run: >
+          bash tools/run_screen_reader_audit.sh
+          uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
+          --only-self-test --verbose --keep-logs "$RUNNER_TEMP/sr-self"
+      - name: What Orca says for the app
+        if: always()
+        run: >
+          bash tools/run_screen_reader_audit.sh
+          uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
+          --dist frontend/dist --pages /,/economy,/settings,/lab/marl
+          --verbose --keep-logs "$RUNNER_TEMP/sr-app"
+      - name: What Orca logged, if something went wrong
+        if: failure()
+        run: |
+          for d in sr-self sr-app; do
+            echo "== $d"; ls -la "$RUNNER_TEMP/$d" 2>/dev/null || continue
+            echo "-- last 40 spoken strings"
+            grep -h "SPEECH OUTPUT" "$RUNNER_TEMP/$d/orca.debug" | tail -40 | cut -c1-200
+            echo "-- orca.out"; tail -20 "$RUNNER_TEMP/$d/orca.out"
+            echo "-- speech-dispatcher"; tail -15 "$RUNNER_TEMP/$d"/speechd-speech-dispatcher.log 2>/dev/null
+            echo "-- geckodriver"; tail -10 "$RUNNER_TEMP/$d/geckodriver.log"
+          done
