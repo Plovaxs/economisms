@@ -45,7 +45,7 @@ jobs:
       - name: Bootstrap pinned package tool with verified wheel hashes
         run: python -m pip install --require-hashes --only-binary=':all:' -r requirements/bootstrap.txt
       - name: Install the locked Python dependencies (the gateway serves the app)
-        run: uv sync --locked --python 3.12
+        run: uv sync --locked --extra service --python 3.12
       - name: Build the demo edition of the web app
         working-directory: frontend
         run: |
@@ -61,21 +61,6 @@ jobs:
           orca --version
           firefox --version
           geckodriver --version | head -1
-      - name: Throwaway - start the gateway by hand and look at it
-        if: always()
-        run: |
-          uv run --no-sync --python 3.12 python -m prometheus.webgateway serve --dist frontend/dist --port 18080 > "$RUNNER_TEMP/gw.log" 2>&1 &
-          gw=$!
-          sleep 6
-          echo "-- gateway log"; cat "$RUNNER_TEMP/gw.log" || true
-          echo "-- curl"; curl -sv -m 5 http://127.0.0.1:18080/health/live 2>&1 | head -30 || true
-          echo "-- python urllib"; uv run --no-sync --python 3.12 python -c "import urllib.request as u; r=u.urlopen('http://127.0.0.1:18080/health/live', timeout=5); print(r.status, r.read()[:80])" 2>&1 | tail -3 || true
-          kill "$gw" 2>/dev/null || true
-      - name: Throwaway - which keys make Orca read
-        if: always()
-        run: >
-          bash tools/run_screen_reader_audit.sh
-          uv run --no-sync --python 3.12 python tools/_explore_orca_keys.py
       - name: The checker checks itself (a clean page, and a page with three planted defects)
         run: >
           bash tools/run_screen_reader_audit.sh

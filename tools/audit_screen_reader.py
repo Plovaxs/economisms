@@ -617,9 +617,8 @@ def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tup
         if stack.verbose:
             took = time.monotonic() - began
             how = "to the end" if complete else "NOT to the end"
-            print(
-                f"      read {len(spoken)} strings in {took:.0f} s, {how}: {' | '.join(spoken)[:1200]}"
-            )
+            said_text = " | ".join(spoken)[:1200]
+            print(f"      read {len(spoken)} strings in {took:.0f} s, {how}: {said_text}")
         open_page(stack, route)  # a clean load: Tab starts from the top, not from the reading caret
         focus_content(stack)
         walked, stops, transcript = tab_walk(stack, route)

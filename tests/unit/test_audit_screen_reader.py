@@ -81,7 +81,7 @@ def test_a_line_that_only_mentions_speech_is_not_an_utterance() -> None:
 
 
 def test_the_key_echo_is_dropped_and_page_text_that_contains_a_key_name_is_kept() -> None:
-    texts = ["tab", "Skip to content link.", "Tab", "Tabs link.", "control k"]
+    texts = ["tab", "Skip to content link.", "Tab", "Tabs link.", "control k", "left control"]
     assert sr.drop_key_echo(texts) == ["Skip to content link.", "Tabs link."]
 
 
@@ -150,6 +150,12 @@ def test_a_missing_heading_and_a_missing_hidden_word_are_each_reported() -> None
     problems = sr.check_page_speech("Economy", ["favourable"], ["Something else"])
     assert any("heading 'Economy'" in p for p in problems)
     assert any("'favourable'" in p for p in problems)
+
+
+def test_a_hidden_word_is_only_demanded_when_the_whole_page_was_read() -> None:
+    spoken = ["Economy", "heading level 1"]
+    assert sr.check_page_speech("Economy", ["favourable"], spoken, complete=False) == []
+    assert sr.check_page_speech("Economy", ["favourable"], spoken, complete=True) != []
 
 
 @pytest.mark.parametrize("spoken", [["Status ✓ value"], ["Status check mark value"]])
