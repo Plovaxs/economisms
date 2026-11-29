@@ -306,3 +306,19 @@ def test_the_clean_fixture_speech_produces_no_problem() -> None:
 def test_a_missing_program_is_a_clear_stop_not_a_traceback() -> None:
     with pytest.raises(SystemExit, match="no-such-screen-reader"):
         sr.tool("no-such-screen-reader")
+
+
+def test_the_orca_settings_file_turns_off_reading_on_load_and_names_every_section(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    stack = sr.Stack(None, None, False)
+    stack.work = tmp_path
+    stack.write_orca_settings()
+    saved = json.loads((tmp_path / "orca-prefs" / "user-settings.conf").read_text())
+    assert saved["general"]["sayAllOnLoad"] is False
+    # Orca's JSON backend reads all four sections and a profile named "default" with a "profile"
+    assert set(saved) == {"general", "profiles", "pronunciations", "keybindings"}
+    assert saved["profiles"]["default"]["profile"] == ["Default", "default"]
+    assert (tmp_path / "orca-prefs" / "app-settings").is_dir()

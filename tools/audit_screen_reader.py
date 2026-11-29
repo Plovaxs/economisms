@@ -292,6 +292,7 @@ class Stack:
             directory.mkdir(parents=True, exist_ok=True)
         runtime.chmod(0o700)
         (home / ".libao").write_text("default_driver=null\n")
+        self.write_orca_settings()
         (home / ".config" / "speech-dispatcher" / "speechd.conf").write_text(
             f'LogLevel 2\nLogDir "{self.work / "speechd"}"\n'
             'AudioOutputMethod "libao"\n'
@@ -306,6 +307,33 @@ class Stack:
             NO_AT_BRIDGE="0",
             LANG="C.UTF-8",
         )
+
+    def write_orca_settings(self) -> None:
+        """Orca's own settings file, with the one setting this audit changes.
+
+        By default Orca reads a web page aloud, by itself, as soon as it has loaded ("Start speaking
+        when the page loads", `sayAllOnLoad`). That runs for as long as the page is long, keeps
+        Orca's log busy so that nothing can tell when it is idle, and answers keys late. A user can
+        turn it off in Orca's preferences and many do; here the audit turns it off in the same
+        place. Everything else is Orca's default: a settings file that exists but names only this
+        one setting is read over the defaults, and a missing file is what makes Orca treat the
+        start as the first and write its own."""
+        prefs = self.work / "orca-prefs"
+        for directory in (prefs, prefs / "app-settings", prefs / "orca-scripts"):
+            directory.mkdir(parents=True, exist_ok=True)
+        settings = {
+            "general": {"sayAllOnLoad": False},
+            "profiles": {
+                "default": {
+                    "profile": ["Default", "default"],
+                    "pronunciations": {},
+                    "keybindings": {},
+                }
+            },
+            "pronunciations": {},
+            "keybindings": {},
+        }
+        (prefs / "user-settings.conf").write_text(json.dumps(settings, indent=4))
 
     def boot(self) -> None:
         self.prepare_environment()
