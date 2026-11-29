@@ -202,20 +202,21 @@ def check_radio_speech(total: int, checked: int, spoken: list[str], complete: bo
     """Orca must announce every radio button on a page, and say which are not selected.
 
     The count is of the page's radios (`total`, `checked` of them selected) against how many times
-    Orca said "radio button" and "not selected" while reading it, and only when the whole page
-    was read."""
+    Orca said "radio button" and "not selected" while reading it (at least that many: a line that
+    wraps can be read twice), and only when the whole page was read."""
     if total == 0 or not complete:
         return []
     speech = " ".join(spoken).casefold()
     announced = len(re.findall(r"radio button", speech))
     unselected = len(re.findall(r"not selected", speech))
     problems: list[str] = []
-    if announced != total:
-        problems.append(f"the page has {total} radio buttons and Orca announced {announced}")
-    if unselected != total - checked:
+    # "at least": reading by lines can say a line twice where it wraps; a shortfall is what matters
+    if announced < total:
+        problems.append(f"the page has {total} radio buttons and Orca announced only {announced}")
+    if unselected < total - checked:
         problems.append(
             f"{total - checked} radio buttons are not selected and Orca said 'not selected' "
-            f"{unselected} times"
+            f"only {unselected} times"
         )
     return problems
 
@@ -556,14 +557,19 @@ def open_page(stack: Stack, route: str) -> list[str]:
 
 
 def focus_content(stack: Stack) -> None:
-    """Put keyboard focus in the page itself.
+    """Put keyboard focus in the page itself, in a way Orca sees.
 
-    After WebDriver loads a page the keyboard focus can still be in Firefox's address bar: Tab then
-    walks the toolbar, and Orca is still in focus mode (an editable field), where it switches its
-    reading keys off. `document.hasFocus()` says whether the page has the focus; F6 is Firefox's
-    own way to move it from the address bar to the page."""
+    After WebDriver loads a page the focus can still be in Firefox's address bar, or be in the page
+    without Orca having seen it arrive (Orca then stays in focus mode, an editable field's mode,
+    where its reading keys are switched off: "Go to the top of the file ... DISABLED"). F6 is
+    Firefox's own way to move between the address bar and the page, so two presses make a real
+    trip out and back, and `document.hasFocus()` confirms the page has the focus at the end."""
     stack.focus_window()
-    for _ in range(3):
+    for _ in range(2):
+        mark = stack.listener.mark()
+        stack.key("F6")
+        stack.listener.settle(mark)
+    for _ in range(2):
         if stack.driver.script("return document.hasFocus()"):
             break
         mark = stack.listener.mark()
@@ -742,7 +748,7 @@ def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tup
             flush=True,
         )
         if stack.verbose:
-            print(f"      {' | '.join(spoken)[:1500]}")
+            print(f"      {' | '.join(spoken)}")
         for line in found:
             print("    ", line)
         problems += found

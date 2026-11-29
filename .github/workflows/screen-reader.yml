@@ -71,6 +71,16 @@ jobs:
           bash tools/run_screen_reader_audit.sh
           uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
           --only-self-test --verbose --keep-logs "$RUNNER_TEMP/sr-self"
+      - name: Throwaway - the self-test three more times, to see how often it is not the same
+        if: always()
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            echo "=== repeat $i"
+            bash tools/run_screen_reader_audit.sh \
+              uv run --no-sync --python 3.12 python tools/audit_screen_reader.py \
+              --only-self-test --verbose || echo "=== repeat $i FAILED"
+          done
       - name: What Orca says for the app
         if: ${{ always() && inputs.app != false }}
         run: >

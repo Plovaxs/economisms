@@ -174,7 +174,12 @@ def test_every_radio_announced_with_the_right_state_is_fine() -> None:
 
 def test_a_radio_that_orca_did_not_announce_is_reported() -> None:
     problems = sr.check_radio_speech(3, 1, RADIOS, complete=True)
-    assert any("3 radio buttons" in p and "announced 2" in p for p in problems)
+    assert any("3 radio buttons" in p and "only 2" in p for p in problems)
+
+
+def test_a_line_read_twice_is_not_a_problem() -> None:
+    twice = [*RADIOS, "Paper.", "not selected radio button"]
+    assert sr.check_radio_speech(2, 1, twice, complete=True) == []
 
 
 def test_a_state_that_orca_did_not_say_is_reported() -> None:
