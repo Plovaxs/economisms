@@ -14,13 +14,19 @@ name: desktop-platforms
 # macOS runs every desktop test. Windows runs only the check that the program refuses to start with
 # a message (the desktop modules cannot be imported there; see tests/unit/test_desktop_platform.py).
 #
-# The Windows leg is a real check (it fails the workflow if the program stops refusing cleanly). The
-# macOS leg is `experimental`: a failure shows as a red leg but does not fail the workflow, because
-# the application is built and supported on Linux and one green macOS run (697 passed, 27 skipped
-# with a reason) is not yet a history. Its remaining limits are written in
-# docs/INTERFACE_AND_ACCESSIBILITY.md.
+# Both legs are real checks: a failure fails the workflow. The macOS leg was informational until it
+# had a history. The rule, written down before the runs were counted: five consecutive green runs
+# of the same desktop code, dispatched one at a time. It then had seven in a row (two from pushes
+# and five dispatched; 697 passed, 27 skipped with a reason, 0 failed each time), so it is
+# required now. It is not a required status check of the branch protection, because a workflow
+# that only runs when desktop files change would leave every other pull request waiting for a
+# check that never reports. The weekly run below exists because `macos-latest` moves: if a new
+# runner image breaks this, it shows on a Monday and not on whoever next touches the desktop.
+# The limits that remain are written in docs/INTERFACE_AND_ACCESSIBILITY.md.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
   push:
     branches: [main]
     paths:
@@ -53,7 +59,6 @@ jobs:
     name: desktop (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
-    continue-on-error: ${{ matrix.experimental }}
     defaults:
       run:
         shell: bash
@@ -62,9 +67,7 @@ jobs:
       matrix:
         include:
           - os: macos-latest
-            experimental: true
           - os: windows-latest
-            experimental: false
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
