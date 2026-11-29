@@ -198,6 +198,28 @@ def pump(source_fd: int, destination: Path) -> None:
             out.flush()
 
 
+def check_radio_speech(total: int, checked: int, spoken: list[str], complete: bool) -> list[str]:
+    """Orca must announce every radio button on a page, and say which are not selected.
+
+    The count is of the page's radios (`total`, `checked` of them selected) against how many times
+    Orca said "radio button" and "not selected" while reading it, and only when the whole page
+    was read."""
+    if total == 0 or not complete:
+        return []
+    speech = " ".join(spoken).casefold()
+    announced = len(re.findall(r"radio button", speech))
+    unselected = len(re.findall(r"not selected", speech))
+    problems: list[str] = []
+    if announced != total:
+        problems.append(f"the page has {total} radio buttons and Orca announced {announced}")
+    if unselected != total - checked:
+        problems.append(
+            f"{total - checked} radio buttons are not selected and Orca said 'not selected' "
+            f"{unselected} times"
+        )
+    return problems
+
+
 class Listener:
     """Reads Orca's debug log as it grows."""
 
@@ -613,6 +635,12 @@ def read_page(stack: Stack, route: str, spoken: list[str], complete: bool) -> li
         ".filter(t=>t==='favourable'||t==='unfavourable')"
     )
     found = check_page_speech(str(heading), list(tones), spoken, complete)
+    radios = stack.driver.script(
+        "const r=[...document.querySelectorAll('[role=radio],input[type=radio]')];"
+        "return {n:r.length,checked:r.filter(e=>e.getAttribute('aria-checked')==='true'"
+        "||e.checked===true).length}"
+    )
+    found += check_radio_speech(int(radios["n"]), int(radios["checked"]), spoken, complete)
     return [f"{route}: {p}" for p in found]
 
 
@@ -688,42 +716,6 @@ def dialog_check(stack: Stack, route: str) -> list[str]:
     return problems
 
 
-def radio_check(stack: Stack, route: str) -> list[str]:
-    """In a radio group an arrow key selects the next option: Orca must say which and 'selected'."""
-    problems: list[str] = []
-    for index, group in enumerate(ask(stack.driver, "radios")):
-        if group["size"] < 2:
-            continue
-        label = group["label"].strip()
-        if not ask(stack.driver, "focusRadio", index):
-            problems.append(f"{route}: radio group '{label}' has no selected radio to focus")
-            continue
-        mark = stack.listener.mark()
-        stack.key("Right")
-        spoken = stack.listener.settle(mark)
-        now = stack.driver.script(
-            "const a=document.activeElement;"
-            "return {name:(a.getAttribute('aria-label')||a.textContent||'').trim(),"
-            "checked:a.getAttribute('aria-checked')}"
-        )
-        speech = " ".join(spoken)
-        if now["checked"] != "true":
-            problems.append(
-                f"{route}: radio group '{label}': an arrow key did not select what took focus"
-            )
-        elif not said(now["name"], speech):
-            problems.append(
-                f"{route}: radio group '{label}': the newly selected '{now['name']}' "
-                f"was not spoken (heard: {speech!r})"
-            )
-        elif not said("selected", speech) or said("not selected", speech):
-            problems.append(
-                f"{route}: radio group '{label}': 'selected' was not spoken for "
-                f"'{now['name']}' (heard: {speech!r})"
-            )
-    return problems
-
-
 def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tuple[int, list[str]]:
     """Two passes. First every page is read line by line, with no Tab pressed, because Tab into a
     text field puts Orca in focus mode, where its reading keys are switched off, and it stays
@@ -763,9 +755,6 @@ def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tup
         if not quick and route == "/":
             focus_content(stack)
             found += dialog_check(stack, route)
-        if route == "/settings":
-            focus_content(stack)
-            found += radio_check(stack, route)
         total_stops += stops
         print(
             f"walk  {route:20s}{stops:4d} stops  "

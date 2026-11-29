@@ -34,7 +34,7 @@ jobs:
   orca:
     name: orca (ubuntu-24.04)
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -76,7 +76,7 @@ jobs:
         run: >
           bash tools/run_screen_reader_audit.sh
           uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
-          --dist frontend/dist --pages /,/economy,/settings,/lab/marl
+          --dist frontend/dist --pages /,/economy,/balance-sheets,/portfolio-risk,/settings,/lab/marl
           --verbose --keep-logs "$RUNNER_TEMP/sr-app"
       - name: What Orca logged, if something went wrong
         if: failure()

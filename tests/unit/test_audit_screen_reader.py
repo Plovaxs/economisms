@@ -164,6 +164,30 @@ def test_a_decorative_symbol_that_is_spoken_is_reported(spoken: list[str]) -> No
     assert any("decorative symbol" in p for p in problems)
 
 
+# ---- radio buttons read on a page ---------------------------------------------------------------
+RADIOS = ["Aurora.", "selected radio button", "Paper.", "not selected radio button"]
+
+
+def test_every_radio_announced_with_the_right_state_is_fine() -> None:
+    assert sr.check_radio_speech(2, 1, RADIOS, complete=True) == []
+
+
+def test_a_radio_that_orca_did_not_announce_is_reported() -> None:
+    problems = sr.check_radio_speech(3, 1, RADIOS, complete=True)
+    assert any("3 radio buttons" in p and "announced 2" in p for p in problems)
+
+
+def test_a_state_that_orca_did_not_say_is_reported() -> None:
+    silent = ["Aurora.", "selected radio button", "Paper.", "radio button"]
+    problems = sr.check_radio_speech(2, 1, silent, complete=True)
+    assert any("'not selected'" in p for p in problems)
+
+
+def test_radios_are_only_counted_when_the_page_was_read_to_the_end() -> None:
+    assert sr.check_radio_speech(9, 1, RADIOS, complete=False) == []
+    assert sr.check_radio_speech(0, 0, [], complete=True) == []
+
+
 # ---- reading the log as it grows --------------------------------------------------------------
 def _speech(text: str) -> str:
     return f"10:00:00.000000 - SPEECH OUTPUT: '{text}'\n"
