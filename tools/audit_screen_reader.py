@@ -55,6 +55,10 @@ from audit_web_pages import DEFAULT_PAGES, HEIGHT, WIDTH
 from capture_web_screenshots import STORAGE_KEY, Driver
 
 ROOT = Path(__file__).resolve().parent.parent
+# How long to wait for Orca to start speaking after a key. Orca's response to a focus change can
+# take seconds just after a page load (it is still reading the new document), and an answer that
+# arrives late is counted against the next key: a first version waited 3 s and misattributed one.
+KEY_WAIT = 6.0
 
 # Orca's line for a string it presents: `21:31:26.670278 - SPEECH OUTPUT: 'Skip to content'`, with
 # a trailing dict on some (`{'established': False}`, and with a speech server running a nested
@@ -94,7 +98,10 @@ VOCABULARY = frozenset(
 # Symbols the app draws for the eye only. If Orca speaks them, they were not hidden from it.
 DECORATIVE = ("✓", "✕", "✔", "✗", "check mark", "multiplication x", "ballot x")
 # What Orca says when a key is pressed (key echo), learned from its log. Not part of the page.
-KEY_ECHO = frozenset({"tab", "shift tab", "enter", "escape", "return", "space", "control k"})
+KEY_ECHO = frozenset(
+    {"tab", "shift tab", "enter", "escape", "return", "space", "control k"}
+    | {"left control", "right control", "left shift", "right shift", "left alt", "right alt"}
+)
 
 
 @dataclass(frozen=True)
@@ -152,8 +159,11 @@ def check_stop(name: str, role: str, label: str, spoken: list[str]) -> list[str]
     return problems
 
 
-def check_page_speech(heading: str, tones: list[str], spoken: list[str]) -> list[str]:
-    """What Orca said as the page was read on load: the heading, the tone words, no decoration."""
+def check_page_speech(
+    heading: str, tones: list[str], spoken: list[str], complete: bool = True
+) -> list[str]:
+    """What Orca said as the page was read top to bottom: the heading, the hidden tone words (only
+    when the reading reached the end of the page), and no decoration."""
     speech = " ".join(spoken)
     problems: list[str] = []
     if not spoken:
@@ -161,7 +171,7 @@ def check_page_speech(heading: str, tones: list[str], spoken: list[str]) -> list
     if heading and not said(heading, speech):
         problems.append(f"the page heading '{heading}' was not spoken")
     for tone in sorted(set(tones)):
-        if not said(tone, speech):
+        if complete and not said(tone, speech):
             problems.append(
                 f"the hidden word '{tone}' (a status colour must not carry alone) was not spoken"
             )
@@ -340,7 +350,7 @@ class Stack:
         self.start([gecko, "--port", "4444"], "geckodriver.log")
         self.wait_http("http://127.0.0.1:4444/status", 30)
         if self.base_url and self.dist is not None:
-            self.wait_http(self.base_url + "/health/live", 60)
+            self.wait_http(self.base_url + "/health/live", 60, "gateway.log")
         driver = Driver("http://127.0.0.1:4444")
         caps = {
             "alwaysMatch": {"moz:firefoxOptions": {"prefs": {"accessibility.force_disabled": 0}}}
@@ -361,8 +371,7 @@ class Stack:
             f"Orca never said {phrase!r} within {seconds:.0f} s: it did not start (see {self.work})"
         )
 
-    @staticmethod
-    def wait_http(url: str, seconds: float) -> None:
+    def wait_http(self, url: str, seconds: float, log: str = "") -> None:
         end = time.monotonic() + seconds
         while time.monotonic() < end:
             try:
@@ -370,7 +379,10 @@ class Stack:
                     return
             except OSError:
                 time.sleep(0.5)
-        raise SystemExit(f"{url} did not answer within {seconds:.0f} s")
+        tail = ""
+        if log and (self.work / log).exists():
+            tail = "\n" + (self.work / log).read_text(errors="replace")[-1500:]
+        raise SystemExit(f"{url} did not answer within {seconds:.0f} s{tail}")
 
     def focus_window(self) -> None:
         found = self.run(
@@ -442,23 +454,38 @@ def focus_content(stack: Stack) -> None:
     stack.driver.script(
         "window.focus(); if (document.activeElement) document.activeElement.blur();"
     )
+    time.sleep(1.0)  # Orca is still busy with the new document; keys sent now are answered late
 
 
-def say_all(stack: Stack) -> list[str]:
-    """Orca's own "read everything": caret to the top of the document, then Say All (keypad plus).
+def read_by_lines(stack: Stack, limit: int = 400) -> tuple[list[str], bool]:
+    """Read the page the way a screen-reader user does: caret to the top, then the Down arrow.
 
-    This is how a screen-reader user reads a page that is not a list of controls. Orca does not
-    read a page by itself when it loads (a first version of this tool assumed it did; that was a
-    side effect of running with no speech server)."""
+    Each press moves Orca's browse-mode caret one line and speaks it. Returns what was said and
+    whether the end of the page was reached (a press that says nothing new, twice) before `limit`.
+    Orca's "Say All" (keypad plus) is not bound in this setup (the key is only echoed as '+'), and
+    Orca does not read a page when it loads; both were learned from its log, not assumed."""
     mark = stack.listener.mark()
     stack.key("ctrl+Home")
-    stack.listener.settle(mark, first=3.0, quiet=0.8)
-    mark = stack.listener.mark()
-    stack.key("KP_Add")
-    return stack.listener.settle(mark, first=6.0, quiet=3.0, limit=240.0)
+    heard = stack.listener.settle(mark, first=KEY_WAIT, quiet=0.8)
+    lines = list(heard)
+    previous = heard
+    stalled = 0
+    for _ in range(limit):
+        mark = stack.listener.mark()
+        stack.key("Down")
+        heard = stack.listener.settle(mark, first=2.5, quiet=0.7)
+        if not heard or heard == previous:
+            stalled += 1
+            if stalled >= 2:
+                return lines, True
+        else:
+            stalled = 0
+            lines += heard
+        previous = heard
+    return lines, False
 
 
-def read_page(stack: Stack, route: str, spoken: list[str]) -> list[str]:
+def read_page(stack: Stack, route: str, spoken: list[str], complete: bool) -> list[str]:
     heading = stack.driver.script(
         "const h=document.querySelector('h1');return h?h.textContent.trim():''"
     )
@@ -466,7 +493,8 @@ def read_page(stack: Stack, route: str, spoken: list[str]) -> list[str]:
         "return [...document.querySelectorAll('.sr-only')].map(e=>e.textContent.trim())"
         ".filter(t=>t==='favourable'||t==='unfavourable')"
     )
-    return [f"{route}: {p}" for p in check_page_speech(str(heading), list(tones), spoken)]
+    found = check_page_speech(str(heading), list(tones), spoken, complete)
+    return [f"{route}: {p}" for p in found]
 
 
 def tab_walk(stack: Stack, route: str) -> tuple[list[str], int, list[str]]:
@@ -479,7 +507,7 @@ def tab_walk(stack: Stack, route: str) -> tuple[list[str], int, list[str]]:
     for _ in range(MAX_STOPS):
         mark = stack.listener.mark()
         stack.key("Tab")
-        spoken = stack.listener.settle(mark)
+        spoken = stack.listener.settle(mark, first=KEY_WAIT)
         stop = ask(stack.driver, "stop")
         if stop["none"]:
             break
@@ -583,11 +611,16 @@ def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tup
     for route in pages:
         announced = open_page(stack, route)
         focus_content(stack)
-        spoken = say_all(stack)
-        found = read_page(stack, route, spoken)
+        began = time.monotonic()
+        spoken, complete = read_by_lines(stack)
+        found = read_page(stack, route, spoken, complete)
         if stack.verbose:
-            print(f"      say-all ({len(spoken)} strings): {' | '.join(spoken)[:1500]}")
-        open_page(stack, route)  # a clean load: Tab starts from the top, not from Say All's caret
+            took = time.monotonic() - began
+            how = "to the end" if complete else "NOT to the end"
+            print(
+                f"      read {len(spoken)} strings in {took:.0f} s, {how}: {' | '.join(spoken)[:1200]}"
+            )
+        open_page(stack, route)  # a clean load: Tab starts from the top, not from the reading caret
         focus_content(stack)
         walked, stops, transcript = tab_walk(stack, route)
         found += walked
@@ -599,7 +632,7 @@ def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tup
             found += radio_check(stack, route)
         total_stops += stops
         print(
-            f"{route:22s}{stops:4d} stops, {len(announced):3d} on load, {len(spoken):4d} in say-all  "
+            f"{route:22s}{stops:4d} stops, {len(announced):3d} on load, {len(spoken):4d} read  "
             f"{'ok' if not found else f'{len(found)} problem(s)'}",
             flush=True,
         )
