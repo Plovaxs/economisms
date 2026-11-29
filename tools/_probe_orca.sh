@@ -21,6 +21,7 @@ cat > "$L/inner.sh" <<'INNER'
 set -u
 L=/tmp/probe
 export GNOME_ACCESSIBILITY=1 NO_AT_BRIDGE=0
+export XDG_RUNTIME_DIR=/tmp/probe/xdg; mkdir -p -m 700 "$XDG_RUNTIME_DIR"
 echo "== session bus: $DBUS_SESSION_BUS_ADDRESS"
 /usr/libexec/at-spi-bus-launcher --launch-immediately > "$L/atspi-bus.log" 2>&1 &
 sleep 1.5
@@ -65,10 +66,12 @@ for k in Tab Tab Tab Tab Tab Tab Tab; do
   after=$(wc -l < "$L/orca.debug" 2>/dev/null || echo 0)
   echo "-- pressed $k: orca debug lines $before -> $after"
 done
-echo "== SPEECH lines"; grep -n -i "speech output\|SPEECH" "$L/orca.debug" | head -60
-echo "== orca.debug size: $(wc -c < "$L/orca.debug")"; head -c 3000 "$L/orca.debug"
+echo "== SPEECH OUTPUT lines"; grep -n "SPEECH OUTPUT" "$L/orca.debug" | head -80 | cut -c1-300
+echo "== other speech lines"; grep -n -i "speech" "$L/orca.debug" | grep -v "SPEECH AND VERBOSITY" | head -30 | cut -c1-220
+echo "== events mentioning the page"; grep -n -i "Skip to content\|First page\|Run the thing\|Probe heading\|Aurora" "$L/orca.debug" | head -30 | cut -c1-260
+echo "== orca.debug size: $(wc -c < "$L/orca.debug")"
 echo "== orca.out"; head -40 "$L/orca.out"
-echo "== speechd logs"; ls -la "$L/speechd"; tail -40 "$L/speechd"/*.log 2>/dev/null
+echo "== speechd logs"; ls -la "$L/speechd"; tail -30 "$L/speechd"/speech-dispatcher.log; cat "$L/speechd"/dummy.log
 echo "== firefox.out"; head -20 "$L/firefox.out"
 kill $FF $ORCA 2>/dev/null
 INNER
