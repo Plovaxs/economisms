@@ -1,7 +1,5 @@
 name: screen-reader
 
-# Placeholder: the real workflow lands from a branch once it has been shown to run. It exists on
-# main first because a workflow can only be dispatched by name when the default branch has it.
 on:
   workflow_dispatch:
 
@@ -9,8 +7,17 @@ permissions:
   contents: read
 
 jobs:
-  placeholder:
+  probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
-      - run: echo "placeholder"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install Orca and the X server
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends xvfb xdotool orca at-spi2-core dbus-x11 speech-dispatcher speech-dispatcher-espeak-ng python3-gi gir1.2-atspi-2.0 gsettings-desktop-schemas dconf-gsettings-backend dconf-service
+          orca --version; firefox --version; dpkg -l | grep -E 'orca|speech-dispatcher|at-spi2-core' | awk '{print $2,$3}'
+      - name: Probe
+        run: bash tools/_probe_orca.sh
