@@ -267,7 +267,6 @@ class Stack:
         self.dist = dist
         self.base_url = base_url
         self.verbose = verbose
-        self.nudge = False
         self.work = Path(tempfile.mkdtemp(prefix="screen-reader-audit-"))
         self.procs: list[subprocess.Popen[bytes]] = []
         self.env = dict(os.environ)
@@ -478,9 +477,6 @@ class Stack:
         result = self.run([tool("xdotool"), "key", "--clearmodifiers", *names])
         if result.returncode != 0:
             raise SystemExit(f"xdotool could not press {names}")
-        if self.nudge:
-            time.sleep(0.5)
-            self.run([tool("xdotool"), "key", "Shift_L"])
         return clock
 
     def stop(self) -> None:
@@ -877,7 +873,6 @@ def main() -> int:
         "--only-self-test", action="store_true", help="the self-test and nothing else"
     )
     parser.add_argument("--quick", action="store_true", help="skip the dialog check")
-    parser.add_argument("--nudge", action="store_true", help="press Shift after every key")
     parser.add_argument(
         "--verbose", action="store_true", help="print what was said at every Tab stop"
     )
@@ -886,7 +881,6 @@ def main() -> int:
     if not (args.dist or args.base_url or args.only_self_test):
         parser.error("give --dist, --base-url or --only-self-test")
     stack = Stack(args.dist, args.base_url, args.verbose)
-    stack.nudge = args.nudge
     status = 0
     try:
         stack.boot()
