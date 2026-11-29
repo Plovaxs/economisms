@@ -193,7 +193,7 @@ class Listener:
         return [u.text for u in parse_speech(chunk)]
 
     def settle(
-        self, mark: int, *, first: float = 4.0, quiet: float = 1.0, limit: float = 20.0
+        self, mark: int, *, first: float = 4.0, quiet: float = 2.5, limit: float = 25.0
     ) -> list[str]:
         """Wait until Orca has finished reacting to what was done since `mark`, then return what
         it said (the key echo dropped).
@@ -519,10 +519,18 @@ def read_by_lines(stack: Stack, limit: int = 150) -> tuple[list[str], bool]:
     lines = list(heard)
     previous = heard
     stalled = 0
+    silent_shown = 0
     for _ in range(limit):
         mark = stack.listener.mark()
         stack.key("Down")
         heard = stack.listener.settle(mark)
+        if not heard and stack.verbose and silent_shown < 3:
+            silent_shown += 1
+            print(
+                "      Down said nothing; Orca's log:",
+                *stack.listener.debug_since(mark, 14),
+                sep="\n        ",
+            )
         if not heard or heard == previous:
             stalled += 1
             if stalled >= 2:
@@ -652,6 +660,9 @@ def radio_check(stack: Stack, route: str) -> list[str]:
 
 
 def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tuple[int, list[str]]:
+    """Two passes. First every page is read line by line, with no Tab pressed, because Tab into a
+    text field puts Orca in focus mode, where its reading keys are switched off, and it stays
+    there on the next page. Then every page is walked with Tab."""
     problems: list[str] = []
     total_stops = 0
     if theme:
@@ -665,13 +676,23 @@ def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tup
         began = time.monotonic()
         spoken, complete = read_by_lines(stack)
         found = read_page(stack, route, spoken, complete)
+        took = time.monotonic() - began
+        how = "to the end" if complete else "NOT to the end"
+        print(
+            f"read  {route:20s}{len(announced):3d} on load, {len(spoken):4d} read "
+            f"in {took:3.0f} s, "
+            f"{how}  {'ok' if not found else f'{len(found)} problem(s)'}",
+            flush=True,
+        )
         if stack.verbose:
-            took = time.monotonic() - began
-            how = "to the end" if complete else "NOT to the end"
-            said_text = " | ".join(spoken)[:1200]
-            print(f"      read {len(spoken)} strings in {took:.0f} s, {how}: {said_text}")
-        open_page(stack, route)  # a clean load: Tab starts from the top, not from the reading caret
+            print(f"      {' | '.join(spoken)[:1500]}")
+        for line in found:
+            print("    ", line)
+        problems += found
+    for route in pages:
+        open_page(stack, route)
         focus_content(stack)
+        found = []
         walked, stops, transcript = tab_walk(stack, route)
         found += walked
         if not quick and route == "/":
@@ -682,7 +703,7 @@ def audit(stack: Stack, pages: list[str], theme: str | None, quick: bool) -> tup
             found += radio_check(stack, route)
         total_stops += stops
         print(
-            f"{route:22s}{stops:4d} stops, {len(announced):3d} on load, {len(spoken):4d} read  "
+            f"walk  {route:20s}{stops:4d} stops  "
             f"{'ok' if not found else f'{len(found)} problem(s)'}",
             flush=True,
         )

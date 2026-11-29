@@ -17,6 +17,11 @@ name: screen-reader
 # and npm dependencies are; they are used only to run this check, never to build what is shipped.
 on:
   workflow_dispatch:
+    inputs:
+      app:
+        description: "Also run the audit of the web app (false: only the checker's self-test)"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -67,7 +72,7 @@ jobs:
           uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
           --only-self-test --verbose --keep-logs "$RUNNER_TEMP/sr-self"
       - name: What Orca says for the app
-        if: always()
+        if: ${{ always() && inputs.app != false }}
         run: >
           bash tools/run_screen_reader_audit.sh
           uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
