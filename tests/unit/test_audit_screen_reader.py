@@ -190,6 +190,57 @@ def test_settle_waits_for_the_quiet_after_the_last_utterance_and_ignores_earlier
     assert heard == ["Docs", "link."]  # the key echo and the earlier line are not part of it
 
 
+def test_settle_waits_out_a_silent_reaction_before_a_late_answer(tmp_path: Path) -> None:
+    """Orca logs for a while (busy asking the browser questions) before it says anything: that
+    answer belongs to the key, and the wait must not end during the silent part."""
+    log = tmp_path / "orca.debug"
+    log.write_text("")
+    mark = sr.Listener(log).mark()
+
+    def react() -> None:
+        for _ in range(8):  # 0.8 s of log lines and no speech
+            time.sleep(0.1)
+            with log.open("a") as handle:
+                handle.write("10:00:00.0 - AXObject: asking the browser\n")
+        with log.open("a") as handle:
+            handle.write(_speech("Late answer link."))
+
+    thread = threading.Thread(target=react)
+    thread.start()
+    heard = sr.Listener(log).settle(mark, first=3.0, quiet=0.5, limit=10.0)
+    thread.join()
+    assert heard == ["Late answer link."]
+
+
+def test_a_reaction_with_no_speech_is_waited_out_and_reported_as_nothing_heard(
+    tmp_path: Path,
+) -> None:
+    log = tmp_path / "orca.debug"
+    log.write_text("")
+    mark = sr.Listener(log).mark()
+
+    def react() -> None:
+        for _ in range(3):
+            time.sleep(0.1)
+            with log.open("a") as handle:
+                handle.write("10:00:00.0 - KEYBINDINGS: handled, nothing to say\n")
+
+    thread = threading.Thread(target=react)
+    thread.start()
+    started = time.monotonic()
+    heard = sr.Listener(log).settle(mark, first=3.0, quiet=0.4, limit=10.0)
+    thread.join()
+    assert heard == []
+    assert time.monotonic() - started < 2.0  # it noticed the reaction and did not wait out `first`
+
+
+def test_debug_lines_about_keys_and_focus_are_picked_out_for_a_silent_stop(tmp_path: Path) -> None:
+    log = tmp_path / "orca.debug"
+    log.write_text("10:00:00.0 - KEYBINDINGS: 'Down' matches []\n10:00:00.1 - AXObject: noise\n")
+    lines = sr.Listener(log).debug_since(0)
+    assert len(lines) == 1 and "KEYBINDINGS" in lines[0]
+
+
 def test_settle_gives_up_when_nothing_is_ever_said(tmp_path: Path) -> None:
     log = tmp_path / "orca.debug"
     log.write_text("")

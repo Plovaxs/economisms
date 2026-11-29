@@ -55,10 +55,6 @@ from audit_web_pages import DEFAULT_PAGES, HEIGHT, WIDTH
 from capture_web_screenshots import STORAGE_KEY, Driver
 
 ROOT = Path(__file__).resolve().parent.parent
-# How long to wait for Orca to start speaking after a key. Orca's response to a focus change can
-# take seconds just after a page load (it is still reading the new document), and an answer that
-# arrives late is counted against the next key: a first version waited 3 s and misattributed one.
-KEY_WAIT = 6.0
 
 # Orca's line for a string it presents: `21:31:26.670278 - SPEECH OUTPUT: 'Skip to content'`, with
 # a trailing dict on some (`{'established': False}`, and with a speech server running a nested
@@ -197,23 +193,42 @@ class Listener:
         return [u.text for u in parse_speech(chunk)]
 
     def settle(
-        self, mark: int, *, first: float = 3.0, quiet: float = 0.5, limit: float = 12.0
+        self, mark: int, *, first: float = 4.0, quiet: float = 1.0, limit: float = 20.0
     ) -> list[str]:
-        """What was said since `mark`: wait up to `first` s for it to start, then until `quiet` s
-        pass with nothing new (or `limit` s in all). The key echo is dropped."""
+        """Wait until Orca has finished reacting to what was done since `mark`, then return what
+        it said (the key echo dropped).
+
+        "Finished" is judged by Orca's whole debug log, not by its speech: wait up to `first` s
+        for the log to start growing (Orca has noticed), then until it has not grown for `quiet`
+        s (Orca is idle), or `limit` s in all. Waiting for speech alone cannot tell a control
+        that is silent from one Orca has not got to yet, and an answer that came late was then
+        counted against the next key: the first version did that and every stop was off by one.
+        Orca is slower than a person tabbing, because every event is a series of questions to the
+        browser."""
         began = time.monotonic()
-        seen = 0
-        changed = began
+        size = self.mark()
+        last = began if size > mark else None
         while True:
             now = time.monotonic()
-            texts = drop_key_echo(self.texts_since(mark))
-            if len(texts) != seen:
-                seen, changed = len(texts), now
-            if seen and now - changed >= quiet:
-                return texts
-            if now - began >= (limit if seen else first):
-                return texts
+            current = self.mark()
+            if current != size:
+                size, last = current, now
+            if last is None:
+                if now - began >= first:
+                    break
+            elif now - last >= quiet or now - began >= limit:
+                break
             time.sleep(0.05)
+        return drop_key_echo(self.texts_since(mark))
+
+    def debug_since(self, mark: int, limit: int = 10) -> list[str]:
+        """Lines of Orca's log about keys, focus and the caret since `mark`: why it was silent."""
+        with self.path.open("rb") as handle:
+            handle.seek(mark)
+            chunk = handle.read().decode("utf-8", "replace")
+        pattern = re.compile(r"KEYBINDINGS|INPUT EVENT HANDLER|CARET|locus of focus|SayAll|SAY ALL")
+        hits = [ln[:180] for ln in chunk.splitlines() if pattern.search(ln)]
+        return hits[:limit]
 
 
 class Stack:
@@ -441,7 +456,7 @@ def open_page(stack: Stack, route: str) -> list[str]:
     """Load a route and return what Orca said while the page was read on load."""
     mark = stack.listener.mark()
     stack.driver.call("POST", stack.driver.at("/url"), {"url": stack.url + route})
-    spoken = stack.listener.settle(mark, first=8.0, quiet=1.5, limit=40.0)
+    spoken = stack.listener.settle(mark, first=8.0, quiet=2.5, limit=40.0)
     focus_content(stack)
     return spoken
 
@@ -457,7 +472,7 @@ def focus_content(stack: Stack) -> None:
     time.sleep(1.0)  # Orca is still busy with the new document; keys sent now are answered late
 
 
-def read_by_lines(stack: Stack, limit: int = 400) -> tuple[list[str], bool]:
+def read_by_lines(stack: Stack, limit: int = 150) -> tuple[list[str], bool]:
     """Read the page the way a screen-reader user does: caret to the top, then the Down arrow.
 
     Each press moves Orca's browse-mode caret one line and speaks it. Returns what was said and
@@ -466,14 +481,20 @@ def read_by_lines(stack: Stack, limit: int = 400) -> tuple[list[str], bool]:
     Orca does not read a page when it loads; both were learned from its log, not assumed."""
     mark = stack.listener.mark()
     stack.key("ctrl+Home")
-    heard = stack.listener.settle(mark, first=KEY_WAIT, quiet=0.8)
+    heard = stack.listener.settle(mark)
+    if not heard and stack.verbose:
+        print(
+            "      ctrl+Home said nothing; Orca's log:",
+            *stack.listener.debug_since(mark),
+            sep="\n        ",
+        )
     lines = list(heard)
     previous = heard
     stalled = 0
     for _ in range(limit):
         mark = stack.listener.mark()
         stack.key("Down")
-        heard = stack.listener.settle(mark, first=2.5, quiet=0.7)
+        heard = stack.listener.settle(mark)
         if not heard or heard == previous:
             stalled += 1
             if stalled >= 2:
@@ -507,7 +528,7 @@ def tab_walk(stack: Stack, route: str) -> tuple[list[str], int, list[str]]:
     for _ in range(MAX_STOPS):
         mark = stack.listener.mark()
         stack.key("Tab")
-        spoken = stack.listener.settle(mark, first=KEY_WAIT)
+        spoken = stack.listener.settle(mark)
         stop = ask(stack.driver, "stop")
         if stop["none"]:
             break
@@ -520,6 +541,8 @@ def tab_walk(stack: Stack, route: str) -> tuple[list[str], int, list[str]]:
         role, label = accessible(stack.driver)
         name = f"{route} {stop['tag'].lower()} '{stop['text']}'"
         transcript.append(f"{role:12s} {label[:40]!r:44s} -> {' | '.join(spoken)}")
+        if not spoken and stack.verbose:
+            transcript += [f"        dbg: {line}" for line in stack.listener.debug_since(mark)]
         if stop["tag"] == "SUMMARY":
             continue  # a native disclosure widget: Gecko gives it no role, Orca's wording varies
         if role in EMPTY_ROLES:
