@@ -322,3 +322,44 @@ def test_the_orca_settings_file_turns_off_reading_on_load_and_names_every_sectio
     assert set(saved) == {"general", "profiles", "pronunciations", "keybindings"}
     assert saved["profiles"]["default"]["profile"] == ["Default", "default"]
     assert (tmp_path / "orca-prefs" / "app-settings").is_dir()
+
+
+def test_a_terminal_delivers_every_line_at_once_where_a_plain_file_holds_it_back(
+    tmp_path: Path,
+) -> None:
+    """Why Orca is given a pseudo-terminal: its debug log, a regular file, is written in blocks, so
+    a spoken string reached the disk late and was counted against the next key. A terminal makes
+    Python write line by line, and `pump` copies the lines on as they come."""
+    import os
+    import subprocess
+    import tty
+
+    writer = (
+        "import sys, time\n"
+        "f = open(sys.argv[1], 'w')\n"  # the same call Orca makes for its debug file
+        "f.write('first line\\n')\n"  # and no flush
+        "time.sleep(2)\n"
+    )
+    plain = tmp_path / "plain.log"
+    child = subprocess.Popen([sys.executable, "-c", writer, str(plain)])  # noqa: S603
+    time.sleep(1.0)
+    held_back = plain.read_text()
+    child.wait()
+
+    master, slave = os.openpty()
+    tty.setraw(slave)
+    copied = tmp_path / "copied.log"
+    thread = threading.Thread(target=sr.pump, args=(master, copied), daemon=True)
+    thread.start()
+    child = subprocess.Popen([sys.executable, "-c", writer, os.ttyname(slave)])  # noqa: S603
+    try:
+        deadline = time.monotonic() + 3.0
+        while time.monotonic() < deadline and not (copied.exists() and copied.read_text()):
+            time.sleep(0.05)
+        delivered = copied.read_text() if copied.exists() else ""
+    finally:
+        child.wait()
+        os.close(slave)
+        os.close(master)
+    assert held_back == ""  # a regular file: nothing yet, one second after the write
+    assert delivered == "first line\n"  # a terminal: there, with the child still running

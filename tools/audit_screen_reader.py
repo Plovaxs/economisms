@@ -43,6 +43,7 @@ import sys
 import tempfile
 import threading
 import time
+import tty
 import urllib.request
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -177,6 +178,26 @@ def check_page_speech(
     return problems
 
 
+def pump(source_fd: int, destination: Path) -> None:
+    """Copy everything read from `source_fd` into `destination`, flushing after every read.
+
+    Orca writes its debug log through an ordinary Python file, which is buffered in blocks when it
+    is a regular file: lines reach the disk seconds late, in bursts, and a spoken string can sit in
+    the buffer until later output pushes it out. That showed as speech that arrived "with the next
+    key", and it made "the log is quiet" meaningless. Python buffers by line when the file is a
+    terminal, so Orca is given a pseudo-terminal and this copies what it prints."""
+    with destination.open("ab") as out:
+        while True:
+            try:
+                data = os.read(source_fd, 65536)
+            except OSError:  # the other end was closed: Orca has exited
+                return
+            if not data:
+                return
+            out.write(data.replace(b"\r\n", b"\n"))
+            out.flush()
+
+
 class Listener:
     """Reads Orca's debug log as it grows."""
 
@@ -197,7 +218,7 @@ class Listener:
         return [u.text for u in self.utterances_since(mark)]
 
     def settle(
-        self, mark: int, *, first: float = 4.0, quiet: float = 2.5, limit: float = 25.0
+        self, mark: int, *, first: float = 6.0, quiet: float = 1.5, limit: float = 25.0
     ) -> list[str]:
         """Wait until Orca has finished reacting to what was done since `mark`, then return what
         it said (the key echo dropped).
@@ -254,6 +275,7 @@ class Stack:
         self.window = ""
         self.orca_log = self.work / "orca.debug"
         self.listener = Listener(self.orca_log)
+        self._pty: tuple[int, int] | None = None
 
     @property
     def driver(self) -> Driver:
@@ -369,10 +391,14 @@ class Stack:
                 "true",
             ]
         )
+        master, slave = os.openpty()
+        tty.setraw(slave)  # no newline translation on the way through
+        self._pty = (master, slave)
+        threading.Thread(target=pump, args=(master, self.orca_log), daemon=True).start()
         self.start(
             [
                 tool("orca"),
-                f"--debug-file={self.orca_log}",
+                f"--debug-file={os.ttyname(slave)}",
                 "-u",
                 str(self.work / "orca-prefs"),
                 "--replace",
@@ -446,7 +472,7 @@ class Stack:
         self.run([tool("xdotool"), "windowfocus", "--sync", self.window])
 
     def key(self, *names: str) -> float:
-        """Press keys; returns the time of the press as seconds since midnight (Orca's log clock)."""
+        """Press keys; returns when, in seconds since midnight (the clock Orca's log uses)."""
         pressed = time.localtime()
         clock = pressed.tm_hour * 3600 + pressed.tm_min * 60 + pressed.tm_sec + (time.time() % 1)
         result = self.run([tool("xdotool"), "key", "--clearmodifiers", *names])
@@ -470,6 +496,13 @@ class Stack:
                 proc.wait(timeout=10)
             except subprocess.TimeoutExpired:
                 proc.kill()
+        if self._pty is not None:
+            for fd in self._pty:
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+            self._pty = None
 
     def keep_logs(self, destination: Path) -> None:
         destination.mkdir(parents=True, exist_ok=True)
