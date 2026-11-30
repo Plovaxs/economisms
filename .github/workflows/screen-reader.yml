@@ -11,8 +11,20 @@ name: screen-reader
 # It is not NVDA, JAWS or VoiceOver (what most people actually use), not a person, not a statement
 # that the pages are pleasant or fast to use with a screen reader. The tool first checks itself on
 # two fixture pages (one clean, one with three planted defects) and fails unless it finds every
-# planted defect and nothing on the clean page.
+# planted defect and nothing on the clean page; and the app audit only runs once that has passed.
+# (Before it was in this form, the self-test was run four times in one job on the same code: it
+# passed all four.)
 #
+# What it found while being built, so that the next person does not repeat it: Orca's debug log is
+# written in blocks when it is a file, so speech reached it seconds late and was counted against the
+# next key (it is given a pseudo-terminal now); Orca reads a page aloud by itself when it loads
+# unless told not to (its own setting is written, as a user could); its reading keys are off in
+# focus mode, which it is still in from the address bar unless focus really moves out and back (F6
+# twice); and Orca does not take arrow keys for a radio group in browse mode, so the arrow-key
+# behaviour is the keyboard audit's job (tools/audit_web_keyboard.py), not this one's.
+#
+# Pages: the ones with a status mark, a dialog, radio groups and the lab. It takes about 40 minutes,
+# because each key waits for Orca to finish: that is why it does not run on every push.
 # The apt packages are Ubuntu's, signed by the Ubuntu archive but not hash-locked the way the Python
 # and npm dependencies are; they are used only to run this check, never to build what is shipped.
 on:
@@ -22,6 +34,16 @@ on:
         description: "Also run the audit of the web app (false: only the checker's self-test)"
         type: boolean
         default: true
+  schedule:
+    - cron: "41 4 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "frontend/src/**"
+      - "frontend/package-lock.json"
+      - "tools/audit_screen_reader.py"
+      - "tools/run_screen_reader_audit.sh"
+      - ".github/workflows/screen-reader.yml"
 
 permissions:
   contents: read
@@ -71,18 +93,8 @@ jobs:
           bash tools/run_screen_reader_audit.sh
           uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
           --only-self-test --verbose --keep-logs "$RUNNER_TEMP/sr-self"
-      - name: Throwaway - the self-test three more times, to see how often it is not the same
-        if: always()
-        continue-on-error: true
-        run: |
-          for i in 1 2 3; do
-            echo "=== repeat $i"
-            bash tools/run_screen_reader_audit.sh \
-              uv run --no-sync --python 3.12 python tools/audit_screen_reader.py \
-              --only-self-test --verbose || echo "=== repeat $i FAILED"
-          done
       - name: What Orca says for the app
-        if: ${{ always() && inputs.app != false }}
+        if: ${{ inputs.app != false }}
         run: >
           bash tools/run_screen_reader_audit.sh
           uv run --no-sync --python 3.12 python tools/audit_screen_reader.py

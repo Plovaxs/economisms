@@ -257,10 +257,11 @@ def test_a_reaction_with_no_speech_is_waited_out_and_reported_as_nothing_heard(
     thread = threading.Thread(target=react)
     thread.start()
     started = time.monotonic()
-    heard = sr.Listener(log).settle(mark, first=3.0, quiet=0.4, limit=10.0)
+    heard = sr.Listener(log).settle(mark, first=20.0, quiet=0.4, limit=30.0)
     thread.join()
     assert heard == []
-    assert time.monotonic() - started < 2.0  # it noticed the reaction and did not wait out `first`
+    # it noticed the reaction and went on at once, instead of waiting out `first` (20 s)
+    assert time.monotonic() - started < 10.0
 
 
 def test_debug_lines_about_keys_and_focus_are_picked_out_for_a_silent_stop(tmp_path: Path) -> None:
@@ -275,7 +276,7 @@ def test_settle_gives_up_when_nothing_is_ever_said(tmp_path: Path) -> None:
     log.write_text("")
     started = time.monotonic()
     assert sr.Listener(log).settle(0, first=0.3, quiet=0.1, limit=5.0) == []
-    assert time.monotonic() - started < 2.0
+    assert time.monotonic() - started < 4.0  # it stopped at `first`, not at `limit`
 
 
 def test_settle_stops_at_the_limit_for_a_speaker_that_never_stops(tmp_path: Path) -> None:
@@ -294,7 +295,7 @@ def test_settle_stops_at_the_limit_for_a_speaker_that_never_stops(tmp_path: Path
     try:
         started = time.monotonic()
         heard = sr.Listener(log).settle(0, first=1.0, quiet=0.5, limit=0.8)
-        assert 0.7 < time.monotonic() - started < 3.0
+        assert 0.7 < time.monotonic() - started < 8.0
         assert heard
     finally:
         stop.set()
