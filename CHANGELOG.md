@@ -23,8 +23,9 @@ semantic-version history that never happened before `0.2.0`. Newest first.
   before, only the protocol's DOI was there and it could be read as the software's. The README no longer calls the
   confirmatory protocol a draft that "binds nothing until frozen" (it was frozen and anchored on 26 November 2026, and
   Finding 23 is its first run), and the protocol's "Open items before the freeze" table is marked historical. The
-  release runbook records that Zenodo is connected, so releases from 0.6.0 on should be archived with a DOI each (to be
-  checked after the tag, not assumed); 0.5.4 and earlier have none. No code changed.
+  release runbook records that Zenodo is connected, so releases from 0.6.0 on are archived with a DOI each: 0.6.0 is
+  `10.5281/zenodo.24678464`, read off the public Zenodo record after the tag (created nine seconds after the release
+  was published); 0.5.4 and earlier have none. No code changed in this entry.
 
 - **A screen reader was run, and the macOS leg is now a required check.** A new `screen-reader` workflow
   (`tools/audit_screen_reader.py`, with `run_screen_reader_audit.sh`) runs Orca 46 on a virtual display with Firefox,
