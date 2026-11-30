@@ -29,7 +29,7 @@ semantic-version history that never happened before `0.2.0`. Newest first.
   new unit tests, six deliberate breakages of the tool all caught. Not NVDA, JAWS or VoiceOver, and not a person. The
   `desktop-platforms` macOS leg is a required check after seven green runs in a row (the rule fixed before counting) and
   also runs weekly. A placeholder workflow pushed to `main` along the way failed the supply-chain posture test and left CI
-  red for one commit (fixed in the next; both workflows are now in that test's list).
+  red for one commit (fixed in the next; both workflows are now in that test's list), and the step condition that decides whether the app is audited skipped it on every push and schedule (an empty string equals `false` in an Actions expression) until a run on `main` showed three green minutes: fixed, with a test that fails on the old condition.
 
 - **Colour vision, keyboard and screen-reader structure, and the desktop on Windows and macOS: measured instead of "not checked".**
   A colour-vision simulator (Machado 2009 with an OKLab distance, `frontend/src/settings/vision.ts`) showed the

@@ -59,3 +59,19 @@ def test_the_original_failure_is_a_parse_error() -> None:
         yaml.safe_load(broken)
     quoted = "steps:\n  - run: python -m pip install --only-binary=':all:' -r requirements.txt\n"
     assert yaml.safe_load(quoted)["steps"][0]["run"].endswith("requirements.txt")
+
+
+def test_the_screen_reader_audit_step_runs_on_a_push_and_a_schedule_not_only_on_a_dispatch() -> (
+    None
+):
+    """`inputs` is empty on a push or a schedule, and in an Actions expression an empty string is
+    equal to `false`: the condition `inputs.app != false` skipped the audit of the app on exactly
+    the runs that exist to run it, and the run still showed green. The condition must say which
+    event it is about."""
+    workflow = load(ROOT / ".github" / "workflows" / "screen-reader.yml")
+    steps = workflow["jobs"]["orca"]["steps"]
+    audit = next(s for s in steps if s.get("name") == "What Orca says for the app")
+    condition = str(audit["if"])
+    assert "inputs.app != false" not in condition
+    assert "github.event_name != 'workflow_dispatch'" in condition
+    assert "inputs.app" in condition  # a dispatch can still ask for the self-test alone

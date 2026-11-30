@@ -94,7 +94,9 @@ jobs:
           uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
           --only-self-test --verbose --keep-logs "$RUNNER_TEMP/sr-self"
       - name: What Orca says for the app
-        if: ${{ inputs.app != false }}
+        # `inputs` is empty on a push or a schedule, and an empty string equals `false` in an expression:
+        # `inputs.app != false` skipped the audit on exactly the runs that exist to run it.
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.app }}
         run: >
           bash tools/run_screen_reader_audit.sh
           uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
