@@ -23,7 +23,7 @@ name: screen-reader
 # twice); and Orca does not take arrow keys for a radio group in browse mode, so the arrow-key
 # behaviour is the keyboard audit's job (tools/audit_web_keyboard.py), not this one's.
 #
-# Pages: the ones with a status mark, a dialog, radio groups and the lab. It takes about 40 minutes,
+# Pages: the ones with a status mark, a dialog, radio groups and the lab. It takes about half an hour,
 # because each key waits for Orca to finish: that is why it does not run on every push.
 # The apt packages are Ubuntu's, signed by the Ubuntu archive but not hash-locked the way the Python
 # and npm dependencies are; they are used only to run this check, never to build what is shipped.

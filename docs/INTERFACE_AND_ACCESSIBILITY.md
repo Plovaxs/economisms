@@ -143,7 +143,7 @@ web as the browser, in the same engine ported to Python (`desktop/orbit3d.py`).
   checker is shown to be able to fail: it first runs on two small pages, one clean and one with three planted defects
   (a decorative symbol that is not hidden, a button with no name, a focusable element that says nothing), and fails
   unless the clean page passes and all three are found. It passed that self-test in all four runs of its final
-  version. One run takes about 40 minutes, because every key waits for Orca to finish, so it runs when the frontend
+  version. One run takes about half an hour (27 minutes on `main`), because every key waits for Orca to finish, so it runs when the frontend
   changes and once a week. The counts vary by a few strings between runs (a wrapped line can be read twice).
 * **A real browser, with the real Content-Security-Policy.** The demo edition was served by this project's own
   gateway (`style-src 'self'`, `script-src 'self'`) and driven in headless Firefox: the palette changed the
