@@ -2,9 +2,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "version": 1,
-  "serialNumber": "urn:uuid:ef0323ec-17c2-4521-b0ac-2b578c9d6887",
+  "serialNumber": "urn:uuid:b647c624-115d-4013-8dbd-60fc72d8a62f",
   "metadata": {
-    "timestamp": "2026-11-24T16:32:14.515096757Z",
+    "timestamp": "2026-11-30T08:21:56.162000043Z",
     "tools": [
       {
         "vendor": "Astral Software Inc.",
@@ -14,9 +14,9 @@
     ],
     "component": {
       "type": "library",
-      "bom-ref": "prometheus-econ-1@0.5.4",
+      "bom-ref": "prometheus-econ-1@0.6.0",
       "name": "prometheus-econ",
-      "version": "0.5.4",
+      "version": "0.6.0",
       "properties": [
         {
           "name": "uv:package:is_project_root",
@@ -7658,7 +7658,7 @@
       "ref": "numpy-17@2.5.4"
     },
     {
-      "ref": "prometheus-econ-1@0.5.4",
+      "ref": "prometheus-econ-1@0.6.0",
       "dependsOn": [
         "cryptography-5@50.0.2",
         "jsonschema-10@4.26.0",

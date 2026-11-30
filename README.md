@@ -6,7 +6,7 @@
 
 [![Tests](https://img.shields.io/badge/tests-5%2C446%20passing-brightgreen)](./docs/PR_LEDGER.md)
 [![CI](https://github.com/Plovaxs/economisms/actions/workflows/ci.yml/badge.svg)](https://github.com/Plovaxs/economisms/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.5.4-informational)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.6.0-informational)](./CHANGELOG.md)
 [![Lint & Types](https://img.shields.io/badge/ruff%20%2B%20mypy--strict-clean-brightgreen)](./CHECKLIST_STATUS.md)
 [![Blueprint coverage](https://img.shields.io/badge/blueprint%20coverage-361%2F374%20(96.5%25)-blue)](./CHECKLIST_STATUS.md)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](./pyproject.toml)
@@ -564,8 +564,9 @@ src/prometheus/
   recovery/        authenticated encrypted local job snapshots and verified recovery
   data_ingestion/  external data source connectors (point-in-time schema)
   orchestration/   demo, benchmark/study and replay runners
-  confirmatory/    analysis code for the draft confirmatory protocol: reproduces Findings 8, 15 and 18 on
-                   the old data, and refuses to read untouched data until the protocol is frozen
+  confirmatory/    analysis code for the confirmatory protocol (frozen 26 November 2026): reproduces Findings
+                   8, 15 and 18 on the old data, ran E1 to E4 once on untouched data (Finding 23), and
+                   refuses to read untouched data until the freeze record is complete
   trading_readiness/ mock-only mechanisms for the EXT checklist; no network, no broker SDK, never imported
                    by the service, dashboard or jobs (see Status & disclaimers)
 tests/
@@ -610,7 +611,7 @@ subsystems that need no extra dependency still work on a base install that never
 | Read it as one paper | [docs/FINAL_PAPER.md](./docs/FINAL_PAPER.md) |
 | See the frozen hypotheses | [docs/FINAL_PROJECT_HYPOTHESES.md](./docs/FINAL_PROJECT_HYPOTHESES.md) |
 | Re-run the findings yourself and report what you got | [docs/REPLICATION_GUIDE.md](./docs/REPLICATION_GUIDE.md) |
-| Test them on data this project has never used | [docs/CONFIRMATORY_PROTOCOL.md](./docs/CONFIRMATORY_PROTOCOL.md) (a draft; it binds nothing until frozen) |
+| Test them on data this project has never used | [docs/CONFIRMATORY_PROTOCOL.md](./docs/CONFIRMATORY_PROTOCOL.md) (frozen 26 November 2026 and anchored on Zenodo, [DOI 10.5281/zenodo.24557019](https://doi.org/10.5281/zenodo.24557019); the first run is Finding 23; one maintainer, no independent review) |
 | See an external technical audit answered item by item | [docs/audit/REGISTER.md](./docs/audit/REGISTER.md) |
 | Know what comes next, and what will not | [docs/ROADMAP.md](./docs/ROADMAP.md) |
 | Deploy the web stack | [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md), [docs/OPERATIONS_RUNBOOK.md](./docs/OPERATIONS_RUNBOOK.md) |

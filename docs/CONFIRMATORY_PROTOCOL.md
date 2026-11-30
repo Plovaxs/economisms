@@ -239,6 +239,11 @@ A test also caught a real defect while this was written: a month written as `202
 
 ## Open items before the freeze
 
+> **Historical.** This table was written before the freeze of 26 November 2026 and is kept as the record of what was
+> open then. A row that says "not yet frozen" or "the freeze record is still empty" was true on the day it was
+> written, not now: the freeze record is filled in, the protocol is anchored (top of this file) and Finding 23 is the
+> first run. This note was added on 30 November 2026, after the archived snapshot `protocol-v1`, which it does not touch.
+
 | Item | Status |
 | --- | --- |
 | Analysis code for E1-E3, shown to reproduce Findings 8, 15 and 18 on old data | **done** (see above) |

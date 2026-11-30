@@ -43,6 +43,10 @@ build provenance**, and creates the release. Nothing is published if any earlier
    `HOME`, `ECONOSIM_INSTALL_DIR`, `ECONOSIM_BIN` and `XDG_DATA_HOME` pointed at a scratch directory, then
    `econosim desktop --check` and `econosim doctor` (both must say "all clear"), then `--uninstall`.
 4. Update the README if a count changed, and the notes.
+5. Check that Zenodo archived the release: the concept DOI `10.5281/zenodo.24557018` should resolve to it, and the
+   record's version should equal the tag. If it did not, say so in the release notes; do not write a DOI for a
+   release that has none. Zenodo's version DOI for the new release is not known before the tag, so it is not in
+   `CITATION.cff` at release time; the concept DOI is.
 
 ## If a release is wrong
 
@@ -54,4 +58,6 @@ maintainer's decision, not a routine step.
 
 No container image is pushed to a registry, nothing is signed with a long-lived key, and no desktop binary is built
 (a bundled Qt would carry LGPL obligations; see `docs/LICENSE_INVENTORY.md`). A DOI needs the maintainer to connect
-an archive such as Zenodo to the repository once; after that, each release is archived.
+an archive such as Zenodo to the repository once; that was done on 26 November 2026 (Zenodo archived the tag
+`protocol-v1`), so a release published after that date is archived and gets its own version DOI. Releases up to
+0.5.4 predate the connection and have none.
