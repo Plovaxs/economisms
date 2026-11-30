@@ -16,6 +16,21 @@ semantic-version history that never happened before `0.2.0`. Newest first.
 
 ## [Unreleased]
 
+- **A screen reader was run, and the macOS leg is now a required check.** A new `screen-reader` workflow
+  (`tools/audit_screen_reader.py`, with `run_screen_reader_audit.sh`) runs Orca 46 on a virtual display with Firefox,
+  sends real key events and reads Orca's own log of what it sent to speech (synthesised by eSpeak NG, the audio
+  discarded). On six pages it read each page to its end, pressed Tab through 200 stops and opened the command palette:
+  Orca said the heading, the accessible name and role of every stop, "dialog" and its name for the palette, the hidden
+  words `favourable`/`unfavourable` and not the check mark or the cross, and all 55 radio buttons of the settings page
+  with the right state. It found no defect in the app; its first versions found five of their own (a block-buffered
+  debug log that made speech arrive "with the next key", Orca's read-on-load, focus mode, an unbound say-all key, and an
+  arrow-key radio check that Orca does not pass in browse mode), each fixed. The checker first runs on a clean and a
+  three-defect fixture page and fails unless it finds all three (it passed four times in a row in its final form); 38
+  new unit tests, six deliberate breakages of the tool all caught. Not NVDA, JAWS or VoiceOver, and not a person. The
+  `desktop-platforms` macOS leg is a required check after seven green runs in a row (the rule fixed before counting) and
+  also runs weekly. A placeholder workflow pushed to `main` along the way failed the supply-chain posture test and left CI
+  red for one commit (fixed in the next; both workflows are now in that test's list).
+
 - **Colour vision, keyboard and screen-reader structure, and the desktop on Windows and macOS: measured instead of "not checked".**
   A colour-vision simulator (Machado 2009 with an OKLab distance, `frontend/src/settings/vision.ts`) showed the
   "colour-vision-safe" chart colours were not safe (3.3 to 5.2 apart under tritanopia, deuteranopia and protanopia, against a floor

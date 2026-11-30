@@ -163,7 +163,7 @@ result with its verdict. In this demo recording the more complex model does not 
 A command palette over every page, theme, switch and model; twelve themes in the spirit of the omarchy and
 Hyprland rices (each one held to WCAG contrast in the tests); and an interactive 3D model web. Everything is
 in the **Settings** page and keyboard-reachable. [docs/INTERFACE_AND_ACCESSIBILITY.md](./docs/INTERFACE_AND_ACCESSIBILITY.md)
-says what is verified, and what is not (no screen reader was used, and nothing here is a conformance claim).
+says what is verified, and what is not (Orca, one screen reader, was run over six pages in CI and found nothing to fix; NVDA, JAWS and VoiceOver were not, no person used it, and nothing here is a conformance claim).
 
 <table>
 <tr>
@@ -306,7 +306,7 @@ wheel install opens but its data-driven labs cannot run (found by testing a clea
 still published for the API). The installer pins every dependency to `uv.lock`, so `econosim doctor`
 agrees with the install, and was tested here from nothing to "desktop check: all clear" (real job run,
 data files verified). **Platforms:** Linux is the supported system. On macOS the desktop tests pass on a
-CI runner (697 passed, 27 skipped with a reason; the window opens and the explorers work, running a job is reported unavailable, and
+CI runner, seven runs in a row and now every week (697 passed, 27 skipped with a reason; the window opens and the explorers work, running a job is reported unavailable, and
 nothing was put on a real screen); on Windows the desktop cannot run, and `econosim desktop` says so (details in
 [docs/INTERFACE_AND_ACCESSIBILITY.md](./docs/INTERFACE_AND_ACCESSIBILITY.md)). **Not tested:** a graphical launch from the menu entry on
 a machine other than this one.

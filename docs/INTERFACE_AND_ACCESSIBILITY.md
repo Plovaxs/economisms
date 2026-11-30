@@ -121,6 +121,30 @@ web as the browser, in the same engine ported to Python (`desktop/orbit3d.py`).
   field for a ring, trusted a computed outline that Firefox does not paint on an SVG element, and measured a
   sliding skip link mid-transition) and each of those was found by checking it against a build known to be
   right or wrong before believing a clean result.
+* **A screen reader was run: Orca, in CI.** `tools/audit_screen_reader.py`, run by the `screen-reader` workflow, starts
+  Orca 46 on a virtual X display (Xvfb) with a private D-Bus and AT-SPI bus, Firefox 160 driven through geckodriver,
+  and sends real X key events (`xdotool`). What Orca sends to speech is read from its own debug log
+  (`SPEECH OUTPUT`); the text goes through speech-dispatcher to the eSpeak NG synthesiser and the audio is thrown away
+  (libao's `null` driver), so nobody hears anything: the words are what is checked, not the voice. On six pages of the
+  demo edition (home, economy explorer, balance sheets, portfolio risk, settings, the MARL lab) it reads each page from
+  top to bottom with the arrow keys, as a browse-mode user does (between about 65 and 260 strings a page, every page
+  to its end), and checks that the page heading is spoken, that no decorative symbol is (the check mark and the cross
+  are hidden from it; the word `favourable` or `unfavourable` is what it reads), and that every radio button is
+  announced with its state (on the settings page 55 announced for 55 radio buttons, 15 "selected" and 40 "not
+  selected", as in the page). It presses Tab through every stop (200 of them) and checks that what Orca said contains
+  the accessible name and the role the browser computes (links, push buttons, spin buttons, radio buttons). It opens
+  the command palette with Ctrl+K and checks that Orca says "dialog" and its name. **It found no defect in the app.**
+  Every failure on the way was the checker's own: a debug log that is written in blocks, so speech reached it seconds
+  late and was counted against the next key (Orca is now given a pseudo-terminal, which Python writes line by line);
+  Orca reading the page aloud by itself as it loads (its own preference, now off, as a user can set it); its reading
+  keys being off in focus mode, which it is still in from the address bar unless focus really leaves the page and
+  comes back (F6 twice); a keypad-plus "say all" that did nothing in this setup (it was only echoed), so pages are read
+  with the arrow keys; and a radio-group check by arrow key, which Orca does not pass in browse mode (see below). The
+  checker is shown to be able to fail: it first runs on two small pages, one clean and one with three planted defects
+  (a decorative symbol that is not hidden, a button with no name, a focusable element that says nothing), and fails
+  unless the clean page passes and all three are found. It passed that self-test in all four runs of its final
+  version. One run takes about 40 minutes, because every key waits for Orca to finish, so it runs when the frontend
+  changes and once a week. The counts vary by a few strings between runs (a wrapped line can be read twice).
 * **A real browser, with the real Content-Security-Policy.** The demo edition was served by this project's own
   gateway (`style-src 'self'`, `script-src 'self'`) and driven in headless Firefox: the palette changed the
   theme, the choice survived a reload, the 3D canvas was painted, a drag rotated it, large text and the
@@ -135,11 +159,16 @@ web as the browser, in the same engine ported to Python (`desktop/orbit3d.py`).
 
 ## What has not been checked
 
-* **No screen reader has been listened to.** The accessibility tree that a screen reader reads (roles, names,
-  focus order) is read and checked through the browser (see the audit above), but no speech was heard from NVDA,
-  VoiceOver, JAWS or Orca, and no switch device was tried. Orca is installed on the development machine and was
-  not run, on purpose: its only display is the person's own desktop session, and a screen reader takes over that
-  session's keyboard. Whether the pages are *good* to listen to is unknown.
+* **One screen reader, and no person.** Orca 46 was run (see above), on Linux, in English, in Firefox, on six of the
+  fifteen pages. NVDA, JAWS and VoiceOver, which most blind and low-vision people use, on Windows and macOS, in other
+  browsers and with other wording, were not run, and no switch device was tried. The audit measures what Orca says,
+  not whether the pages are *good* to listen to: how long it takes to reach a number, whether the order makes sense
+  to a person, whether the descriptions are enough. Nobody who relies on a screen reader has used this. Orca's "read
+  the page when it loads" preference was off for the audit (a user can turn it off; one who leaves it on hears the
+  page read aloud as it loads, which was not measured). In browse mode Orca keeps the arrow keys for its own cursor,
+  so a radio group is operated in focus mode there; the arrow keys of the radio groups are checked by the keyboard
+  audit with direct key events, not through Orca. The 3D canvas is not read by any of this, and the apt packages
+  that provide Orca are not hash-locked like the Python and npm dependencies (they only run this check).
 * **No formal audit.** This is not a WCAG conformance claim and no one independent has reviewed it.
 * **The 3D canvas is not itself readable by assistive technology.** What it offers instead is a live
   announcement of the selected model, keyboard stepping through models, the model card beside it, and the 2D
@@ -159,7 +188,11 @@ web as the browser, in the same engine ported to Python (`desktop/orbit3d.py`).
   cannot be imported (`No module named 'fcntl'`, 9 collection errors on the first valid run), so `econosim desktop`
   refuses with a message and exit 2 (`test_desktop_platform.py`, run on the Windows leg together with the real
   command). **macOS** (Apple silicon, Python 3.12): 697 of the 724 desktop tests pass, 27 are skipped with a reason and
-  none fail. 22 of the skips need the isolated job worker, which needs Linux (parent-death signalling, resource
+  none fail. It is a required check of that workflow since seven runs in a row were green (two from pushes, then five
+  dispatched one at a time on the same desktop code; the rule was written down before they were counted), and it also
+  runs once a week because `macos-latest` moves. It is not a required status check of the branch protection: a
+  workflow that runs only when desktop files change would leave every other pull request waiting for a check that
+  never reports. 22 of the skips need the isolated job worker, which needs Linux (parent-death signalling, resource
   limits): on macOS the window opens and the explorers work, but running a job is reported unavailable, by design, and
   that is shown in the status bar and the storage card. One more skip is the explorer child's CPU limit, which is applied
   only on Linux: on macOS a calculation has the wall-clock limit and no CPU backstop. The first runs found tests that

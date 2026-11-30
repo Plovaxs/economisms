@@ -28,6 +28,8 @@ EXPECTED = {
     "release.yml",
     "installer-smoke.yml",
     "mutation-check.yml",
+    "desktop-platforms.yml",
+    "screen-reader.yml",
 }
 
 

@@ -1,19 +1,114 @@
 name: screen-reader
 
-# Placeholder: the real workflow lands from a branch once it has been shown to run. It exists on
-# main first because a workflow can only be dispatched by name when the default branch has it.
+# Does a real screen reader say sensible things when it reads the web app? Until this workflow
+# existed the answer was "no screen reader was run" (README, docs/INTERFACE_AND_ACCESSIBILITY.md).
+# This runs Orca (the GNOME screen reader) in a virtual X display on a Linux runner, with Firefox
+# driven by geckodriver and keys sent as real X key events, and reads Orca's own debug log for what
+# it sent to speech. The text goes through speech-dispatcher to the eSpeak NG synthesiser and the
+# audio is discarded (libao's null driver), so nobody hears anything: the words are what is checked.
+#
+# What this is evidence for, and what it is not: it says what ORCA says for these pages, in English.
+# It is not NVDA, JAWS or VoiceOver (what most people actually use), not a person, not a statement
+# that the pages are pleasant or fast to use with a screen reader. The tool first checks itself on
+# two fixture pages (one clean, one with three planted defects) and fails unless it finds every
+# planted defect and nothing on the clean page; and the app audit only runs once that has passed.
+# (Before it was in this form, the self-test was run four times in one job on the same code: it
+# passed all four.)
+#
+# What it found while being built, so that the next person does not repeat it: Orca's debug log is
+# written in blocks when it is a file, so speech reached it seconds late and was counted against the
+# next key (it is given a pseudo-terminal now); Orca reads a page aloud by itself when it loads
+# unless told not to (its own setting is written, as a user could); its reading keys are off in
+# focus mode, which it is still in from the address bar unless focus really moves out and back (F6
+# twice); and Orca does not take arrow keys for a radio group in browse mode, so the arrow-key
+# behaviour is the keyboard audit's job (tools/audit_web_keyboard.py), not this one's.
+#
+# Pages: the ones with a status mark, a dialog, radio groups and the lab. It takes about 40 minutes,
+# because each key waits for Orca to finish: that is why it does not run on every push.
+# The apt packages are Ubuntu's, signed by the Ubuntu archive but not hash-locked the way the Python
+# and npm dependencies are; they are used only to run this check, never to build what is shipped.
 on:
   workflow_dispatch:
+    inputs:
+      app:
+        description: "Also run the audit of the web app (false: only the checker's self-test)"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "41 4 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "frontend/src/**"
+      - "frontend/package-lock.json"
+      - "tools/audit_screen_reader.py"
+      - "tools/run_screen_reader_audit.sh"
+      - ".github/workflows/screen-reader.yml"
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  placeholder:
+  orca:
+    name: orca (ubuntu-24.04)
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - run: echo "placeholder"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Bootstrap pinned package tool with verified wheel hashes
+        run: python -m pip install --require-hashes --only-binary=':all:' -r requirements/bootstrap.txt
+      - name: Install the locked Python dependencies (the gateway serves the app)
+        run: uv sync --locked --extra service --python 3.12
+      - name: Build the demo edition of the web app
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build:demo
+      - name: Install Orca, the virtual display and the speech stack
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            xvfb xdotool orca at-spi2-core dbus-x11 gsettings-desktop-schemas \
+            dconf-gsettings-backend dconf-service python3-gi gir1.2-atspi-2.0 \
+            speech-dispatcher speech-dispatcher-espeak-ng espeak-ng-data libao4
+          orca --version
+          firefox --version
+          geckodriver --version | head -1
+      - name: The checker checks itself (a clean page, and a page with three planted defects)
+        run: >
+          bash tools/run_screen_reader_audit.sh
+          uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
+          --only-self-test --verbose --keep-logs "$RUNNER_TEMP/sr-self"
+      - name: What Orca says for the app
+        if: ${{ inputs.app != false }}
+        run: >
+          bash tools/run_screen_reader_audit.sh
+          uv run --no-sync --python 3.12 python tools/audit_screen_reader.py
+          --dist frontend/dist --pages /,/economy,/balance-sheets,/portfolio-risk,/settings,/lab/marl
+          --verbose --keep-logs "$RUNNER_TEMP/sr-app"
+      - name: What Orca logged, if something went wrong
+        if: failure()
+        run: |
+          for d in sr-self sr-app; do
+            echo "== $d"; ls -la "$RUNNER_TEMP/$d" 2>/dev/null || { echo "(no such directory)"; continue; }
+            echo "-- last 40 spoken strings"
+            grep -h "SPEECH OUTPUT" "$RUNNER_TEMP/$d/orca.debug" | tail -40 | cut -c1-200 || true
+            echo "-- orca.out"; tail -20 "$RUNNER_TEMP/$d/orca.out" || true
+            echo "-- speech-dispatcher"; tail -15 "$RUNNER_TEMP/$d"/speechd-speech-dispatcher.log 2>/dev/null || true
+            echo "-- gateway"; cat "$RUNNER_TEMP/$d/gateway.log" 2>/dev/null || true
+            echo "-- geckodriver"; tail -10 "$RUNNER_TEMP/$d/geckodriver.log" || true
+          done
