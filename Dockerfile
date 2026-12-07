@@ -56,7 +56,7 @@ RUN npm ci --ignore-scripts
 COPY frontend/ ./
 RUN npm run build
 
-FROM python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535 AS runtime
+FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 AS runtime
 LABEL org.opencontainers.image.description="ECONOSIM/PROMETHEUS-X research demo -- SIMULATED DATA, RESEARCH ONLY, not financial advice, no live trading"
 # OS packages first, as root: the digest pins a reproducible starting point, and
 # this layer applies the security fixes Debian has published since that image
