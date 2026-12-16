@@ -1,12 +1,14 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// The recorded run of the real backend: the page is tested against the shape it will really get.
-import recorded from "../../../../docs/arena/results.json";
+// The demo's recording of the real backend: the page is tested against what it will really get, keys
+// sorted by the job store. It stays inside frontend/, which is all the Docker build stage copies.
+import recording from "../../../demo-data/recording.json";
 import { SettingsProvider } from "../../settings/SettingsProvider";
 import { ArenaResults, type ArenaPayload } from "./ModelArenaLab";
 
-const payload = recorded as unknown as ArenaPayload;
+const payload = recording.jobs.model_arena.artifact.model_arena as unknown as ArenaPayload;
+const asked = payload.config.tasks.map((name) => payload.tasks[name]);
 
 function show() {
   return render(
@@ -52,31 +54,18 @@ describe("model arena results", () => {
 
   it("switches the problem shown with a radio group", () => {
     show();
-    const tasks = Object.values(payload.tasks);
-    expect(screen.getByText(tasks[0].question)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("radio", { name: tasks[2].title }));
-    expect(screen.getByText(tasks[2].question)).toBeInTheDocument();
-    expect(screen.queryByText(tasks[0].question)).not.toBeInTheDocument();
+    expect(screen.getByText(asked[0].question)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: asked[2].title }));
+    expect(screen.getByText(asked[2].question)).toBeInTheDocument();
+    expect(screen.queryByText(asked[0].question)).not.toBeInTheDocument();
   });
 
   it("keeps its own reading order when the job store has sorted the keys", () => {
-    // What the web app really receives: every object's keys in alphabetical order.
-    const sorted = JSON.parse(
-      JSON.stringify(payload, (_, value: unknown) =>
-        value && typeof value === "object" && !Array.isArray(value)
-          ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)))
-          : value,
-      ),
-    ) as ArenaPayload;
-    render(
-      <SettingsProvider>
-        <ArenaResults payload={sorted} />
-      </SettingsProvider>,
-    );
+    // Without this the test would prove nothing: the keys really are not in the order asked for.
+    expect(Object.keys(payload.tasks)).not.toEqual(payload.config.tasks);
+    show();
     const headings = within(table(/scoreboard/i)).getAllByRole("columnheader");
-    expect(headings.slice(1).map((cell) => cell.textContent)).toEqual(
-      sorted.config.tasks.map((name) => sorted.tasks[name].title),
-    );
+    expect(headings.slice(1).map((cell) => cell.textContent)).toEqual(asked.map((task) => task.title));
     const families = within(table(/against the best classical one/i))
       .getAllByRole("row")
       .slice(1)
