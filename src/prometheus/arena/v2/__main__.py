@@ -10,8 +10,6 @@ import argparse
 import multiprocessing
 import os
 import sys
-import time
-import traceback
 from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
@@ -50,23 +48,6 @@ def _jobs(stage: str, names: list[str], wanted: list[str] | None) -> list[tuple[
     return jobs
 
 
-def _run(stage: str, problem: str, model: str, trials: int, epochs: int) -> tuple[float, str]:
-    import torch
-
-    from prometheus.arena.v2 import study
-
-    torch.set_num_threads(1)
-    start = time.perf_counter()
-    try:
-        if stage == "search":
-            study.search(problem, model, trials=trials, max_epochs=epochs)
-        else:
-            study.evaluate(problem, model)
-    except Exception:  # a failed job is reported and the rest go on
-        return time.perf_counter() - start, traceback.format_exc(limit=8)
-    return time.perf_counter() - start, ""
-
-
 def main(argv: Sequence[str] | None = None) -> int:
     from prometheus.arena.v2 import study
 
@@ -101,7 +82,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         arguments.workers, mp_context=context, max_tasks_per_child=each
     ) as pool:
         futures = {
-            pool.submit(_run, arguments.stage, p, m, arguments.trials, arguments.epochs): (p, m)
+            pool.submit(study.run_job, arguments.stage, p, m, arguments.trials, arguments.epochs): (
+                p,
+                m,
+            )
             for p, m in jobs
         }
         for count, future in enumerate(as_completed(futures), start=1):

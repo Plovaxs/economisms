@@ -12,6 +12,7 @@ import hashlib
 import json
 import math
 import time
+import traceback
 import warnings
 from collections.abc import Sequence
 from importlib import metadata
@@ -20,6 +21,7 @@ from typing import Any
 
 import numpy as np
 import optuna
+import torch
 
 from prometheus.arena.v2 import econometric, measures, models, problems, sources, training
 from prometheus.arena.v2.networks import ABLATIONS, Ablation
@@ -315,6 +317,21 @@ def evaluate(problem_name: str, name: str, *, work: Path = WORK) -> Path:
     np.savez_compressed(target.with_suffix(".npz"), **arrays)  # type: ignore[arg-type]
     _write(target.with_suffix(".json"), report)
     return target.with_suffix(".npz")
+
+
+def run_job(stage: str, problem: str, model: str, trials: int, epochs: int) -> tuple[float, str]:
+    """One job in its own process: (seconds, the error if it failed). It lives here because a
+    spawned process cannot import a function from the package's `__main__`."""
+    torch.set_num_threads(1)
+    start = time.perf_counter()
+    try:
+        if stage == "search":
+            search(problem, model, trials=trials, max_epochs=epochs)
+        else:
+            evaluate(problem, model)
+    except Exception:  # a failed job is reported and the rest go on
+        return time.perf_counter() - start, traceback.format_exc(limit=8)
+    return time.perf_counter() - start, ""
 
 
 def _peak_memory_mb() -> float | None:
