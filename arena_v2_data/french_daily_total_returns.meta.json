@@ -1,0 +1,100 @@
+{
+  "source": "Kenneth R. French Data Library, daily factors and 12 industry portfolios",
+  "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/",
+  "license": "Kenneth R. French Data Library (free for academic research use)",
+  "downloaded_at": "2026-12-16",
+  "raw_sha256": {
+    "Japan_3_Factors_Daily_CSV.zip": "7088408ba38e3fb63f685c10c125aa55d4cb5d7afea37a2890f7dad9c9505190",
+    "Europe_3_Factors_Daily_CSV.zip": "23542b0392a94b3307081d4f087a8d018cec410c5d623c8939990fb02edfe414",
+    "Asia_Pacific_ex_Japan_3_Factors_Daily_CSV.zip": "e71c898121e10e125f2d523456ec21ed98aeb3545505b19f32cc71e93c8ff67c",
+    "12_Industry_Portfolios_daily_CSV.zip": "0c26ec29d943a559afe70205947e7053ab5d97687c808dea7da5fb0958c76d08",
+    "F-F_Research_Data_Factors_daily_CSV.zip": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa"
+  },
+  "unit": "simple daily total return, percent; rf is the one-month US Treasury bill per day",
+  "columns": [
+    "japan",
+    "europe",
+    "asia_pacific_ex_japan",
+    "nodur",
+    "durbl",
+    "manuf",
+    "enrgy",
+    "chems",
+    "buseq",
+    "telcm",
+    "utils",
+    "shops",
+    "hlth",
+    "money",
+    "other",
+    "rf"
+  ],
+  "rows": 26668,
+  "ranges": {
+    "japan": [
+      "1990-07-02",
+      "2026-09-30"
+    ],
+    "europe": [
+      "1990-07-02",
+      "2026-09-30"
+    ],
+    "asia_pacific_ex_japan": [
+      "1990-07-02",
+      "2026-09-30"
+    ],
+    "nodur": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "durbl": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "manuf": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "enrgy": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "chems": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "buseq": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "telcm": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "utils": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "shops": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "hlth": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "money": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "other": [
+      "1926-07-01",
+      "2026-09-30"
+    ],
+    "rf": [
+      "1926-07-01",
+      "2026-09-30"
+    ]
+  },
+  "point_in_time": "NOT point-in-time: the library revises its returns"
+}

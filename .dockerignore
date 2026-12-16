@@ -24,3 +24,7 @@ docs/*.pdf
 .vscode/
 __pycache__/
 *.pyc
+
+# Study inputs and intermediates, not read by the served application.
+arena_v2_data/
+arena_v2_work/

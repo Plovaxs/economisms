@@ -54,6 +54,17 @@ build = ["build==1.3.0", "setuptools==84.2.1", "wheel==0.46.3"]
 # Installed only by .github/workflows/security.yml (`uv sync --only-group security`),
 # hash-locked in uv.lock like everything else -- never fetched ad hoc.
 security = ["pip-audit==2.10.1"]
+# The model arena v2 study (docs/arena_v2): boosted trees, econometric models and hyperparameter search. A group,
+# not an extra, so no release or installer pulls it in. xgboost-cpu is the build without the CUDA libraries.
+research = [
+    "arch==9.0.0",
+    "catboost==1.2.10",
+    "lightgbm==4.7.0",
+    "optuna==5.1.0",
+    "pandas==3.1.2",
+    "statsmodels==0.15.0",
+    "xgboost-cpu==3.2.0",  # the last with Python 3.11 wheels
+]
 tooling = ["uv==0.13.7"]
 
 [tool.uv]
@@ -109,4 +120,9 @@ mypy_path = "src"
 # this one third-party import, per pyproject's own quantum-addendum
 # note that a documented stub-ignore strategy may be required.
 module = "pennylane.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# The second model arena's classical baselines. None of these ships type information.
+module = ["sklearn.*", "statsmodels.*", "catboost.*"]
 ignore_missing_imports = true

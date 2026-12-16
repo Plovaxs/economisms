@@ -1,0 +1,33 @@
+{
+  "source": "Bank for International Settlements, long consumer price series (WS_LONG_CPI)",
+  "source_url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M.AT+BE+CA+CH+CL+DE+DK+ES+FI+FR+GB+IT+JP+KR+MX+NL+NO+SE.628",
+  "license": "BIS statistics, reuse permitted with the BIS cited as the source; no endorsement implied",
+  "downloaded_at": "2026-12-16",
+  "raw_sha256": {
+    "bis_response.csv": "50bbc0a38893be3f247bd81568fc0ed791aace439249b74df9a170674c649f84"
+  },
+  "unit": "index level (BIS unit 628); not seasonally adjusted by this study",
+  "countries": [
+    "AT",
+    "BE",
+    "CA",
+    "CH",
+    "CL",
+    "DE",
+    "DK",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "IT",
+    "JP",
+    "KR",
+    "MX",
+    "NL",
+    "NO",
+    "SE"
+  ],
+  "dropped_by_the_protocol_rule": {},
+  "rows": 681,
+  "point_in_time": "NOT point-in-time: the latest revision, not what was published at the time"
+}

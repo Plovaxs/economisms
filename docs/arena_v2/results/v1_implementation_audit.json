@@ -1,0 +1,287 @@
+{
+ "networks": {
+  "inflation": {
+   "cnn": {
+    "gradient_error": 3.0751433625469793e-10,
+    "memorise_after": 1.7160768948087934e-06,
+    "memorise_before": 3.726922035217285,
+    "parameters": 249
+   },
+   "gru": {
+    "gradient_error": 3.5835758695859855e-10,
+    "memorise_after": 0.008348696865141392,
+    "memorise_before": 3.8326544761657715,
+    "parameters": 929
+   },
+   "hybrid_gru": {
+    "gradient_error": 5.920312999185381e-10,
+    "memorise_after": 2.2997159732085493e-12,
+    "memorise_before": 3.3882319927215576,
+    "parameters": 1009
+   },
+   "hybrid_mlp": {
+    "gradient_error": 4.1764720529512383e-10,
+    "memorise_after": 3.397492776002764e-07,
+    "memorise_before": 3.4628658294677734,
+    "parameters": 305
+   },
+   "mlp": {
+    "gradient_error": 4.886772719235145e-10,
+    "memorise_after": 1.4654943925052066e-14,
+    "memorise_before": 3.2529213428497314,
+    "parameters": 961
+   },
+   "small_net": {
+    "gradient_error": 4.924820278630323e-10,
+    "memorise_after": 2.980713453837325e-10,
+    "memorise_before": 4.017754077911377,
+    "parameters": 31
+   },
+   "twin_gru": {
+    "gradient_error": 5.170542542922044e-10,
+    "memorise_after": 5.637528374791145e-06,
+    "memorise_before": 3.2962028980255127,
+    "parameters": 1005
+   },
+   "twin_mlp": {
+    "gradient_error": 4.250423738515625e-10,
+    "memorise_after": 2.684831468258153e-09,
+    "memorise_before": 2.988006830215454,
+    "parameters": 301
+   },
+   "vqc": {
+    "gradient_error": 4.1615899378635317e-10,
+    "memorise_after": 0.0468781553208828,
+    "memorise_before": 2.983828544616699,
+    "parameters": 29
+   }
+  },
+  "market_return": {
+   "cnn": {
+    "gradient_error": 6.424670006498316e-11,
+    "memorise_after": 2.2551281290361658e-05,
+    "memorise_before": 0.4784371256828308,
+    "parameters": 321
+   },
+   "gru": {
+    "gradient_error": 5.907063506231111e-11,
+    "memorise_after": 1.6152596060692304e-07,
+    "memorise_before": 0.4081088900566101,
+    "parameters": 1073
+   },
+   "hybrid_gru": {
+    "gradient_error": 1.4142484411184918e-10,
+    "memorise_after": 1.0619609383866191e-05,
+    "memorise_before": 0.66457200050354,
+    "parameters": 1153
+   },
+   "hybrid_mlp": {
+    "gradient_error": 8.527590531059732e-11,
+    "memorise_after": 9.313480976019806e-14,
+    "memorise_before": 0.6033738255500793,
+    "parameters": 881
+   },
+   "mlp": {
+    "gradient_error": 7.066754131497004e-11,
+    "memorise_after": 9.21629444853092e-16,
+    "memorise_before": 0.5409615635871887,
+    "parameters": 2113
+   },
+   "small_net": {
+    "gradient_error": 3.1432061703105164e-11,
+    "memorise_after": 0.01147788017988205,
+    "memorise_before": 0.5836707353591919,
+    "parameters": 31
+   },
+   "twin_gru": {
+    "gradient_error": 7.889619260210724e-11,
+    "memorise_after": 5.699076321974417e-09,
+    "memorise_before": 0.4356764256954193,
+    "parameters": 1149
+   },
+   "twin_mlp": {
+    "gradient_error": 4.921925095738563e-11,
+    "memorise_after": 2.569438265709323e-06,
+    "memorise_before": 0.44053924083709717,
+    "parameters": 877
+   },
+   "vqc": {
+    "gradient_error": 1.2178664231135498e-10,
+    "memorise_after": 0.10908406227827072,
+    "memorise_before": 0.830186128616333,
+    "parameters": 29
+   }
+  },
+  "recession": {
+   "cnn": {
+    "gradient_error": 1.1155230856208541e-10,
+    "memorise_after": 3.38947465934325e-05,
+    "memorise_before": 0.6934298872947693,
+    "parameters": 345
+   },
+   "gru": {
+    "gradient_error": 7.677861798195957e-11,
+    "memorise_after": 0.00011048105807276443,
+    "memorise_before": 0.739964485168457,
+    "parameters": 1121
+   },
+   "hybrid_gru": {
+    "gradient_error": 9.0711756679168e-11,
+    "memorise_after": 0.0006339260726235807,
+    "memorise_before": 0.7191337943077087,
+    "parameters": 1201
+   },
+   "hybrid_mlp": {
+    "gradient_error": 8.96884778184135e-11,
+    "memorise_after": 0.003750092815607786,
+    "memorise_before": 0.68306565284729,
+    "parameters": 593
+   },
+   "mlp": {
+    "gradient_error": 7.718387227755427e-11,
+    "memorise_after": 6.735449278494343e-05,
+    "memorise_before": 0.6903448104858398,
+    "parameters": 1537
+   },
+   "small_net": {
+    "gradient_error": 6.82484840065374e-11,
+    "memorise_after": 0.19297099113464355,
+    "memorise_before": 0.6658191084861755,
+    "parameters": 31
+   },
+   "twin_gru": {
+    "gradient_error": 9.657339203703133e-11,
+    "memorise_after": 0.1569136679172516,
+    "memorise_before": 0.6993512511253357,
+    "parameters": 1197
+   },
+   "twin_mlp": {
+    "gradient_error": 8.655719423303494e-11,
+    "memorise_after": 0.23951716721057892,
+    "memorise_before": 0.7565575838088989,
+    "parameters": 589
+   },
+   "vqc": {
+    "gradient_error": 7.757715978653881e-11,
+    "memorise_after": 0.32146239280700684,
+    "memorise_before": 0.6794926524162292,
+    "parameters": 29
+   }
+  },
+  "volatility": {
+   "cnn": {
+    "gradient_error": 1.1743493069755983e-10,
+    "memorise_after": 2.737740589786597e-13,
+    "memorise_before": 2.2038419246673584,
+    "parameters": 273
+   },
+   "gru": {
+    "gradient_error": 5.5128556457144036e-11,
+    "memorise_after": 0.0008217651629820466,
+    "memorise_before": 1.4086335897445679,
+    "parameters": 977
+   },
+   "hybrid_gru": {
+    "gradient_error": 4.310870768133628e-11,
+    "memorise_after": 3.163233563974188e-13,
+    "memorise_before": 1.190460205078125,
+    "parameters": 1057
+   },
+   "hybrid_mlp": {
+    "gradient_error": 2.1189057567446452e-10,
+    "memorise_after": 6.087380370445317e-06,
+    "memorise_before": 2.5658822059631348,
+    "parameters": 497
+   },
+   "mlp": {
+    "gradient_error": 1.3282431954270788e-10,
+    "memorise_after": 4.012415399934355e-15,
+    "memorise_before": 2.0576348304748535,
+    "parameters": 1345
+   },
+   "small_net": {
+    "gradient_error": 9.61834712106987e-11,
+    "memorise_after": 0.021096140146255493,
+    "memorise_before": 1.7595109939575195,
+    "parameters": 31
+   },
+   "twin_gru": {
+    "gradient_error": 3.7394936092535486e-11,
+    "memorise_after": 1.8476877983175655e-07,
+    "memorise_before": 1.1806797981262207,
+    "parameters": 1053
+   },
+   "twin_mlp": {
+    "gradient_error": 3.957472823448297e-11,
+    "memorise_after": 5.07510939939948e-08,
+    "memorise_before": 1.3678274154663086,
+    "parameters": 493
+   },
+   "vqc": {
+    "gradient_error": 6.803484366076081e-11,
+    "memorise_after": 0.015961255878210068,
+    "memorise_before": 2.4118969440460205,
+    "parameters": 29
+   }
+  }
+ },
+ "references": {
+  "inflation": {
+   "linear": {
+    "max_abs_difference": 8.881784197001252e-16,
+    "setting": "penalty 1000"
+   },
+   "rbf_compressed": {
+    "max_abs_difference": 4.440892098500626e-15,
+    "setting": "width 2, penalty 10"
+   },
+   "rbf_kernel": {
+    "max_abs_difference": 8.881784197001252e-15,
+    "setting": "width 0.25, penalty 10"
+   }
+  },
+  "market_return": {
+   "linear": {
+    "max_abs_difference": 3.3306690738754696e-16,
+    "setting": "penalty 10000"
+   },
+   "rbf_compressed": {
+    "max_abs_difference": 1.9539925233402755e-14,
+    "setting": "width 0.25, penalty 10"
+   },
+   "rbf_kernel": {
+    "max_abs_difference": 1.1102230246251565e-15,
+    "setting": "width 4, penalty 10"
+   }
+  },
+  "quantum_kernel_against_pennylane": 7.152557381928659e-07,
+  "recession": {
+   "linear": {
+    "max_abs_difference": 1.9764718977410833e-05,
+    "setting": "penalty 10"
+   },
+   "rbf_compressed": {
+    "max_abs_difference": 1.988964548615968e-13,
+    "setting": "width 2, penalty 0.001"
+   },
+   "rbf_kernel": {
+    "max_abs_difference": 7.355227538141662e-16,
+    "setting": "width 0.25, penalty 1"
+   }
+  },
+  "volatility": {
+   "linear": {
+    "max_abs_difference": 1.3322676295501878e-15,
+    "setting": "penalty 100"
+   },
+   "rbf_compressed": {
+    "max_abs_difference": 1.3322676295501878e-15,
+    "setting": "width 0.5, penalty 10"
+   },
+   "rbf_kernel": {
+    "max_abs_difference": 7.993605777301127e-15,
+    "setting": "width 0.25, penalty 1"
+   }
+  }
+ }
+}

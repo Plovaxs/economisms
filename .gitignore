@@ -15,3 +15,6 @@ build/
 *.sqlite3
 .prometheus/
 .DS_Store
+
+# Intermediate files of the second model arena (`python -m prometheus.arena.v2`).
+arena_v2_work/
