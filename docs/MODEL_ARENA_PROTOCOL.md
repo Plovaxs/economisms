@@ -65,7 +65,7 @@ can go undetected, and the report gives every interval.
 
 ```bash
 econosim modelarena --output evidence.json          # or the Model Arena lab in either front door
-python -m prometheus.orchestration.model_arena_run --n-seeds 10 --output docs/arena/results.json
+python -m prometheus.orchestration.model_arena_run --output docs/arena/results.json   # the recorded run
 ```
 
 ## Deviations
