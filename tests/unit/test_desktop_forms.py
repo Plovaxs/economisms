@@ -1,6 +1,6 @@
 """PR-205: forms derived from the runners' typed configs.
 
-The central claim: for every one of the 16 runners, the form the window shows first reproduces the
+The central claim: for every one of the 17 runners, the form the window shows first reproduces the
 runner's own default recipe *exactly* (same recipe hash after the real typed decoding), so the
 window cannot drift from what a runner accepts, and a runner whose config contains a type the form
 cannot show fails here instead of disappearing from the window.

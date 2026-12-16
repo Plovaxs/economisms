@@ -36,6 +36,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: "/audit-trail", label: "Audit trail", group: "dashboard", keywords: "model registry" },
   { to: "/validation-issues", label: "Validation issues", group: "dashboard", keywords: "findings log" },
   { to: "/model-usage", label: "Model usage", group: "dashboard", keywords: "authorised application" },
+  { to: "/lab/model-arena", label: "Model Arena", group: "labs", keywords: "compare classical deep quantum hybrid" },
   { to: "/lab/qmacro", label: "Q-MACRO lab", group: "labs", keywords: "factor forecast quantum" },
   { to: "/lab/recessionnet", label: "RECESSIONNET lab", group: "labs", keywords: "recession classification" },
   { to: "/lab/inflationcast", label: "INFLATIONCAST lab", group: "labs", keywords: "cpi nowcast" },

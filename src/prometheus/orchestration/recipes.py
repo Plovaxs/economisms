@@ -57,6 +57,7 @@ RUNNERS: Mapping[str, RunnerSpec] = MappingProxyType(
         "pde_solver": RunnerSpec("pde_solver_run", "PdeSolverRunConfig", "run_pde_solver"),
         "marl": RunnerSpec("marl_run", "MarlRunConfig", "run_marl"),
         "rl_hedge": RunnerSpec("rl_hedge_run", "RlHedgeRunConfig", "run_rl_hedge"),
+        "model_arena": RunnerSpec("model_arena_run", "ModelArenaRunConfig", "run_model_arena"),
     }
 )
 
@@ -220,6 +221,7 @@ _NEW_KIND_EPOCH_FIELDS: Mapping[str, str] = {
     "pde_solver": "pinn_epochs",
     "marl": "n_epochs",
     "rl_hedge": "n_epochs",
+    "model_arena": "max_epochs",
 }
 _NEW_KINDS = (
     "qmacro",
@@ -229,6 +231,7 @@ _NEW_KINDS = (
     "pde_solver",
     "marl",
     "rl_hedge",
+    "model_arena",
 )
 
 
@@ -284,6 +287,10 @@ def _new_kind_estimate(kind: str, config: Mapping[str, Any]) -> ResourceEstimate
     elif kind == "rl_hedge":
         steps = int(config.get("n_steps", 1))
         training_work = epochs * train_paths * int(config.get("n_steps", 0))
+    elif kind == "model_arena":
+        # nine trained networks x three learning rates, for every task and seed
+        steps = max(1, len(config.get("tasks", ())))
+        training_work = epochs * 27 * steps * int(config.get("n_seeds", 0))
     return ResourceEstimate(
         steps=steps,
         households=0,

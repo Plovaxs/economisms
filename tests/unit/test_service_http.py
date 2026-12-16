@@ -460,7 +460,7 @@ def test_cancelled_http_caller_does_not_release_capacity_while_thread_still_comm
     asyncio.run(exercise())
 
 
-def test_contract_all_sixteen_default_recipes_and_exact_research_only_route_surface(app):
+def test_contract_all_default_recipes_and_exact_research_only_route_surface(app):
     document = openapi_document()
     fixture = Path(__file__).resolve().parents[2] / "docs/api/openapi-v1.json"
     assert json.loads(fixture.read_text()) == document

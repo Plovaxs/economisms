@@ -18,6 +18,7 @@ import { PricingDiagnostics } from "./pages/PricingDiagnostics";
 import { ValidationIssues } from "./pages/ValidationIssues";
 import { InflationcastLab } from "./pages/lab/InflationcastLab";
 import { MarlLab } from "./pages/lab/MarlLab";
+import { ModelArenaLab } from "./pages/lab/ModelArenaLab";
 import { NeuralSdeLab } from "./pages/lab/NeuralSdeLab";
 import { PdeSolverLab } from "./pages/lab/PdeSolverLab";
 import { QMacroLab } from "./pages/lab/QMacroLab";
@@ -42,6 +43,7 @@ function AppRoutes() {
         <Route path="/model-usage" element={<ModelUsage />} />
         <Route path="/atlas" element={<Atlas />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/lab/model-arena" element={<ModelArenaLab />} />
         <Route path="/lab/qmacro" element={<QMacroLab />} />
         <Route path="/lab/recessionnet" element={<RecessionNetLab />} />
         <Route path="/lab/inflationcast" element={<InflationcastLab />} />

@@ -68,6 +68,12 @@ def _recovery_main(argv: list[str] | None) -> int:
     return main(argv)
 
 
+def _modelarena_main(argv: list[str] | None) -> int:
+    from prometheus.orchestration.model_arena_run import main
+
+    return main(argv)
+
+
 def _modelzoo_main(argv: list[str] | None) -> int:
     from prometheus.modelzoo.__main__ import main
 
@@ -108,6 +114,10 @@ _SUBCOMMANDS: dict[str, tuple[str, _Main]] = {
     "jobs": (
         "Trusted-operator CLI for durable local research jobs.",
         _jobs_main,
+    ),
+    "modelarena": (
+        "Classical, deep, quantum and hybrid models on the same economic problems.",
+        _modelarena_main,
     ),
     "modelzoo": (
         "The model registry and its graph: coverage, validation, recorded verdicts, neighbours.",

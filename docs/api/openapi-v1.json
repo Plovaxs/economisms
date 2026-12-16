@@ -95,7 +95,8 @@
               "neural_sde",
               "pde_solver",
               "marl",
-              "rl_hedge"
+              "rl_hedge",
+              "model_arena"
             ]
           },
           "recipe_sha256": {
@@ -4923,6 +4924,58 @@
               },
               "kind": {
                 "const": "rl_hedge"
+              },
+              "timeout_seconds": {
+                "minimum": 0.05,
+                "type": "number"
+              }
+            },
+            "required": [
+              "kind",
+              "config"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "config": {
+                "additionalProperties": false,
+                "properties": {
+                  "bootstrap_resamples": {
+                    "type": "integer"
+                  },
+                  "max_epochs": {
+                    "type": "integer"
+                  },
+                  "n_seeds": {
+                    "type": "integer"
+                  },
+                  "patience": {
+                    "type": "integer"
+                  },
+                  "seed": {
+                    "type": "integer"
+                  },
+                  "tasks": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "seed",
+                  "tasks",
+                  "n_seeds",
+                  "max_epochs",
+                  "patience",
+                  "bootstrap_resamples"
+                ],
+                "type": "object"
+              },
+              "kind": {
+                "const": "model_arena"
               },
               "timeout_seconds": {
                 "minimum": 0.05,

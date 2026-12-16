@@ -45,6 +45,7 @@ DEFAULT_PAGES = (
     "/audit-trail",
     "/validation-issues",
     "/model-usage",
+    "/lab/model-arena",
     "/lab/qmacro",
     "/lab/inflationcast",
     "/atlas",

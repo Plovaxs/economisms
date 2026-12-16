@@ -1,7 +1,7 @@
 """Turn any run result into something a person can read: headline numbers, tables and charts.
 
-Sixteen runners and five explorers produce sixteen-plus differently shaped JSON payloads. Rather
-than hand-write a viewer per shape (and miss the seventeenth), this module reads a payload with a
+Seventeen runners and five explorers produce twenty-odd differently shaped JSON payloads. Rather
+than hand-write a viewer per shape (and miss the next one), this module reads a payload with a
 small, explicit set of rules and the window draws whatever they find:
 
 - a **scalar** at the top level is a headline number (`verdict`, `best_point_challenger`, ...);

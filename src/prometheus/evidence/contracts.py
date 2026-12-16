@@ -30,6 +30,7 @@ CONVENTIONS = {
     "pde_solver": "pde-cost-accuracy-comparison-v1",
     "marl": "single-vs-colearning-ppo-v1",
     "rl_hedge": "reinforce-hedge-vs-static-baseline-v1",
+    "model_arena": "model-family-arena-v1",
 }
 
 

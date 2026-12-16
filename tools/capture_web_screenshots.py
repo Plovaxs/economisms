@@ -39,6 +39,7 @@ PAGES: tuple[tuple[str, str, bool], ...] = (
     ("audit-trail", "/audit-trail", False),
     ("validation-issues", "/validation-issues", False),
     ("model-usage", "/model-usage", False),
+    ("lab-model-arena", "/lab/model-arena", True),
     ("lab-qmacro", "/lab/qmacro", True),
     ("lab-recessionnet", "/lab/recessionnet", True),
     ("lab-inflationcast", "/lab/inflationcast", True),

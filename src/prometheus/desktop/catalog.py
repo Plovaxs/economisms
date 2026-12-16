@@ -32,6 +32,14 @@ KIND_CATALOG: tuple[KindInfo, ...] = (
         "model and a calibrated GRU, on the committed BLS CPI-U and Kaggle macro snapshots.",
     ),
     KindInfo(
+        "model_arena",
+        "Model arena",
+        "Forecasting labs",
+        "Do more advanced models predict better? Classical, deep-learning, quantum and hybrid "
+        "models on recession, inflation, volatility and market-return data, with one split, one "
+        "tuning budget and one decision rule. Takes a few minutes.",
+    ),
+    KindInfo(
         "recessionnet_kaggle",
         "RECESSIONNET",
         "Forecasting labs",

@@ -158,6 +158,14 @@ LABS = {
         reward_objective="cvar",
     ),
 }
+LABS["model_arena"] = dict(
+    seed=0,
+    tasks=["recession", "inflation", "volatility", "market_return"],
+    n_seeds=3,
+    max_epochs=300,
+    patience=30,
+    bootstrap_resamples=5000,
+)
 out = {"dashboard": {}, "jobs": {}, "failures": {}}
 try:
     spawn("worker", "-m", "prometheus.jobs", "--root", str(ROOT), "work")

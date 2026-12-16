@@ -14,6 +14,7 @@
 
 **[Screenshots](#screenshots)** ·
 **[Key findings](#key-findings)** ·
+**[Model arena](#model-arena)** ·
 **[Get started](#get-started)** ·
 **[Architecture](#architecture)** ·
 **[Evidence](#the-evidence-discipline)** ·
@@ -42,9 +43,9 @@ and a web app, both showing live computed output rather than mock-ups.
 
 |  |  |
 |---|---|
-| **Findings** | 34 numbered findings, the negative ones as prominent as the positive ones |
+| **Findings** | 35 numbered findings, the negative ones as prominent as the positive ones |
 | **Model zoo** | 106 requested models: 28 written, 6 already here, 72 not built with their reasons; 52 hypotheses judged, 33 supported, 13 inconclusive, 6 contradicted |
-| **Labs** | 16 runnable studies: forecasting, models and solvers, simulations, hedging studies |
+| **Labs** | 17 runnable studies: a four-family model arena, forecasting, models and solvers, simulations, hedging studies |
 | **Explorers** | 8 live views: economy, market paths, option pricing, hedge ratios, portfolio risk, shock transmission, experiment comparison, validation issues |
 | **Data** | 29 committed data snapshots, each verified against a SHA-256 manifest every time it is read |
 | **Evidence** | 361 / 374 blueprint items tied to a passing test; 5,560 tests passed in CI (Python 3.11 to 3.14) |
@@ -66,7 +67,7 @@ Dark by default; it follows your desktop's light or dark setting live, or you ca
 <table>
 <tr>
 <td width="50%"><img src="./docs/images/desktop/overview.png" alt="Desktop Overview page"><br><sub><b>Overview.</b> The project's standing (NO-GO, research only) is on every page. Installation check, data snapshots verified, jobs run and findings recorded, and three ways in.</sub></td>
-<td width="50%"><img src="./docs/images/desktop/labs-parameters.png" alt="Desktop Labs page with the INFLATIONCAST parameter form"><br><sub><b>Labs, parameters.</b> Sixteen runners in four groups. The form is generated from each runner's own config type and says how close each value is to its limit before anything runs.</sub></td>
+<td width="50%"><img src="./docs/images/desktop/labs-parameters.png" alt="Desktop Labs page with the INFLATIONCAST parameter form"><br><sub><b>Labs, parameters.</b> Seventeen runners in four groups. The form is generated from each runner's own config type and says how close each value is to its limit before anything runs.</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="./docs/images/desktop/labs-result.png" alt="Desktop Labs page showing a finished INFLATIONCAST result"><br><sub><b>Labs, result.</b> A real INFLATIONCAST job (about three seconds in this capture): verdict, best challenger, data source, a model comparison chart with a table twin, re-run, export and the result hash.</sub></td>
@@ -74,7 +75,7 @@ Dark by default; it follows your desktop's light or dark setting live, or you ca
 </tr>
 <tr>
 <td width="50%"><img src="./docs/images/desktop/explorers-pricing.png" alt="Desktop Explorers page showing option value against payoff"><br><sub><b>Explorers, option pricing.</b> Closed-form Black–Scholes price and Greeks, with value and payoff across spot prices.</sub></td>
-<td width="50%"><img src="./docs/images/desktop/findings.png" alt="Desktop Findings page with a searchable list of 34 findings"><br><sub><b>Findings.</b> All 34 findings from <code>docs/RESULTS_AND_LIMITATIONS.md</code>, searchable, shown as written, including the ones where the more complex model lost.</sub></td>
+<td width="50%"><img src="./docs/images/desktop/findings.png" alt="Desktop Findings page with a searchable list of 35 findings"><br><sub><b>Findings.</b> All 35 findings from <code>docs/RESULTS_AND_LIMITATIONS.md</code>, searchable, shown as written, including the ones where the more complex model lost.</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="./docs/images/desktop/atlas.png" alt="Desktop Atlas page: the model web with the Fourier Neural Operator selected"><br><sub><b>Atlas.</b> The model zoo as a web: models on the outer ring by family, the baselines they were judged against inside, two pipelines in the middle. Every line is an edge of a graph validated against the code and the recorded studies. Select a model for its baselines, its recorded verdicts and the finding.</sub></td>
@@ -98,7 +99,7 @@ Dark by default; it follows your desktop's light or dark setting live, or you ca
 
 <table>
 <tr>
-<td width="18%" valign="top"><img src="./docs/images/web/sidebar.png" alt="The web app's sidebar: eleven dashboard views and seven deep-learning labs"><br><sub><b>Sidebar.</b> Eleven dashboard views, the seven deep-learning labs, the model-zoo Atlas and Settings. Above it, a status bar with five workspaces (Alt 1 to Alt 5), the gate state, the theme and the command palette.</sub></td>
+<td width="18%" valign="top"><img src="./docs/images/web/sidebar.png" alt="The web app's sidebar: eleven dashboard views and eight labs"><br><sub><b>Sidebar.</b> Eleven dashboard views, the eight labs (the Model Arena and seven deep-learning ones), the model-zoo Atlas and Settings. Above it, a status bar with five workspaces (Alt 1 to Alt 5), the gate state, the theme and the command palette.</sub></td>
 <td valign="top"><img src="./docs/images/web/overview.png" alt="Web app overview page with the demo banner"><br><sub><b>Overview.</b> The demo edition says, in a banner on every page, that its numbers are recorded real responses at default settings. Eleven views and seven engines.</sub></td>
 </tr>
 </table>
@@ -121,7 +122,7 @@ result with its verdict. In this demo recording the more complex model does not 
 </tr>
 <tr>
 <td width="50%"><img src="./docs/images/web/lab-rl-hedge.png" alt="RL hedging lab: CVaR of the static baseline versus the RL policy"><br><sub><b>RL hedging.</b> A REINFORCE policy against a static delta-hedge baseline, judged on CVaR (lower is better): 8.476 static against 9.278 for RL. Verdict: static better.</sub></td>
-<td width="50%"></td>
+<td width="50%"><img src="./docs/images/web/lab-model-arena.png" alt="Model Arena lab: skill against the naive rule for classical, deep-learning, quantum and hybrid models"><br><sub><b>Model Arena.</b> Classical, deep-learning, quantum and hybrid models on the same four problems; see <a href="#model-arena">Model arena</a>.</sub></td>
 </tr>
 </table>
 
@@ -203,7 +204,7 @@ confounds directly, not by re-running until a result looked good.
 | **H5** | Does a REINFORCE hedging agent beat a well-specified static baseline? | **Rejected.** Still loses after fixing a real reward/metric mismatch and training 10–20x longer (gap narrowed ~2.5x → ~1.04–1.41x, still a loss). |
 
 <details>
-<summary><b>Two checks run after the freeze, and the newest findings (27 to 34)</b></summary>
+<summary><b>Two checks run after the freeze, and the newest findings (27 to 35)</b></summary>
 
 <br>
 
@@ -234,10 +235,12 @@ The latest findings concern the simulated economy (`worldsim`) and how far it ca
   portfolio layer, a graph network, double ML, DeepIV and DeepSurv; quantum algorithms on an ideal simulator and
   tensor trains; and two pipelines in which one model feeds the next. 52 hypotheses, written before each run,
   judged against exact answers or classical methods.
+- **Finding 35, the model arena** (see [Model arena](#model-arena)): no deep-learning, quantum or hybrid model
+  did detectably better than the best classical model on any of four economic forecasting problems.
 
 </details>
 
-See [docs/RESULTS_AND_LIMITATIONS.md](./docs/RESULTS_AND_LIMITATIONS.md) (34 numbered findings, each with
+See [docs/RESULTS_AND_LIMITATIONS.md](./docs/RESULTS_AND_LIMITATIONS.md) (35 numbered findings, each with
 its own re-runnable test) and [docs/RESEARCH_CONTRIBUTIONS.md](./docs/RESEARCH_CONTRIBUTIONS.md) for the
 full account behind every line above, or [docs/FINAL_PAPER.md](./docs/FINAL_PAPER.md) for all of it
 assembled into one linear final-project paper, limitations and null/negative experiments included by name.
@@ -358,6 +361,37 @@ application (`PySide6-Essentials`) and hybrid quantum-classical ML (`pennylane`,
 see [`src/prometheus/quantum/`](./src/prometheus/quantum/)). See [`pyproject.toml`](./pyproject.toml) for
 the full dependency and extras list.
 
+## Model arena
+
+**Do more advanced models make better economic predictions?** The arena gives four families the same four problems,
+with the same data, chronological split, tuning budget and decision rule: **classical** (naive rule, linear or logistic
+regression, RBF kernel ridge), **deep learning** (MLP, GRU, 1-D convolution), **quantum only** (variational circuit,
+quantum kernel) and **hybrid** (a network with a quantum layer). Every quantum-containing model also has a classical
+twin with the circuit swapped out, so "does the quantum part help" is a separate question with its own answer. The rules
+and four predictions were committed before the first run ([protocol](./docs/MODEL_ARENA_PROTOCOL.md)).
+
+Skill against the naive rule on the test period (positive is better), each family represented by the model it would have
+chosen on validation data:
+
+| Task | Best classical | Deep learning | Quantum only | Hybrid |
+|---|---|---|---|---|
+| Recession, six months ahead | +1.4% | -39.4% | +0.4% | -13.3% |
+| Inflation, next month | +14.9% | +10.9% | +0.3% | +11.7% |
+| S&P 500 volatility, next month | +20.3% | +23.0% | -0.5% | +21.1% |
+| Market excess return, next month | 0% (the naive rule) | -1.3% | -6.3% | -0.2% |
+
+**The answer on these data: no.** Of 12 comparisons with the best classical model, 0 were detectably better, 4 worse and
+8 could not be told apart. The quantum part helped in 1 of 16 twin comparisons, in a model that still only matched the
+naive rule. This is exploratory and its limits are part of [Finding 35](./docs/RESULTS_AND_LIMITATIONS.md): four
+simulated qubits without noise, small networks, one split per task, and "not detectably better" is not "equally good".
+
+```bash
+econosim modelarena --output evidence.json   # about two minutes on a laptop CPU
+```
+
+The same run is the **Model Arena** lab in the web and desktop apps; the recorded result, with every model and every
+interval, is [docs/arena/results.json](./docs/arena/results.json).
+
 ## Desktop application
 
 The same research engine as software you open, instead of a service you browse to. A native window (Qt,
@@ -375,7 +409,7 @@ econosim desktop --check                     # self-test everything but the wind
 econosim desktop --screenshots docs/shots    # render every page to PNG with no display at all
 ```
 
-- **Labs** run any of the 16 runners (INFLATIONCAST, RECESSIONNET, Q-MACRO, the neural SDE, the PDE
+- **Labs** run any of the 17 runners (the Model Arena, INFLATIONCAST, RECESSIONNET, Q-MACRO, the neural SDE, the PDE
   solvers, multi-agent RL, the RL hedging agent, the economy and monetary simulations and the hedging
   studies) as an isolated job. The parameter form is *generated from each runner's own config type*, so
   it cannot drift from what the runner accepts; what you enter is judged by the same typed decoding and
@@ -384,7 +418,7 @@ econosim desktop --screenshots docs/shots    # render every page to PNG with no 
 - **Explorers** are the dashboard's views (economy, market paths with the 5th/50th/95th percentile fan,
   option pricing and Greeks, hedge ratios, portfolio VaR/ES, shock transmission, experiment comparison,
   validation issues), each computed in a child process with the same parameter bounds as the web views.
-- **Findings** shows `docs/RESULTS_AND_LIMITATIONS.md` as it is written (parsed, not copied): all 34
+- **Findings** shows `docs/RESULTS_AND_LIMITATIONS.md` as it is written (parsed, not copied): all 35
   findings, the negative ones exactly as prominent as the positive ones. **Atlas** shows the model zoo
   as a web (see [Model zoo](#model-zoo)).
 - **History** lists every job, reopens a result, loads its settings back into the lab, exports it and
@@ -493,7 +527,7 @@ flowchart LR
 
     subgraph ENG["Engines"]
         E1["Economy and markets<br/>econosim · worldsim · marl<br/>stochastica · volterra"]
-        E2["Learning<br/>neural_sde · pde_solvers · recessionnet<br/>inflationcast · macrocore · quantum"]
+        E2["Learning<br/>neural_sde · pde_solvers · recessionnet<br/>inflationcast · macrocore · quantum · arena"]
         E3["Risk and hedging<br/>titan · hedging · policylab"]
     end
 
@@ -550,7 +584,10 @@ src/prometheus/
                    features, logistic/classical-MLP/hybrid-quantum model comparison
   inflationcast/   real monthly US CPI-U nowcasting with release-timing discipline
   quantum/         differentiable quantum circuit layer (PennyLane) and hybrid classifier/regressor
-                   models shared by recessionnet and macrocore
+                   models shared by recessionnet and macrocore; a batched state-vector simulator
+                   held to PennyLane by tests
+  arena/           the model arena: classical, deep, quantum and hybrid models on the same four
+                   forecasting problems under one protocol (Finding 35)
   encoders/        shared-versus-independent encoder ablation
   experiments/     bootstrap CIs, manifests, holdout splits, leakage diagnostics, benchmarks
   evidence/        model cards, gate reports, model registry, champion/challenger comparison
@@ -593,6 +630,7 @@ econosim desktop --check            # headless self-test of the desktop applicat
 econosim doctor                     # preflight: deps match uv.lock, data manifest, credentials mode
 econosim data check                 # verify data_cache/ against its manifest
 econosim modelzoo coverage         # the model registry: what became of each requested model
+econosim modelarena                 # classical vs deep vs quantum vs hybrid on four forecasting problems
 econosim recovery keygen --output recovery.key
 econosim --version
 ```

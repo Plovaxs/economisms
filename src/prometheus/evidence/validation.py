@@ -70,6 +70,8 @@ _NO_FINGERPRINT_KINDS = (
     "pde_solver",
     "marl",
     "rl_hedge",
+    # model_arena fits hundreds of small models and keeps none: only their scores.
+    "model_arena",
 )
 
 

@@ -16,6 +16,16 @@ semantic-version history that never happened before `0.2.0`. Newest first.
 
 ## [Unreleased]
 
+- **Model arena (PR-241).** A new runner compares classical, deep-learning, quantum-only and hybrid quantum-classical
+  models on four monthly problems (recession six months ahead, next month's inflation, S&P 500 volatility and market
+  excess return) with the same data, split, tuning budget and decision rule, against a protocol with four predictions
+  committed before the first run. Recorded result: of 12 comparisons of a deep, quantum or hybrid model with the best
+  classical model, none was detectably better, 4 were worse and 8 showed no detectable difference; the quantum part
+  helped in 1 of 16 comparisons with its classical twin, in a model that only matched the naive rule (Finding 35,
+  exploratory). It is a lab in the web and desktop apps and `econosim modelarena` on the command line, and adds a
+  batched state-vector simulator (`prometheus.quantum.statevector`) held to PennyLane by tests. The jobs API contract
+  (`docs/api/openapi-v1.json`) gains the `model_arena` job kind.
+
 ## [0.6.0] -- 2026-11-30 -- an interface overhaul, a model zoo, WORLDSIM, and the first confirmatory run
 
 - **Citation and protocol text brought up to date.** `CITATION.cff` now lists the Zenodo concept DOI

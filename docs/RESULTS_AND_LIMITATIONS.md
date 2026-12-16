@@ -1542,6 +1542,59 @@ is the project's usual one, with the new twist that the supported ones are mostl
 complex network beats a plainer one on small data (the seven forecasters against a ridge, the quantum reservoir against an
 echo-state network, decision-focused learning against predict-then-optimise).
 
+## Finding 35 (PR-241): the model arena: on four economic forecasting problems no deep-learning, quantum or hybrid model did detectably better than the best classical model
+
+Do more advanced models make better economic predictions? The arena (`prometheus.arena`,
+`orchestration.model_arena_run`, recorded run in `docs/arena/results.json`) gives ten competing models (classical, deep
+learning, quantum only, hybrid quantum-classical) and four controls the same data, the same chronological split, the same
+tuning budget and one decision rule, on four monthly problems. The rules and four predictions are in
+[MODEL_ARENA_PROTOCOL.md](./MODEL_ARENA_PROTOCOL.md), committed before the first run. It is **exploratory**: earlier
+studies here have read these test periods.
+
+Skill against each task's naive rule on the test period (positive means a lower loss than the naive rule). Each family is
+represented by the model it would have chosen on validation data, and the verdict in brackets is against the classical
+reference.
+
+| Task (test months) | Classical (reference) | Deep learning | Quantum only | Hybrid |
+| --- | --- | --- | --- | --- |
+| Recession in 6 months (175) | RBF kernel +1.4% | MLP -39.4% (no detectable difference) | variational circuit +0.4% (no detectable difference) | GRU + quantum -13.3% (no detectable difference) |
+| Inflation next month (218) | RBF kernel +14.9% | MLP +10.9% (no detectable difference) | variational circuit +0.3% (**worse**) | MLP + quantum +11.7% (no detectable difference) |
+| S&P 500 volatility next month (279) | linear +20.3% | GRU +23.0% (no detectable difference) | quantum kernel -0.5% (**worse**) | GRU + quantum +21.1% (no detectable difference) |
+| Market excess return next month (320) | naive rule 0% | CNN -1.3% (**worse**) | variational circuit -6.3% (**worse**) | GRU + quantum -0.2% (no detectable difference) |
+
+Of the 12 family comparisons, **0 were better, 4 worse and 8 showed no detectable difference**. Picking a different
+representative would not have produced a win either: over every competing model (36 comparisons against the reference)
+none was better, 8 were worse and 28 showed no detectable difference. Where there is a signal to find (inflation,
+volatility) the deep and hybrid models find it, but not more of it than a linear or kernel fit. For the market return
+nothing did detectably better than the average of all past months.
+
+| Prediction, written before the run | Result |
+| --- | --- |
+| **A1** no deep-learning model is better than the classical reference on any task | held |
+| **A2** no quantum-only model is | held |
+| **A3** no hybrid model is | held |
+| **A4** in none of the 16 comparisons of a quantum-containing model with its classical control does the quantum part help | **failed once** |
+
+**The one failure of A4.** On the market return, the MLP with a quantum layer beat the same network with a classical
+layer in its place: loss difference -1.18, interval [-1.97, -0.44]. Three things keep it from being evidence of a quantum
+advantage. The hybrid that "won" is no better than the naive rule (skill +0.1%). The classical twin was unstable: its
+test loss over three seeds ran from 20.5 to 23.3, the hybrid's from 20.2 to 20.5. And the correction for multiple
+comparisons is applied within a task (four comparisons), not over all sixteen. In the other direction, on volatility the
+variational circuit did worse than a small network on the same inputs; the remaining 14 comparisons showed no detectable
+difference.
+
+**Why the quantum-only models do so badly on volatility.** Four qubits cannot take 24 inputs, so these models read four
+principal components. Their classical controls on the same four numbers are also near the naive rule (small network
++0.6%, RBF kernel +1.9%, against +20% to +23% for models that read everything). Most of the gap is therefore the
+compression, not the circuit, which is itself a practical limit of small quantum models.
+
+**Not shown, and the main caveats.** "No detectable difference" is not "equally good": with 175 to 320 test months, and
+few recession months among them, small real differences can go unseen. The circuits are four simulated qubits without
+noise, so nothing here is a statement about quantum hardware or larger circuits. The networks are small and got a small,
+equal tuning budget (three learning rates, three seeds); a much larger search could change a result, for any family.
+There is one split per task, no refitting as the test period advances, and the data are latest revisions rather than what
+a forecaster saw at the time.
+
 ## Known limitations that are not findings, just open scope
 
 
