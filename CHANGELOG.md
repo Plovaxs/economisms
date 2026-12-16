@@ -16,6 +16,12 @@ semantic-version history that never happened before `0.2.0`. Newest first.
 
 ## [Unreleased]
 
+- **Vulnerable dependencies updated (PR-244).** The weekly `security` workflow had been failing since December.
+  `filelock` 4.2.7 (30 advisories; pulled in by PyTorch and by the audit tool) is now 4.3.0. In the frontend,
+  `cross-spawn` (critical) and `ws` (high) are updated. **11 moderate npm advisories remain**, all in the ESLint
+  toolchain: they need a breaking upgrade, none is in what the web build ships (`npm audit --omit=dev` reports
+  none), and the workflow fails only at high severity.
+
 - **The desktop app aborted on Python 3.11 (PR-243).** PySide6 6.12.0, the version `uv.lock` had pinned, loses a
   reference to `None` on most painting calls. Before Python 3.12 that eventually aborts the interpreter
   (`Fatal Python error: none_dealloc`): in a small test process a line chart took the app down at its tenth repaint.
