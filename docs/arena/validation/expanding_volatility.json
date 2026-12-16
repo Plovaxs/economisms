@@ -1,0 +1,658 @@
+{
+ "origins": 24,
+ "n_test": 279,
+ "reference_model": "linear",
+ "skill_percent": {
+  "naive": 0.0,
+  "linear": 23.619354895739786,
+  "rbf_kernel": 22.785223592454816,
+  "mlp": 22.210879542238406,
+  "gru": 22.83433842133561,
+  "cnn": 22.96772405710531,
+  "vqc": -14.253143829711036,
+  "quantum_kernel": 1.0800965565752385,
+  "hybrid_mlp": 14.940840361842067,
+  "hybrid_gru": 22.261043040147634,
+  "small_net": 0.9267292055162968,
+  "rbf_compressed": 3.5657501676200187,
+  "twin_mlp": 18.613224366040694,
+  "twin_gru": 22.624921961633703
+ },
+ "against_reference": {
+  "naive": {
+   "difference": 0.04140197014735513,
+   "difference_percent_of_reference_loss": 30.923219964297434,
+   "interval_by_block": {
+    "3": [
+     0.011659223389289989,
+     0.07662883833628183
+    ],
+    "6": [
+     0.012370863120857464,
+     0.08026207750495754
+    ],
+    "12": [
+     0.013451912113209988,
+     0.08163173634811888
+    ],
+    "24": [
+     0.013767136269802199,
+     0.08526512959639874
+    ]
+   },
+   "verdict_by_block": {
+    "3": "worse",
+    "6": "worse",
+    "12": "worse",
+    "24": "worse"
+   },
+   "dm_statistic": 3.322056989141505,
+   "dm_p_value": 0.0010132189282591397,
+   "dm_p_value_holm": 0.008105751426073117,
+   "dm_p_value_automatic_lag": 0.0007788401164980392,
+   "minimum_detectable_improvement_percent": 33.75238915194803
+  },
+  "rbf_kernel": {
+   "difference": 0.00146213473949736,
+   "difference_percent_of_reference_loss": 1.0920715609908236,
+   "interval_by_block": {
+    "3": [
+     -0.007605453467966362,
+     0.010553035911420657
+    ],
+    "6": [
+     -0.006899064512437153,
+     0.009796712354261869
+    ],
+    "12": [
+     -0.0067046675864061624,
+     0.009352332713785957
+    ],
+    "24": [
+     -0.005290307390438647,
+     0.007128305671917502
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 0.510553510393711,
+   "dm_p_value": 0.6100688981972227,
+   "dm_p_value_holm": 1.0,
+   "dm_p_value_automatic_lag": 0.62778229439762,
+   "minimum_detectable_improvement_percent": 7.803717672454167
+  },
+  "mlp": {
+   "difference": 0.0024688927702029326,
+   "difference_percent_of_reference_loss": 1.8440212852075137,
+   "interval_by_block": {
+    "3": [
+     -0.011602970823075142,
+     0.0164001819725636
+    ],
+    "6": [
+     -0.011872583469350969,
+     0.017655557321089404
+    ],
+    "12": [
+     -0.01236109892030284,
+     0.019733215516946342
+    ],
+    "24": [
+     -0.012620100633230656,
+     0.021969183797681847
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 0.4451157056536593,
+   "dm_p_value": 0.6565825228727818,
+   "dm_p_value_holm": 1.0,
+   "dm_p_value_automatic_lag": 0.6317820211943911,
+   "minimum_detectable_improvement_percent": 15.174698897703394
+  },
+  "gru": {
+   "difference": 0.001376042181589206,
+   "difference_percent_of_reference_loss": 1.027768845540145,
+   "interval_by_block": {
+    "3": [
+     -0.007040025963508913,
+     0.011914476153707613
+    ],
+    "6": [
+     -0.006743596522658599,
+     0.012078061095300737
+    ],
+    "12": [
+     -0.006744525462963053,
+     0.012052967267637512
+    ],
+    "24": [
+     -0.0069756808632089225,
+     0.012957606475305129
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 0.4051963403985465,
+   "dm_p_value": 0.6856448296878921,
+   "dm_p_value_holm": 1.0,
+   "dm_p_value_automatic_lag": 0.6844520005725832,
+   "minimum_detectable_improvement_percent": 9.258102270222706
+  },
+  "cnn": {
+   "difference": 0.0011422327429063581,
+   "difference_percent_of_reference_loss": 0.8531360762205793,
+   "interval_by_block": {
+    "3": [
+     -0.007040389299673193,
+     0.011544202569128418
+    ],
+    "6": [
+     -0.006450986516806131,
+     0.012115287418105353
+    ],
+    "12": [
+     -0.006041742383771691,
+     0.012633394583860208
+    ],
+    "24": [
+     -0.006013122989057042,
+     0.014451577084346141
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 0.3421585636062965,
+   "dm_p_value": 0.7324900943713769,
+   "dm_p_value_holm": 1.0,
+   "dm_p_value_automatic_lag": 0.7311002600952545,
+   "minimum_detectable_improvement_percent": 9.118680916451952
+  },
+  "vqc": {
+   "difference": 0.06638606636626133,
+   "difference_percent_of_reference_loss": 49.583894812297714,
+   "interval_by_block": {
+    "3": [
+     0.03249754660969303,
+     0.1101151263183621
+    ],
+    "6": [
+     0.030610595404675738,
+     0.11622734560659151
+    ],
+    "12": [
+     0.030937312042003878,
+     0.11667295983310082
+    ],
+    "24": [
+     0.028439054359497562,
+     0.11270206391624811
+    ]
+   },
+   "verdict_by_block": {
+    "3": "worse",
+    "6": "worse",
+    "12": "worse",
+    "24": "worse"
+   },
+   "dm_statistic": 4.351736790206573,
+   "dm_p_value": 1.899272325740783e-05,
+   "dm_p_value_holm": 0.00017093450931667046,
+   "dm_p_value_automatic_lag": 2.092275477247212e-05,
+   "minimum_detectable_improvement_percent": 41.63424246017235
+  },
+  "quantum_kernel": {
+   "difference": 0.039508687050124815,
+   "difference_percent_of_reference_loss": 29.509122773705663,
+   "interval_by_block": {
+    "3": [
+     0.010559708711557668,
+     0.08168722905598963
+    ],
+    "6": [
+     0.008322357948900436,
+     0.08624593098045041
+    ],
+    "12": [
+     0.006430729062780002,
+     0.08938392063355093
+    ],
+    "24": [
+     0.003169293427603302,
+     0.09263475064539647
+    ]
+   },
+   "verdict_by_block": {
+    "3": "worse",
+    "6": "worse",
+    "12": "worse",
+    "24": "worse"
+   },
+   "dm_statistic": 2.6767434829132624,
+   "dm_p_value": 0.007875823806208415,
+   "dm_p_value_holm": 0.0551307666434589,
+   "dm_p_value_automatic_lag": 0.005168311842088938,
+   "minimum_detectable_improvement_percent": 40.436465887349996
+  },
+  "hybrid_mlp": {
+   "difference": 0.015212422237689009,
+   "difference_percent_of_reference_loss": 11.362190672848417,
+   "interval_by_block": {
+    "3": [
+     -0.003716041529855732,
+     0.0450895038868089
+    ],
+    "6": [
+     -0.0029416666519231963,
+     0.04967909689907222
+    ],
+    "12": [
+     -0.0023743638287073003,
+     0.05125716224673
+    ],
+    "24": [
+     -0.0019971339524395247,
+     0.05105259315317277
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 1.545619263390035,
+   "dm_p_value": 0.12333412068060777,
+   "dm_p_value_holm": 0.7400047240836466,
+   "dm_p_value_automatic_lag": 0.11504798761978678,
+   "minimum_detectable_improvement_percent": 26.998472300370054
+  },
+  "hybrid_gru": {
+   "difference": 0.0023809620179833222,
+   "difference_percent_of_reference_loss": 1.778345618498043,
+   "interval_by_block": {
+    "3": [
+     -0.007779639469158945,
+     0.016709080415855605
+    ],
+    "6": [
+     -0.007408585373410113,
+     0.017578443519871388
+    ],
+    "12": [
+     -0.0071640177979236915,
+     0.017830251714214113
+    ],
+    "24": [
+     -0.006723594184971152,
+     0.018934798955188348
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 0.534230852073142,
+   "dm_p_value": 0.5936087779276616,
+   "dm_p_value_holm": 1.0,
+   "dm_p_value_automatic_lag": 0.5949890516948744,
+   "minimum_detectable_improvement_percent": 12.23307107846874
+  }
+ },
+ "quantum_part": [
+  {
+   "model": "vqc",
+   "control": "small_net",
+   "difference": 0.02660854426462265,
+   "interval": [
+    0.005243362584010838,
+    0.05179817432444167
+   ]
+  },
+  {
+   "model": "quantum_kernel",
+   "control": "rbf_compressed",
+   "difference": 0.00435706043011798,
+   "interval": [
+    -0.003388991251912674,
+    0.01993469806261501
+   ]
+  },
+  {
+   "model": "hybrid_mlp",
+   "control": "twin_mlp",
+   "difference": 0.006437260186935921,
+   "interval": [
+    -0.006686410141168928,
+    0.02899517430159183
+   ]
+  },
+  {
+   "model": "hybrid_gru",
+   "control": "twin_gru",
+   "difference": 0.0006378372445445498,
+   "interval": [
+    -0.005521296077070359,
+    0.006997151044434329
+   ]
+  }
+ ],
+ "strongest_classical": "linear",
+ "against_strongest_classical": {
+  "naive": {
+   "difference": 0.04140197014735513,
+   "difference_percent_of_reference_loss": 30.923219964297434,
+   "interval_by_block": {
+    "3": [
+     0.011659223389289989,
+     0.07662883833628183
+    ],
+    "6": [
+     0.012370863120857464,
+     0.08026207750495754
+    ],
+    "12": [
+     0.013451912113209988,
+     0.08163173634811888
+    ],
+    "24": [
+     0.013767136269802199,
+     0.08526512959639874
+    ]
+   },
+   "verdict_by_block": {
+    "3": "worse",
+    "6": "worse",
+    "12": "worse",
+    "24": "worse"
+   },
+   "dm_statistic": 3.322056989141505,
+   "dm_p_value": 0.0010132189282591397,
+   "dm_p_value_holm": 0.008105751426073117,
+   "dm_p_value_automatic_lag": 0.0007788401164980392,
+   "minimum_detectable_improvement_percent": 33.75238915194803
+  },
+  "rbf_kernel": {
+   "difference": 0.00146213473949736,
+   "difference_percent_of_reference_loss": 1.0920715609908236,
+   "interval_by_block": {
+    "3": [
+     -0.007605453467966362,
+     0.010553035911420657
+    ],
+    "6": [
+     -0.006899064512437153,
+     0.009796712354261869
+    ],
+    "12": [
+     -0.0067046675864061624,
+     0.009352332713785957
+    ],
+    "24": [
+     -0.005290307390438647,
+     0.007128305671917502
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 0.510553510393711,
+   "dm_p_value": 0.6100688981972227,
+   "dm_p_value_holm": 1.0,
+   "dm_p_value_automatic_lag": 0.62778229439762,
+   "minimum_detectable_improvement_percent": 7.803717672454167
+  },
+  "mlp": {
+   "difference": 0.0024688927702029326,
+   "difference_percent_of_reference_loss": 1.8440212852075137,
+   "interval_by_block": {
+    "3": [
+     -0.011602970823075142,
+     0.0164001819725636
+    ],
+    "6": [
+     -0.011872583469350969,
+     0.017655557321089404
+    ],
+    "12": [
+     -0.01236109892030284,
+     0.019733215516946342
+    ],
+    "24": [
+     -0.012620100633230656,
+     0.021969183797681847
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 0.4451157056536593,
+   "dm_p_value": 0.6565825228727818,
+   "dm_p_value_holm": 1.0,
+   "dm_p_value_automatic_lag": 0.6317820211943911,
+   "minimum_detectable_improvement_percent": 15.174698897703394
+  },
+  "gru": {
+   "difference": 0.001376042181589206,
+   "difference_percent_of_reference_loss": 1.027768845540145,
+   "interval_by_block": {
+    "3": [
+     -0.007040025963508913,
+     0.011914476153707613
+    ],
+    "6": [
+     -0.006743596522658599,
+     0.012078061095300737
+    ],
+    "12": [
+     -0.006744525462963053,
+     0.012052967267637512
+    ],
+    "24": [
+     -0.0069756808632089225,
+     0.012957606475305129
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 0.4051963403985465,
+   "dm_p_value": 0.6856448296878921,
+   "dm_p_value_holm": 1.0,
+   "dm_p_value_automatic_lag": 0.6844520005725832,
+   "minimum_detectable_improvement_percent": 9.258102270222706
+  },
+  "cnn": {
+   "difference": 0.0011422327429063581,
+   "difference_percent_of_reference_loss": 0.8531360762205793,
+   "interval_by_block": {
+    "3": [
+     -0.007040389299673193,
+     0.011544202569128418
+    ],
+    "6": [
+     -0.006450986516806131,
+     0.012115287418105353
+    ],
+    "12": [
+     -0.006041742383771691,
+     0.012633394583860208
+    ],
+    "24": [
+     -0.006013122989057042,
+     0.014451577084346141
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 0.3421585636062965,
+   "dm_p_value": 0.7324900943713769,
+   "dm_p_value_holm": 1.0,
+   "dm_p_value_automatic_lag": 0.7311002600952545,
+   "minimum_detectable_improvement_percent": 9.118680916451952
+  },
+  "vqc": {
+   "difference": 0.06638606636626133,
+   "difference_percent_of_reference_loss": 49.583894812297714,
+   "interval_by_block": {
+    "3": [
+     0.03249754660969303,
+     0.1101151263183621
+    ],
+    "6": [
+     0.030610595404675738,
+     0.11622734560659151
+    ],
+    "12": [
+     0.030937312042003878,
+     0.11667295983310082
+    ],
+    "24": [
+     0.028439054359497562,
+     0.11270206391624811
+    ]
+   },
+   "verdict_by_block": {
+    "3": "worse",
+    "6": "worse",
+    "12": "worse",
+    "24": "worse"
+   },
+   "dm_statistic": 4.351736790206573,
+   "dm_p_value": 1.899272325740783e-05,
+   "dm_p_value_holm": 0.00017093450931667046,
+   "dm_p_value_automatic_lag": 2.092275477247212e-05,
+   "minimum_detectable_improvement_percent": 41.63424246017235
+  },
+  "quantum_kernel": {
+   "difference": 0.039508687050124815,
+   "difference_percent_of_reference_loss": 29.509122773705663,
+   "interval_by_block": {
+    "3": [
+     0.010559708711557668,
+     0.08168722905598963
+    ],
+    "6": [
+     0.008322357948900436,
+     0.08624593098045041
+    ],
+    "12": [
+     0.006430729062780002,
+     0.08938392063355093
+    ],
+    "24": [
+     0.003169293427603302,
+     0.09263475064539647
+    ]
+   },
+   "verdict_by_block": {
+    "3": "worse",
+    "6": "worse",
+    "12": "worse",
+    "24": "worse"
+   },
+   "dm_statistic": 2.6767434829132624,
+   "dm_p_value": 0.007875823806208415,
+   "dm_p_value_holm": 0.0551307666434589,
+   "dm_p_value_automatic_lag": 0.005168311842088938,
+   "minimum_detectable_improvement_percent": 40.436465887349996
+  },
+  "hybrid_mlp": {
+   "difference": 0.015212422237689009,
+   "difference_percent_of_reference_loss": 11.362190672848417,
+   "interval_by_block": {
+    "3": [
+     -0.003716041529855732,
+     0.0450895038868089
+    ],
+    "6": [
+     -0.0029416666519231963,
+     0.04967909689907222
+    ],
+    "12": [
+     -0.0023743638287073003,
+     0.05125716224673
+    ],
+    "24": [
+     -0.0019971339524395247,
+     0.05105259315317277
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 1.545619263390035,
+   "dm_p_value": 0.12333412068060777,
+   "dm_p_value_holm": 0.7400047240836466,
+   "dm_p_value_automatic_lag": 0.11504798761978678,
+   "minimum_detectable_improvement_percent": 26.998472300370054
+  },
+  "hybrid_gru": {
+   "difference": 0.0023809620179833222,
+   "difference_percent_of_reference_loss": 1.778345618498043,
+   "interval_by_block": {
+    "3": [
+     -0.007779639469158945,
+     0.016709080415855605
+    ],
+    "6": [
+     -0.007408585373410113,
+     0.017578443519871388
+    ],
+    "12": [
+     -0.0071640177979236915,
+     0.017830251714214113
+    ],
+    "24": [
+     -0.006723594184971152,
+     0.018934798955188348
+    ]
+   },
+   "verdict_by_block": {
+    "3": "no detectable difference",
+    "6": "no detectable difference",
+    "12": "no detectable difference",
+    "24": "no detectable difference"
+   },
+   "dm_statistic": 0.534230852073142,
+   "dm_p_value": 0.5936087779276616,
+   "dm_p_value_holm": 1.0,
+   "dm_p_value_automatic_lag": 0.5949890516948744,
+   "minimum_detectable_improvement_percent": 12.23307107846874
+  }
+ }
+}

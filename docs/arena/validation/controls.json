@@ -1,0 +1,146 @@
+{
+ "positive": {
+  "sparse signal, market-sized sample (630 training months)": {
+   "reference_model": "rbf_kernel",
+   "models": {
+    "naive": {
+     "skill_percent": 0.0,
+     "verdict": "no detectable difference"
+    },
+    "linear": {
+     "skill_percent": -0.21247320343820153,
+     "verdict": "no detectable difference"
+    },
+    "rbf_kernel": {
+     "skill_percent": -1.1483604886145082,
+     "verdict": "reference"
+    },
+    "mlp": {
+     "skill_percent": -3.4932723001823263,
+     "verdict": "worse"
+    },
+    "gru": {
+     "skill_percent": 10.018091035668263,
+     "verdict": "better"
+    },
+    "cnn": {
+     "skill_percent": -0.8382170880992801,
+     "verdict": "no detectable difference"
+    },
+    "vqc": {
+     "skill_percent": -1.0701479083150334,
+     "verdict": "no detectable difference"
+    },
+    "quantum_kernel": {
+     "skill_percent": 0.30623307926999077,
+     "verdict": "no detectable difference"
+    },
+    "hybrid_mlp": {
+     "skill_percent": -0.9564040116504913,
+     "verdict": "no detectable difference"
+    },
+    "hybrid_gru": {
+     "skill_percent": 54.090959596867414,
+     "verdict": "better"
+    }
+   }
+  },
+  "sparse signal, large sample (2400 training months)": {
+   "reference_model": "rbf_kernel",
+   "models": {
+    "naive": {
+     "skill_percent": 0.0,
+     "verdict": "no detectable difference"
+    },
+    "linear": {
+     "skill_percent": 0.033273561059044,
+     "verdict": "no detectable difference"
+    },
+    "rbf_kernel": {
+     "skill_percent": -0.11941752813120488,
+     "verdict": "reference"
+    },
+    "mlp": {
+     "skill_percent": -0.9318513268492534,
+     "verdict": "no detectable difference"
+    },
+    "gru": {
+     "skill_percent": 69.44761970702791,
+     "verdict": "better"
+    },
+    "cnn": {
+     "skill_percent": 79.79906968274791,
+     "verdict": "better"
+    },
+    "vqc": {
+     "skill_percent": -1.293645602243254,
+     "verdict": "no detectable difference"
+    },
+    "quantum_kernel": {
+     "skill_percent": -1.405197332961694,
+     "verdict": "no detectable difference"
+    },
+    "hybrid_mlp": {
+     "skill_percent": -0.26375328257055575,
+     "verdict": "no detectable difference"
+    },
+    "hybrid_gru": {
+     "skill_percent": 77.67095035137203,
+     "verdict": "better"
+    }
+   }
+  },
+  "quantum teacher, market-sized sample (630 training months)": {
+   "reference_model": "rbf_kernel",
+   "models": {
+    "naive": {
+     "skill_percent": 0.0,
+     "verdict": "worse"
+    },
+    "linear": {
+     "skill_percent": 20.838173298192743,
+     "verdict": "worse"
+    },
+    "rbf_kernel": {
+     "skill_percent": 31.972756838101702,
+     "verdict": "reference"
+    },
+    "mlp": {
+     "skill_percent": 31.76989134813011,
+     "verdict": "no detectable difference"
+    },
+    "gru": {
+     "skill_percent": 10.590807863182894,
+     "verdict": "worse"
+    },
+    "cnn": {
+     "skill_percent": 8.926473415998704,
+     "verdict": "worse"
+    },
+    "vqc": {
+     "skill_percent": 82.7531595824187,
+     "verdict": "better"
+    },
+    "quantum_kernel": {
+     "skill_percent": 87.32606247135364,
+     "verdict": "better"
+    },
+    "hybrid_mlp": {
+     "skill_percent": 31.540859968482316,
+     "verdict": "no detectable difference"
+    },
+    "hybrid_gru": {
+     "skill_percent": 10.788889706486149,
+     "verdict": "worse"
+    }
+   }
+  }
+ },
+ "placebo": {
+  "replicates": 20,
+  "comparisons": 180,
+  "false_better": 0,
+  "replicates_with_a_false_better": 0,
+  "worse": 18
+ }
+}

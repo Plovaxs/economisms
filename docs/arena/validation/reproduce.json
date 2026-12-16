@@ -1,0 +1,301 @@
+{
+ "tasks": {
+  "recession": {
+   "n_test": 175,
+   "target_gap_against_raw_files": 0.0,
+   "naive_gap_against_raw_files": 0.0,
+   "largest_relative_loss_gap_against_record": 8.415490526658687e-14,
+   "reference_model": "rbf_kernel",
+   "reference_matches_record": true,
+   "family_best_matches_record": true,
+   "verdicts_that_differ_from_record": [],
+   "cross_implementation": {
+    "linear": {
+     "against": "scikit-learn",
+     "largest_gap": 2.945584810726265e-05,
+     "same_setting": true
+    },
+    "rbf_kernel": {
+     "against": "scikit-learn",
+     "largest_gap": 6.661338147750939e-16,
+     "same_setting": true
+    },
+    "rbf_compressed": {
+     "against": "scikit-learn",
+     "largest_gap": 1.3457290837237679e-13,
+     "same_setting": true
+    },
+    "quantum_kernel": {
+     "against": "PennyLane + scikit-learn",
+     "largest_gap": 9.208155640760829e-08,
+     "same_setting": true
+    },
+    "mlp": {
+     "against": "NumPy",
+     "largest_gap": 1.5301863331984578e-07
+    },
+    "gru": {
+     "against": "NumPy",
+     "largest_gap": 5.3390272092279645e-08
+    },
+    "cnn": {
+     "against": "NumPy",
+     "largest_gap": 1.61399187972866e-08
+    },
+    "vqc": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 2.6445074313707906e-07
+    },
+    "hybrid_mlp": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 3.511575946690826e-07
+    },
+    "hybrid_gru": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 3.1239512632286193e-07
+    },
+    "small_net": {
+     "against": "NumPy",
+     "largest_gap": 1.1674236122249937e-07
+    },
+    "twin_mlp": {
+     "against": "NumPy",
+     "largest_gap": 2.3499419876671368e-07
+    },
+    "twin_gru": {
+     "against": "NumPy",
+     "largest_gap": 1.2413043248837852e-07
+    }
+   },
+   "leakage": {
+    "test targets replaced: every prediction identical": true,
+    "future inputs replaced: validation predictions and choices identical": true,
+    "no training or validation target reaches into the next period": true
+   }
+  },
+  "inflation": {
+   "n_test": 218,
+   "target_gap_against_raw_files": 0.0,
+   "naive_gap_against_raw_files": 0.0,
+   "largest_relative_loss_gap_against_record": 2.220446049250313e-16,
+   "reference_model": "rbf_kernel",
+   "reference_matches_record": true,
+   "family_best_matches_record": true,
+   "verdicts_that_differ_from_record": [
+    "vqc"
+   ],
+   "cross_implementation": {
+    "linear": {
+     "against": "scikit-learn",
+     "largest_gap": 1.7763568394002505e-15,
+     "same_setting": true
+    },
+    "rbf_kernel": {
+     "against": "scikit-learn",
+     "largest_gap": 7.993605777301127e-15,
+     "same_setting": true
+    },
+    "rbf_compressed": {
+     "against": "scikit-learn",
+     "largest_gap": 2.6645352591003757e-15,
+     "same_setting": true
+    },
+    "quantum_kernel": {
+     "against": "PennyLane + scikit-learn",
+     "largest_gap": 1.5153520795507802e-05,
+     "same_setting": true
+    },
+    "mlp": {
+     "against": "NumPy",
+     "largest_gap": 7.47951023782889e-07
+    },
+    "gru": {
+     "against": "NumPy",
+     "largest_gap": 3.8155881387780255e-07
+    },
+    "cnn": {
+     "against": "NumPy",
+     "largest_gap": 1.0977017614877127e-06
+    },
+    "vqc": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 9.130006963786741e-07
+    },
+    "hybrid_mlp": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 2.851325254127346e-06
+    },
+    "hybrid_gru": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 2.3502244097528546e-06
+    },
+    "small_net": {
+     "against": "NumPy",
+     "largest_gap": 6.123689901826879e-07
+    },
+    "twin_mlp": {
+     "against": "NumPy",
+     "largest_gap": 3.122622227458294e-07
+    },
+    "twin_gru": {
+     "against": "NumPy",
+     "largest_gap": 3.8782751499155665e-07
+    }
+   },
+   "leakage": {
+    "test targets replaced: every prediction identical": true,
+    "future inputs replaced: validation predictions and choices identical": true,
+    "no training or validation target reaches into the next period": true
+   }
+  },
+  "volatility": {
+   "n_test": 279,
+   "target_gap_against_raw_files": 5.861977570020827e-14,
+   "naive_gap_against_raw_files": 5.861977570020827e-14,
+   "largest_relative_loss_gap_against_record": 2.55351295663786e-15,
+   "reference_model": "linear",
+   "reference_matches_record": true,
+   "family_best_matches_record": true,
+   "verdicts_that_differ_from_record": [],
+   "cross_implementation": {
+    "linear": {
+     "against": "scikit-learn",
+     "largest_gap": 8.881784197001252e-16,
+     "same_setting": true
+    },
+    "rbf_kernel": {
+     "against": "scikit-learn",
+     "largest_gap": 9.769962616701378e-15,
+     "same_setting": true
+    },
+    "rbf_compressed": {
+     "against": "scikit-learn",
+     "largest_gap": 1.3322676295501878e-15,
+     "same_setting": true
+    },
+    "quantum_kernel": {
+     "against": "PennyLane + scikit-learn",
+     "largest_gap": 2.8218175351923946e-07,
+     "same_setting": true
+    },
+    "mlp": {
+     "against": "NumPy",
+     "largest_gap": 9.778914034086483e-08
+    },
+    "gru": {
+     "against": "NumPy",
+     "largest_gap": 1.263107107796202e-07
+    },
+    "cnn": {
+     "against": "NumPy",
+     "largest_gap": 1.4359289091103733e-07
+    },
+    "vqc": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 5.259749613628628e-07
+    },
+    "hybrid_mlp": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 4.928710661822322e-07
+    },
+    "hybrid_gru": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 5.134349176927344e-07
+    },
+    "small_net": {
+     "against": "NumPy",
+     "largest_gap": 8.462216838367453e-08
+    },
+    "twin_mlp": {
+     "against": "NumPy",
+     "largest_gap": 1.6963400373271043e-07
+    },
+    "twin_gru": {
+     "against": "NumPy",
+     "largest_gap": 1.831257074869086e-07
+    }
+   },
+   "leakage": {
+    "test targets replaced: every prediction identical": true,
+    "future inputs replaced: validation predictions and choices identical": true,
+    "no training or validation target reaches into the next period": true
+   }
+  },
+  "market_return": {
+   "n_test": 320,
+   "target_gap_against_raw_files": 0.0,
+   "naive_gap_against_raw_files": 0.0,
+   "largest_relative_loss_gap_against_record": 2.220446049250313e-16,
+   "reference_model": "naive",
+   "reference_matches_record": true,
+   "family_best_matches_record": true,
+   "verdicts_that_differ_from_record": [
+    "cnn"
+   ],
+   "cross_implementation": {
+    "linear": {
+     "against": "scikit-learn",
+     "largest_gap": 2.220446049250313e-16,
+     "same_setting": true
+    },
+    "rbf_kernel": {
+     "against": "scikit-learn",
+     "largest_gap": 1.2212453270876722e-15,
+     "same_setting": true
+    },
+    "rbf_compressed": {
+     "against": "scikit-learn",
+     "largest_gap": 1.7319479184152442e-14,
+     "same_setting": true
+    },
+    "quantum_kernel": {
+     "against": "PennyLane + scikit-learn",
+     "largest_gap": 5.2101895967604506e-06,
+     "same_setting": true
+    },
+    "mlp": {
+     "against": "NumPy",
+     "largest_gap": 6.38692948751185e-07
+    },
+    "gru": {
+     "against": "NumPy",
+     "largest_gap": 6.295069501227601e-07
+    },
+    "cnn": {
+     "against": "NumPy",
+     "largest_gap": 3.9556149733499524e-07
+    },
+    "vqc": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 2.4388128196939363e-06
+    },
+    "hybrid_mlp": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 1.3006778147861553e-06
+    },
+    "hybrid_gru": {
+     "against": "NumPy + PennyLane",
+     "largest_gap": 1.5104855373149206e-06
+    },
+    "small_net": {
+     "against": "NumPy",
+     "largest_gap": 4.3571025631905513e-07
+    },
+    "twin_mlp": {
+     "against": "NumPy",
+     "largest_gap": 3.4201199694550155e-07
+    },
+    "twin_gru": {
+     "against": "NumPy",
+     "largest_gap": 3.110144174423013e-07
+    }
+   },
+   "leakage": {
+    "test targets replaced: every prediction identical": true,
+    "future inputs replaced: validation predictions and choices identical": true,
+    "no training or validation target reaches into the next period": true
+   }
+  }
+ },
+ "predictions_sha256": "a6ad589a9e4ddf8a6fbb888fb17b2223bdb2c7b188aea5a69ffb933302bdb5c2"
+}

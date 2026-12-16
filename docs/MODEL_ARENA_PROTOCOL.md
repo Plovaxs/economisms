@@ -70,4 +70,8 @@ python -m prometheus.orchestration.model_arena_run --output docs/arena/results.j
 
 ## Deviations
 
-None so far.
+None: the rule above and the recorded run are unchanged.
+
+Checks and second analyses added **after** the first result had been seen (other block lengths, Diebold-Mariano, a Model
+Confidence Set, ten seeds, a yearly refit, positive and placebo controls) are reported separately in
+[arena/VALIDATION.md](./arena/VALIDATION.md). They test the result; they do not replace the rule.

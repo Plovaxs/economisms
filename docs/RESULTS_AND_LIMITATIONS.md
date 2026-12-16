@@ -1592,8 +1592,27 @@ compression, not the circuit, which is itself a practical limit of small quantum
 few recession months among them, small real differences can go unseen. The circuits are four simulated qubits without
 noise, so nothing here is a statement about quantum hardware or larger circuits. The networks are small and got a small,
 equal tuning budget (three learning rates, three seeds); a much larger search could change a result, for any family.
-There is one split per task, no refitting as the test period advances, and the data are latest revisions rather than what
-a forecaster saw at the time.
+There is one split per task, no refitting as the test period advances in the recorded run, and the data are latest
+revisions rather than what a forecaster saw at the time.
+
+**Checked again afterwards (PR-242, [full report](./arena/VALIDATION.md)).** Everything here was added after the result
+had been seen, so it tests the result and does not replace the rule.
+
+- *The data and the numbers.* Seven data checks passed and one is a note: Ken French's factors
+  have been revised since the snapshot was taken, which changes none of the market-return verdicts. The recorded losses
+  follow from the saved predictions, 52 model-problem pairs were rebuilt with other code (largest prediction gap 2.9e-05),
+  and 12 of 12 leakage tests pass.
+- *The test can see a win.* On three synthetic problems with a built-in advantage it found one each time; on 20 problems
+  of pure noise it gave no false "better" in 180 comparisons.
+- *"None better" holds with one exception.* Over eight analyses, one of 224 model-by-analysis cells came out better: the
+  MLP on inflation when every model is refitted yearly. The reference there, kernel ridge, falls from +14.9% to +1.7%
+  skill when refitted; against linear regression (+16.1%), the strongest classical model of that analysis, the MLP shows
+  no detectable difference.
+- *"Four worse" is not stable.* The same twelve comparisons give from none (Diebold-Mariano) to four (recorded run) worse
+  verdicts depending on the analysis. Among all deep, quantum and hybrid models, only the variational circuit on
+  volatility is worse under every one of the eight.
+- *The quantum part.* The one case where it helped (market return, MLP hybrid) holds with ten seeds and not under yearly
+  refit. The variational circuit on volatility is worse than its control with three seeds, ten seeds and yearly refit.
 
 ## Known limitations that are not findings, just open scope
 

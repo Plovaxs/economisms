@@ -385,6 +385,16 @@ chosen on validation data:
 naive rule. This is exploratory and its limits are part of [Finding 35](./docs/RESULTS_AND_LIMITATIONS.md): four
 simulated qubits without noise, small networks, one split per task, and "not detectably better" is not "equally good".
 
+**Checked afterwards.** The data were compared with their publishers, every model was rebuilt with other code, the test
+was shown to detect a built-in advantage, and the analysis was repeated eight ways
+([validation report](./docs/arena/VALIDATION.md)). One of 224 model-by-analysis cells came out better (an MLP on
+inflation under yearly refit, against a reference that had weakened; not against linear regression), and the number of
+"worse" verdicts ranges from 0 to 4, so "none better" is the robust part and "four worse" is not.
+
+<img src="./docs/arena/figures/06_summary_vs_classical.png" alt="Change in test error of the best deep, quantum and hybrid model against the best classical model on four problems, with intervals and verdicts" width="100%">
+
+All 17 slide figures (flowcharts and charts) are in [docs/arena/figures](./docs/arena/figures/README.md).
+
 ```bash
 econosim modelarena --output evidence.json   # about two minutes on a laptop CPU
 ```

@@ -1,0 +1,76 @@
+{
+ "checks": [
+  {
+   "check": "data files match their SHA-256 manifest",
+   "status": "pass",
+   "detail": "29 files, 0 differ"
+  },
+  {
+   "check": "market factor against Ken French's file as published today",
+   "status": "note",
+   "detail": "1203 months; Mkt-RF identical in 93.27%; the publisher has revised the rest (largest 1.00 points) since the snapshot was verified identical on 2026-11-25",
+   "months": 1203,
+   "identical_share": 0.9326683291770573,
+   "largest_difference": 1.0,
+   "months_revised_by_more_than_0_1": 5
+  },
+  {
+   "check": "market-return verdicts on today's revised factors",
+   "status": "pass",
+   "detail": "0 of 14 verdicts change",
+   "changed": [],
+   "skill_percent": {
+    "naive": 0.0,
+    "linear": 0.3281859059492853,
+    "rbf_kernel": 0.20479022422132953,
+    "mlp": -3.4597762709638324,
+    "gru": -3.0007016367415096,
+    "cnn": -1.2976037745606073,
+    "vqc": -6.377029320213623,
+    "quantum_kernel": -0.10416352512527816,
+    "hybrid_mlp": 0.08052567384867482,
+    "hybrid_gru": -0.24562156147125425,
+    "small_net": -4.275689934114046,
+    "rbf_compressed": -0.9911619017609397,
+    "twin_mlp": -5.653499534905149,
+    "twin_gru": -0.5357931136399374
+   }
+  },
+  {
+   "check": "CPI index agrees with the BLS API (series CUSR0000SA0)",
+   "status": "pass",
+   "detail": "351 months 1994-2023; largest gap 0.097% (seasonal factors are re-estimated every year); median gap 0.000%; monthly inflation correlation 0.9974",
+   "months": 351,
+   "identical_share": 0.8547008547008547,
+   "largest_relative_gap": 0.0009663866970938129,
+   "inflation_correlation": 0.9973793556600505
+  },
+  {
+   "check": "year-on-year inflation agrees with the separate unadjusted BLS file",
+   "status": "pass",
+   "detail": "195 months; median gap 0.040 points, largest 0.266",
+   "months": 195,
+   "median_gap": 0.03983613714313439,
+   "largest_gap": 0.26567430310343587
+  },
+  {
+   "check": "recession dates equal NBER's published table",
+   "status": "pass",
+   "detail": "16 recessions on nber.org since 1926, 16 in the code",
+   "recessions": 16
+  },
+  {
+   "check": "S&P 500 closes move with the independent French market factor",
+   "status": "pass",
+   "detail": "1144 months, correlation 0.9893",
+   "months": 1144,
+   "correlation": 0.9892971429575982
+  },
+  {
+   "check": "the worst day in the index is Black Monday",
+   "status": "pass",
+   "detail": "1987-10-19 -20.47% (published: 1987-10-19, -20.47%)"
+  }
+ ],
+ "passed": true
+}

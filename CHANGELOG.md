@@ -16,6 +16,16 @@ semantic-version history that never happened before `0.2.0`. Newest first.
 
 ## [Unreleased]
 
+- **Model arena validation and slide figures (PR-242).** The recorded arena result was checked after it had been seen:
+  the data against their publishers, the losses recomputed from saved predictions, every model rebuilt a second way
+  (scikit-learn, NumPy, PennyLane), leakage tests, positive controls and a pure-noise placebo, and second analyses
+  (block lengths, Diebold-Mariano, a Model Confidence Set, ten seeds, a yearly refit). One of 224 model-by-analysis
+  cells came out better: the MLP on inflation under yearly refit, against a kernel ridge that had weakened; against the
+  strongest classical model of that analysis it shows no detectable difference. The number of "worse" verdicts is not
+  stable across analyses. The full report is [docs/arena/VALIDATION.md](./docs/arena/VALIDATION.md), 17 figures for
+  slides are in [docs/arena/figures](./docs/arena/figures/README.md), and `prometheus.arena.inference` holds the new
+  statistics. The rule, the recorded run and every number in it are unchanged.
+
 - **Model arena (PR-241).** A new runner compares classical, deep-learning, quantum-only and hybrid quantum-classical
   models on four monthly problems (recession six months ahead, next month's inflation, S&P 500 volatility and market
   excess return) with the same data, split, tuning budget and decision rule, against a protocol with four predictions

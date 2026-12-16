@@ -1,0 +1,630 @@
+{
+ "n_seeds": 10,
+ "answer": "Of 12 comparisons of a deep, quantum or hybrid model with the best classical model, 0 were better, 2 worse and 10 showed no detectable difference.",
+ "tasks": {
+  "recession": {
+   "models": {
+    "naive": {
+     "test_loss": 0.07509889739920883,
+     "lowest_seed_loss": 0.07509889739920883,
+     "highest_seed_loss": 0.07509889739920883,
+     "skill_percent": 0.0,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "linear": {
+     "test_loss": 0.142995616953536,
+     "lowest_seed_loss": 0.142995616953536,
+     "highest_seed_loss": 0.142995616953536,
+     "skill_percent": -90.40974222751032,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "rbf_kernel": {
+     "test_loss": 0.0740312852027414,
+     "lowest_seed_loss": 0.0740312852027414,
+     "highest_seed_loss": 0.0740312852027414,
+     "skill_percent": 1.421608350375969,
+     "verdict": "reference",
+     "verdict_with_3_seeds": "reference"
+    },
+    "mlp": {
+     "test_loss": 0.09820715298386366,
+     "lowest_seed_loss": 0.0766407657084755,
+     "highest_seed_loss": 0.11851449055013867,
+     "skill_percent": -30.770432569491057,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "gru": {
+     "test_loss": 0.0809803357626408,
+     "lowest_seed_loss": 0.07055332398895786,
+     "highest_seed_loss": 0.09227697016509641,
+     "skill_percent": -7.8315908317103,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "cnn": {
+     "test_loss": 0.07682005168522917,
+     "lowest_seed_loss": 0.06674782557389826,
+     "highest_seed_loss": 0.07999949452459394,
+     "skill_percent": -2.2918502742737656,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "vqc": {
+     "test_loss": 0.08020725003388289,
+     "lowest_seed_loss": 0.05981142737551429,
+     "highest_seed_loss": 0.11422649138895186,
+     "skill_percent": -6.802167290844774,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "quantum_kernel": {
+     "test_loss": 0.07579132492887052,
+     "lowest_seed_loss": 0.07579132492887052,
+     "highest_seed_loss": 0.07579132492887052,
+     "skill_percent": -0.9220208999619395,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "hybrid_mlp": {
+     "test_loss": 0.07605483317807424,
+     "lowest_seed_loss": 0.06533375199373499,
+     "highest_seed_loss": 0.0864334216024385,
+     "skill_percent": -1.2729025484673473,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "hybrid_gru": {
+     "test_loss": 0.07975744226840478,
+     "lowest_seed_loss": 0.06015127126789533,
+     "highest_seed_loss": 0.09993378047396677,
+     "skill_percent": -6.203213403296948,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "small_net": {
+     "test_loss": 0.09330395022295264,
+     "lowest_seed_loss": 0.07529111407014452,
+     "highest_seed_loss": 0.12082971425711743,
+     "skill_percent": -24.241438229072585,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "rbf_compressed": {
+     "test_loss": 0.0690650284331419,
+     "lowest_seed_loss": 0.0690650284331419,
+     "highest_seed_loss": 0.0690650284331419,
+     "skill_percent": 8.034563988326282,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "twin_mlp": {
+     "test_loss": 0.10626211306258601,
+     "lowest_seed_loss": 0.06478890059747566,
+     "highest_seed_loss": 0.1442401933863994,
+     "skill_percent": -41.496235953665916,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "twin_gru": {
+     "test_loss": 0.07775556107065636,
+     "lowest_seed_loss": 0.07385727770575201,
+     "highest_seed_loss": 0.08526809878031888,
+     "skill_percent": -3.537553497390644,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    }
+   },
+   "quantum_part": [
+    {
+     "model": "vqc",
+     "control": "small_net",
+     "difference": -0.013096700189069764,
+     "ci_low": -0.0738801939866307,
+     "ci_high": 0.022599865704510922,
+     "verdict": "no detectable difference"
+    },
+    {
+     "model": "quantum_kernel",
+     "control": "rbf_compressed",
+     "difference": 0.006726296495728618,
+     "ci_low": -0.001877445350037802,
+     "ci_high": 0.021050938025892075,
+     "verdict": "no detectable difference"
+    },
+    {
+     "model": "hybrid_mlp",
+     "control": "twin_mlp",
+     "difference": -0.030207279884511763,
+     "ci_low": -0.1058021459404895,
+     "ci_high": 0.010397144572876904,
+     "verdict": "no detectable difference"
+    },
+    {
+     "model": "hybrid_gru",
+     "control": "twin_gru",
+     "difference": 0.002001881197748434,
+     "ci_low": -0.0035922269184784053,
+     "ci_high": 0.008986337125591024,
+     "verdict": "no detectable difference"
+    }
+   ],
+   "family_best": {
+    "classical": "rbf_kernel",
+    "deep": "mlp",
+    "quantum": "vqc",
+    "hybrid": "hybrid_gru"
+   }
+  },
+  "inflation": {
+   "models": {
+    "naive": {
+     "test_loss": 15.868268170527594,
+     "lowest_seed_loss": 15.868268170527594,
+     "highest_seed_loss": 15.868268170527594,
+     "skill_percent": 0.0,
+     "verdict": "worse",
+     "verdict_with_3_seeds": "worse"
+    },
+    "linear": {
+     "test_loss": 14.140162983205363,
+     "lowest_seed_loss": 14.140162983205363,
+     "highest_seed_loss": 14.140162983205363,
+     "skill_percent": 10.890320032099476,
+     "verdict": "worse",
+     "verdict_with_3_seeds": "worse"
+    },
+    "rbf_kernel": {
+     "test_loss": 13.50205939155316,
+     "lowest_seed_loss": 13.50205939155316,
+     "highest_seed_loss": 13.50205939155316,
+     "skill_percent": 14.91157543813908,
+     "verdict": "reference",
+     "verdict_with_3_seeds": "reference"
+    },
+    "mlp": {
+     "test_loss": 13.763376625171897,
+     "lowest_seed_loss": 12.50790713577282,
+     "highest_seed_loss": 14.790090731776226,
+     "skill_percent": 13.264784302455567,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "gru": {
+     "test_loss": 14.452138504979002,
+     "lowest_seed_loss": 13.868070786261406,
+     "highest_seed_loss": 16.485371688005507,
+     "skill_percent": 8.924286193869557,
+     "verdict": "worse",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "cnn": {
+     "test_loss": 13.969869467719155,
+     "lowest_seed_loss": 12.49750307810346,
+     "highest_seed_loss": 15.10232947409899,
+     "skill_percent": 11.963490170492374,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "vqc": {
+     "test_loss": 16.386027163663616,
+     "lowest_seed_loss": 15.268858316342946,
+     "highest_seed_loss": 17.795661655022208,
+     "skill_percent": -3.2628575946155536,
+     "verdict": "worse",
+     "verdict_with_3_seeds": "worse"
+    },
+    "quantum_kernel": {
+     "test_loss": 14.205884844205814,
+     "lowest_seed_loss": 14.205884844205814,
+     "highest_seed_loss": 14.205884844205814,
+     "skill_percent": 10.476148426892317,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "hybrid_mlp": {
+     "test_loss": 14.095068631735087,
+     "lowest_seed_loss": 13.559402649189563,
+     "highest_seed_loss": 14.62704056904757,
+     "skill_percent": 11.174499445918752,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "hybrid_gru": {
+     "test_loss": 14.64199714598786,
+     "lowest_seed_loss": 12.975693567273082,
+     "highest_seed_loss": 16.023369449263253,
+     "skill_percent": 7.727818885852389,
+     "verdict": "worse",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "small_net": {
+     "test_loss": 14.834735798744578,
+     "lowest_seed_loss": 13.899254167229026,
+     "highest_seed_loss": 18.952443182529944,
+     "skill_percent": 6.513202075212043,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "rbf_compressed": {
+     "test_loss": 14.626430997717106,
+     "lowest_seed_loss": 14.626430997717106,
+     "highest_seed_loss": 14.626430997717106,
+     "skill_percent": 7.825914961009883,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "twin_mlp": {
+     "test_loss": 14.507964023441064,
+     "lowest_seed_loss": 13.994356516518186,
+     "highest_seed_loss": 15.085382060151273,
+     "skill_percent": 8.572480200536603,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "twin_gru": {
+     "test_loss": 14.457212551239468,
+     "lowest_seed_loss": 13.871776499953803,
+     "highest_seed_loss": 15.965005705709633,
+     "skill_percent": 8.892310138222292,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    }
+   },
+   "quantum_part": [
+    {
+     "model": "vqc",
+     "control": "small_net",
+     "difference": 1.5512913649190412,
+     "ci_low": -0.44213607859451126,
+     "ci_high": 4.319353936519302,
+     "verdict": "no detectable difference"
+    },
+    {
+     "model": "quantum_kernel",
+     "control": "rbf_compressed",
+     "difference": -0.42054615351129143,
+     "ci_low": -5.335234480154519,
+     "ci_high": 2.365981428718892,
+     "verdict": "no detectable difference"
+    },
+    {
+     "model": "hybrid_mlp",
+     "control": "twin_mlp",
+     "difference": -0.41289539170597594,
+     "ci_low": -0.9969668883332332,
+     "ci_high": 0.14797751411811486,
+     "verdict": "no detectable difference"
+    },
+    {
+     "model": "hybrid_gru",
+     "control": "twin_gru",
+     "difference": 0.18478459474838949,
+     "ci_low": -0.7174628742086971,
+     "ci_high": 1.0395998825857151,
+     "verdict": "no detectable difference"
+    }
+   ],
+   "family_best": {
+    "classical": "rbf_kernel",
+    "deep": "mlp",
+    "quantum": "quantum_kernel",
+    "hybrid": "hybrid_gru"
+   }
+  },
+  "volatility": {
+   "models": {
+    "naive": {
+     "test_loss": 0.17528831896599692,
+     "lowest_seed_loss": 0.17528831896599692,
+     "highest_seed_loss": 0.17528831896599692,
+     "skill_percent": 0.0,
+     "verdict": "worse",
+     "verdict_with_3_seeds": "worse"
+    },
+    "linear": {
+     "test_loss": 0.13978519166251135,
+     "lowest_seed_loss": 0.13978519166251135,
+     "highest_seed_loss": 0.13978519166251135,
+     "skill_percent": 20.254131885634997,
+     "verdict": "reference",
+     "verdict_with_3_seeds": "reference"
+    },
+    "rbf_kernel": {
+     "test_loss": 0.14003721054124876,
+     "lowest_seed_loss": 0.14003721054124876,
+     "highest_seed_loss": 0.14003721054124876,
+     "skill_percent": 20.11035797062227,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "mlp": {
+     "test_loss": 0.13481334381123963,
+     "lowest_seed_loss": 0.13265720584281127,
+     "highest_seed_loss": 0.13829959054084442,
+     "skill_percent": 23.09051475506977,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "gru": {
+     "test_loss": 0.13663106721671583,
+     "lowest_seed_loss": 0.13390409620125607,
+     "highest_seed_loss": 0.139240794692875,
+     "skill_percent": 22.053524146569035,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "cnn": {
+     "test_loss": 0.13658736704066254,
+     "lowest_seed_loss": 0.13183797910535253,
+     "highest_seed_loss": 0.14472795900586752,
+     "skill_percent": 22.07845460189605,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "vqc": {
+     "test_loss": 0.21086837598877112,
+     "lowest_seed_loss": 0.20003165965848227,
+     "highest_seed_loss": 0.22270902467362508,
+     "skill_percent": -20.298019418895883,
+     "verdict": "worse",
+     "verdict_with_3_seeds": "worse"
+    },
+    "quantum_kernel": {
+     "test_loss": 0.1762392404000075,
+     "lowest_seed_loss": 0.1762392404000075,
+     "highest_seed_loss": 0.1762392404000075,
+     "skill_percent": -0.5424899044157216,
+     "verdict": "worse",
+     "verdict_with_3_seeds": "worse"
+    },
+    "hybrid_mlp": {
+     "test_loss": 0.150113038955331,
+     "lowest_seed_loss": 0.14404170695098148,
+     "highest_seed_loss": 0.17187336290716096,
+     "skill_percent": 14.362212016848364,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "hybrid_gru": {
+     "test_loss": 0.13680614343791425,
+     "lowest_seed_loss": 0.13195831705499372,
+     "highest_seed_loss": 0.14642363107461995,
+     "skill_percent": 21.953645145942435,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "small_net": {
+     "test_loss": 0.17335517912579254,
+     "lowest_seed_loss": 0.16659129903272157,
+     "highest_seed_loss": 0.17854463511344337,
+     "skill_percent": 1.1028343768756055,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "rbf_compressed": {
+     "test_loss": 0.17203852277131348,
+     "lowest_seed_loss": 0.17203852277131348,
+     "highest_seed_loss": 0.17203852277131348,
+     "skill_percent": 1.8539719097390828,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "twin_mlp": {
+     "test_loss": 0.15101913256536226,
+     "lowest_seed_loss": 0.13669860763686462,
+     "highest_seed_loss": 0.19164011979670553,
+     "skill_percent": 13.845295878125508,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "twin_gru": {
+     "test_loss": 0.13946777595971124,
+     "lowest_seed_loss": 0.13516378757320321,
+     "highest_seed_loss": 0.14762686776711686,
+     "skill_percent": 20.435213947846854,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    }
+   },
+   "quantum_part": [
+    {
+     "model": "vqc",
+     "control": "small_net",
+     "difference": 0.03751319686297858,
+     "ci_low": 0.008621231798254692,
+     "ci_high": 0.08954008853616749,
+     "verdict": "the quantum part hurts"
+    },
+    {
+     "model": "quantum_kernel",
+     "control": "rbf_compressed",
+     "difference": 0.0042007176286939975,
+     "ci_low": -0.0013691826322695148,
+     "ci_high": 0.013445147609823814,
+     "verdict": "no detectable difference"
+    },
+    {
+     "model": "hybrid_mlp",
+     "control": "twin_mlp",
+     "difference": -0.0009060936100312164,
+     "ci_low": -0.007072527511510713,
+     "ci_high": 0.008519097636999035,
+     "verdict": "no detectable difference"
+    },
+    {
+     "model": "hybrid_gru",
+     "control": "twin_gru",
+     "difference": -0.0026616325217970003,
+     "ci_low": -0.009453078159213195,
+     "ci_high": 0.0049122122234866875,
+     "verdict": "no detectable difference"
+    }
+   ],
+   "family_best": {
+    "classical": "linear",
+    "deep": "cnn",
+    "quantum": "quantum_kernel",
+    "hybrid": "hybrid_gru"
+   }
+  },
+  "market_return": {
+   "models": {
+    "naive": {
+     "test_loss": 20.40136878010619,
+     "lowest_seed_loss": 20.40136878010619,
+     "highest_seed_loss": 20.40136878010619,
+     "skill_percent": 0.0,
+     "verdict": "reference",
+     "verdict_with_3_seeds": "reference"
+    },
+    "linear": {
+     "test_loss": 20.335433955269615,
+     "lowest_seed_loss": 20.335433955269615,
+     "highest_seed_loss": 20.335433955269615,
+     "skill_percent": 0.3231882406873998,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "rbf_kernel": {
+     "test_loss": 20.359415947591792,
+     "lowest_seed_loss": 20.359415947591792,
+     "highest_seed_loss": 20.359415947591792,
+     "skill_percent": 0.20563734211455076,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "mlp": {
+     "test_loss": 21.178483732455213,
+     "lowest_seed_loss": 20.358729402221325,
+     "highest_seed_loss": 22.27950426116209,
+     "skill_percent": -3.8091314397826315,
+     "verdict": "worse",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "gru": {
+     "test_loss": 21.132655559529333,
+     "lowest_seed_loss": 20.33498982341796,
+     "highest_seed_loss": 22.291126320985448,
+     "skill_percent": -3.5844986054868855,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "cnn": {
+     "test_loss": 20.725166162508177,
+     "lowest_seed_loss": 20.222795369280938,
+     "highest_seed_loss": 21.740532980150657,
+     "skill_percent": -1.5871355784604413,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "worse"
+    },
+    "vqc": {
+     "test_loss": 21.034134075741537,
+     "lowest_seed_loss": 20.262600398136538,
+     "highest_seed_loss": 22.10613650177526,
+     "skill_percent": -3.10158255779569,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "worse"
+    },
+    "quantum_kernel": {
+     "test_loss": 20.42127275101115,
+     "lowest_seed_loss": 20.42127275101115,
+     "highest_seed_loss": 20.42127275101115,
+     "skill_percent": -0.0975619387085791,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "hybrid_mlp": {
+     "test_loss": 20.471217369747244,
+     "lowest_seed_loss": 19.736638717096024,
+     "highest_seed_loss": 20.91389152332619,
+     "skill_percent": -0.3423720750990178,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "hybrid_gru": {
+     "test_loss": 20.526596922608157,
+     "lowest_seed_loss": 20.303003066985546,
+     "highest_seed_loss": 20.680411300443524,
+     "skill_percent": -0.6138222579657571,
+     "verdict": "no detectable difference",
+     "verdict_with_3_seeds": "no detectable difference"
+    },
+    "small_net": {
+     "test_loss": 21.137038912573377,
+     "lowest_seed_loss": 20.51663348327591,
+     "highest_seed_loss": 21.98208466467045,
+     "skill_percent": -3.605984188593059,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "rbf_compressed": {
+     "test_loss": 20.600410444225155,
+     "lowest_seed_loss": 20.600410444225155,
+     "highest_seed_loss": 20.600410444225155,
+     "skill_percent": -0.9756289701162268,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "twin_mlp": {
+     "test_loss": 21.285122538482156,
+     "lowest_seed_loss": 20.467864619223626,
+     "highest_seed_loss": 23.2664623829592,
+     "skill_percent": -4.331835613097357,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    },
+    "twin_gru": {
+     "test_loss": 20.686055975109827,
+     "lowest_seed_loss": 20.291296299419656,
+     "highest_seed_loss": 21.087284680663235,
+     "skill_percent": -1.3954318363248452,
+     "verdict": "control",
+     "verdict_with_3_seeds": "control"
+    }
+   },
+   "quantum_part": [
+    {
+     "model": "vqc",
+     "control": "small_net",
+     "difference": -0.1029048368318363,
+     "ci_low": -0.7093279524890739,
+     "ci_high": 0.44803868328446267,
+     "verdict": "no detectable difference"
+    },
+    {
+     "model": "quantum_kernel",
+     "control": "rbf_compressed",
+     "difference": -0.17913769321400733,
+     "ci_low": -0.48022584188343104,
+     "ci_high": 0.10347364665866055,
+     "verdict": "no detectable difference"
+    },
+    {
+     "model": "hybrid_mlp",
+     "control": "twin_mlp",
+     "difference": -0.8139051687349126,
+     "ci_low": -1.3887914300106103,
+     "ci_high": -0.23412349007415764,
+     "verdict": "the quantum part helps"
+    },
+    {
+     "model": "hybrid_gru",
+     "control": "twin_gru",
+     "difference": -0.15945905250167072,
+     "ci_low": -0.3960403425349346,
+     "ci_high": 0.08936702522519205,
+     "verdict": "no detectable difference"
+    }
+   ],
+   "family_best": {
+    "classical": "naive",
+    "deep": "cnn",
+    "quantum": "vqc",
+    "hybrid": "hybrid_gru"
+   }
+  }
+ }
+}

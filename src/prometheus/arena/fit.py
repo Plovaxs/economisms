@@ -50,6 +50,8 @@ class Fit:
     n_parameters: int
     seconds: float
     setting: str
+    state: Mapping[str, torch.Tensor] | None = None
+    """A neural model's chosen weights, so that its predictions can be recomputed elsewhere."""
 
 
 def prepare(task: Task, split: Split) -> Prepared:
@@ -226,7 +228,7 @@ def _fit_neural(
         return values
 
     best_score = float("inf")
-    best: tuple[np.ndarray, np.ndarray, int, str] | None = None
+    best: tuple[np.ndarray, np.ndarray, int, str, Mapping[str, torch.Tensor]] | None = None
     for learning_rate in LEARNING_RATES:
         torch.manual_seed(seed)
         model = spec.build(width)
@@ -260,11 +262,11 @@ def _fit_neural(
                 test = natural(model(x["test"]))
             parameters = sum(p.numel() for p in model.parameters())
             setting = f"rate {learning_rate:g}, epoch {run_epoch + 1}"
-            best_score, best = run_score, (validation, test, parameters, setting)
+            best_score, best = run_score, (validation, test, parameters, setting, run_state)
     if best is None:
         raise ValueError("no setting gave a finite validation loss")
-    validation, test, parameters, setting = best
-    return Fit(validation, test, parameters, time.perf_counter() - start, setting)
+    validation, test, parameters, setting, state = best
+    return Fit(validation, test, parameters, time.perf_counter() - start, setting, state)
 
 
 def fit_model(spec: ModelSpec, data: Prepared, *, seed: int, max_epochs: int, patience: int) -> Fit:
