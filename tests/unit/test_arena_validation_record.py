@@ -94,12 +94,14 @@ def test_no_recorded_check_failed() -> None:
 
 def test_every_figure_can_be_drawn_from_the_committed_files(tmp_path: Path) -> None:
     pytest.importorskip("PySide6.QtGui")
-    subprocess.run(
+    result = subprocess.run(
         [sys.executable, str(ROOT / "tools" / "arena_figures.py"), "--output", str(tmp_path)],
-        check=True,
+        check=False,
         capture_output=True,
+        text=True,
         timeout=120,
     )
+    assert result.returncode == 0, result.stderr[-4000:]
 
     drawn = sorted(p.name for p in tmp_path.glob("*.png"))
 

@@ -6,7 +6,9 @@ real and theme-dependent is painted. Exact pixels are deliberately not asserted.
 
 from __future__ import annotations
 
+import gc
 import math
+import sys
 from typing import Any
 
 import pytest
@@ -184,6 +186,23 @@ def line_chart(qapp: Any, theme_dark: Any) -> LineChart:
     widget.show()
     support.settle()
     return widget
+
+
+def test_painting_a_chart_drops_no_references_to_none(line_chart: LineChart) -> None:
+    """PySide6 6.12.0 lost a reference to None on most painting calls. Before Python 3.12 None is
+    an ordinary counted object, so a few repaints of one chart aborted the whole application."""
+    line_chart.set_chart(chart(ramp("first", 1.0, n=200), ramp("second", 2.0, n=200)))
+    line_chart.grab()
+    gc.collect()
+    gc.disable()  # freeing unrelated objects that hold None would also lower the count
+    try:
+        before = sys.getrefcount(None)
+        for _ in range(10):
+            line_chart.grab()
+        change = sys.getrefcount(None) - before
+    finally:
+        gc.enable()
+    assert change > -100
 
 
 def test_distinct_series_take_the_palette_in_its_fixed_order(line_chart: LineChart) -> None:

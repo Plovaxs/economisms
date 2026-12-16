@@ -27,7 +27,8 @@ recovery = ["cryptography>=46.0"]
 # (QtCharts, WebEngine, ...) is neither needed nor installed. abi3 wheels, so one lock entry
 # serves every supported Python. LGPL-3.0-only is the alternative this project relies on; see
 # docs/LICENSE_INVENTORY.md for what that does and does not oblige you to do.
-desktop = ["PySide6-Essentials>=6.9,<7"]
+# 6.12.0 drops a reference to None on most painting calls, which aborts Python 3.11 (6.12.1 does not)
+desktop = ["PySide6-Essentials>=6.9,!=6.12.0,<7"]
 quantum = [
     "pennylane==0.45.1",
     "pennylane-lightning==0.45.0",

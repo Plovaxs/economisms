@@ -16,6 +16,14 @@ semantic-version history that never happened before `0.2.0`. Newest first.
 
 ## [Unreleased]
 
+- **The desktop app aborted on Python 3.11 (PR-243).** PySide6 6.12.0, the version `uv.lock` had pinned, loses a
+  reference to `None` on most painting calls. Before Python 3.12 that eventually aborts the interpreter
+  (`Fatal Python error: none_dealloc`): in a small test process a line chart took the app down at its tenth repaint.
+  Now 6.12.1, with 6.12.0 excluded in `pyproject.toml` and a test that repaints a chart and watches the count.
+  **Release 0.6.0 and earlier releases with the desktop app are still affected on Python 3.11**, because the Linux
+  installer pins what their `uv.lock` records; Python 3.12 and later are not. Found by CI: the figure test of PR-242
+  failed on 3.11 only.
+
 - **Model arena validation and slide figures (PR-242).** The recorded arena result was checked after it had been seen:
   the data against their publishers, the losses recomputed from saved predictions, every model rebuilt a second way
   (scikit-learn, NumPy, PennyLane), leakage tests, positive controls and a pure-noise placebo, and second analyses

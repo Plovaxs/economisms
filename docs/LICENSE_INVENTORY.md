@@ -31,7 +31,7 @@ this project's own MIT license.
 | uvicorn (service extra) | 0.54.0 | `BSD-3-Clause` |
 | jsonschema (service extra) | 4.26.0 | `MIT` |
 | cryptography (recovery extra) | 50.0.2 | `Apache-2.0 OR BSD-3-Clause` |
-| PySide6-Essentials (desktop extra) | 6.12.0 | `LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only` (read from the legacy `License:` header; this project relies on the LGPL alternative) |
+| PySide6-Essentials (desktop extra) | 6.12.1 | `LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only` (read from the legacy `License:` header; this project relies on the LGPL alternative) |
 | pennylane (quantum extra) | 0.45.1 | `Apache-2.0` |
 | pennylane-lightning (quantum extra) | 0.45.0 | `Apache-2.0` |
 | pytest (dev) | 9.2.0 | `MIT` |
