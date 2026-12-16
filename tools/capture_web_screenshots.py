@@ -56,6 +56,7 @@ STORAGE_KEY = "econosim.settings.v1"
 WIDTH = 1280
 MIN_HEIGHT = 900
 MAX_HEIGHT = 2600
+SIDEBAR_HEIGHT = 1250
 CONTROL = ""
 ESCAPE = ""
 
@@ -187,6 +188,8 @@ def capture_pages(driver: Driver, base: str, out: Path, only: set[str] | None) -
         fit(driver)
         save(driver, out, name, saved)
         if name == "overview":
+            driver.resize(SIDEBAR_HEIGHT)  # tall enough that the whole list is in the picture
+            time.sleep(0.4)
             element = driver.script("return document.querySelector('aside')")
             target = out / "sidebar.png"
             target.write_bytes(driver.png(next(iter(element.values()))))

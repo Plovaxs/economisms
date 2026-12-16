@@ -11,7 +11,7 @@ describe("the recording that the demo edition serves", () => {
   });
 
   it("has a real recorded run for every lab, each one a succeeded job", () => {
-    const kinds = ["qmacro", "recessionnet_kaggle", "inflationcast", "neural_sde", "pde_solver", "marl", "rl_hedge"];
+    const kinds = ["model_arena", "qmacro", "recessionnet_kaggle", "inflationcast", "neural_sde", "pde_solver", "marl", "rl_hedge"];
     for (const kind of kinds) {
       const entry = (recording.jobs as Record<string, { job: { status: string }; artifact: Record<string, unknown> }>)[kind];
       expect(entry, kind).toBeDefined();

@@ -59,6 +59,36 @@ describe("model arena results", () => {
     expect(screen.queryByText(tasks[0].question)).not.toBeInTheDocument();
   });
 
+  it("keeps its own reading order when the job store has sorted the keys", () => {
+    // What the web app really receives: every object's keys in alphabetical order.
+    const sorted = JSON.parse(
+      JSON.stringify(payload, (_, value: unknown) =>
+        value && typeof value === "object" && !Array.isArray(value)
+          ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)))
+          : value,
+      ),
+    ) as ArenaPayload;
+    render(
+      <SettingsProvider>
+        <ArenaResults payload={sorted} />
+      </SettingsProvider>,
+    );
+    const headings = within(table(/scoreboard/i)).getAllByRole("columnheader");
+    expect(headings.slice(1).map((cell) => cell.textContent)).toEqual(
+      sorted.config.tasks.map((name) => sorted.tasks[name].title),
+    );
+    const families = within(table(/against the best classical one/i))
+      .getAllByRole("row")
+      .slice(1)
+      .map((row) => within(row).getAllByRole("cell")[0].textContent);
+    expect(families).toEqual([
+      ...Array(3).fill("Classical"),
+      ...Array(3).fill("Deep learning"),
+      ...Array(2).fill("Quantum"),
+      ...Array(2).fill("Hybrid"),
+    ]);
+  });
+
   it("says every verdict in words, not by colour alone", () => {
     show();
     const text = table(/scoreboard/i).textContent ?? "";

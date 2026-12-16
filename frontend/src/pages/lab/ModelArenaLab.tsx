@@ -51,6 +51,7 @@ interface TaskReport {
 
 export interface ArenaPayload {
   answer: string;
+  config: { tasks: string[] };
   tasks: Record<string, TaskReport>;
   limitations: string[];
 }
@@ -64,6 +65,21 @@ const FAMILIES = [
 ] as const;
 
 const familyName = (key: string) => FAMILIES.find(([id]) => id === key)?.[1] ?? key;
+
+// The job store sorts JSON keys, so the reading order is stated here: family by family, simplest first.
+const MODEL_ORDER = [
+  "naive",
+  "linear",
+  "rbf_kernel",
+  "mlp",
+  "gru",
+  "cnn",
+  "vqc",
+  "quantum_kernel",
+  "hybrid_mlp",
+  "hybrid_gru",
+];
+const byReadingOrder = (a: string, b: string) => MODEL_ORDER.indexOf(a) - MODEL_ORDER.indexOf(b);
 
 // A verdict is a word first; the mark differs in shape and the colour comes last (WCAG 1.4.1).
 function Verdict({ verdict }: { verdict: string }) {
@@ -88,7 +104,7 @@ const interval = (row: { ci_low?: number; ci_high?: number }) =>
 
 const CELL = "px-3 py-2 text-left";
 
-function Scoreboard({ tasks }: { tasks: Record<string, TaskReport> }) {
+function Scoreboard({ tasks, names }: { tasks: Record<string, TaskReport>; names: string[] }) {
   return (
     <GlassCard className="overflow-x-auto p-6">
       <table className="w-full text-sm">
@@ -102,9 +118,9 @@ function Scoreboard({ tasks }: { tasks: Record<string, TaskReport> }) {
             <th scope="col" className={CELL}>
               Family
             </th>
-            {Object.values(tasks).map((task) => (
-              <th key={task.title} scope="col" className={CELL}>
-                {task.title}
+            {names.map((name) => (
+              <th key={name} scope="col" className={CELL}>
+                {tasks[name].title}
               </th>
             ))}
           </tr>
@@ -115,7 +131,8 @@ function Scoreboard({ tasks }: { tasks: Record<string, TaskReport> }) {
               <th scope="row" className={`${CELL} font-medium text-slate-200`}>
                 {label}
               </th>
-              {Object.entries(tasks).map(([key, task]) => {
+              {names.map((key) => {
+                const task = tasks[key];
                 const row = task.models[task.family_best[family]];
                 return (
                   <td key={key} className={CELL}>
@@ -138,7 +155,9 @@ function Scoreboard({ tasks }: { tasks: Record<string, TaskReport> }) {
 function TaskDetail({ task }: { task: TaskReport }) {
   const chart = useChartTheme();
   const colour = (family: string) => chart.series[FAMILIES.findIndex(([id]) => id === family)];
-  const competing = Object.entries(task.models).filter(([, row]) => row.role === "competitor");
+  const competing = Object.entries(task.models)
+    .filter(([, row]) => row.role === "competitor")
+    .sort(([a], [b]) => byReadingOrder(a, b));
   // The family is part of each bar's name, so nothing rests on the bar colours alone.
   const bars = competing.map(([key, row]) => ({
     key,
@@ -225,18 +244,20 @@ function TaskDetail({ task }: { task: TaskReport }) {
             </tr>
           </thead>
           <tbody>
-            {task.quantum_part.map((pair) => (
-              <tr key={pair.model} className="border-b border-white/5 text-slate-300">
-                <th scope="row" className={`${CELL} font-medium text-slate-200`}>
-                  {task.models[pair.model].label}
-                </th>
-                <td className={CELL}>{task.models[pair.control].label}</td>
-                <td className={CELL}>
-                  <Verdict verdict={pair.verdict} />
-                </td>
-                <td className={`${CELL} font-mono text-xs`}>{interval(pair)}</td>
-              </tr>
-            ))}
+            {[...task.quantum_part]
+              .sort((a, b) => byReadingOrder(a.model, b.model))
+              .map((pair) => (
+                <tr key={pair.model} className="border-b border-white/5 text-slate-300">
+                  <th scope="row" className={`${CELL} font-medium text-slate-200`}>
+                    {task.models[pair.model].label}
+                  </th>
+                  <td className={CELL}>{task.models[pair.control].label}</td>
+                  <td className={CELL}>
+                    <Verdict verdict={pair.verdict} />
+                  </td>
+                  <td className={`${CELL} font-mono text-xs`}>{interval(pair)}</td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </GlassCard>
@@ -245,7 +266,7 @@ function TaskDetail({ task }: { task: TaskReport }) {
 }
 
 export function ArenaResults({ payload }: { payload: ArenaPayload }) {
-  const names = Object.keys(payload.tasks);
+  const names = payload.config.tasks.filter((name) => name in payload.tasks);
   const [chosen, setChosen] = useState(names[0]);
   const task = payload.tasks[chosen] ?? payload.tasks[names[0]];
   return (
@@ -254,7 +275,7 @@ export function ArenaResults({ payload }: { payload: ArenaPayload }) {
         <p className="text-xs uppercase tracking-wider text-slate-500">Answer from this run</p>
         <p className="mt-1 text-lg font-medium text-slate-100">{payload.answer}</p>
       </GlassCard>
-      <Scoreboard tasks={payload.tasks} />
+      <Scoreboard tasks={payload.tasks} names={names} />
       <Segmented
         label="Problem"
         value={chosen}
