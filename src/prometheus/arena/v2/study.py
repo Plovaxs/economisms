@@ -78,6 +78,48 @@ def _quiet() -> None:
     warnings.filterwarnings("ignore", category=UserWarning)
 
 
+class Journal:
+    """The finished trials of one search, one JSON line each, so that a stopped search goes on.
+
+    The sampler is seeded and sees only the losses of earlier trials, so the recorded losses make it
+    draw the same settings again. A record stands in for a fit only if the settings drawn are those
+    it was made with, and the file only if data, versions and limits are the same.
+    """
+
+    def __init__(self, path: Path, stamp: dict[str, Any]) -> None:
+        self.path = path
+        self.stamp: dict[str, Any] = json.loads(json.dumps(stamp))
+        records: list[dict[str, Any]] = []
+        for line in path.read_text(encoding="utf-8").splitlines() if path.is_file() else []:
+            try:
+                records.append(json.loads(line))
+            except json.JSONDecodeError:  # the line that the stop cut short
+                break
+        self.known = records[1:] if records and records[0] == self.stamp else []
+        self._rewrite()
+
+    def _rewrite(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = self.path.with_suffix(".tmp")
+        lines = [json.dumps(r) for r in (self.stamp, *self.known)]
+        temporary.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        temporary.replace(self.path)
+
+    def recall(self, number: int, params: dict[str, Any]) -> dict[str, Any] | None:
+        if number >= len(self.known):
+            return None
+        if self.known[number]["params"] != json.loads(json.dumps(params)):
+            del self.known[number:]
+            self._rewrite()
+            return None
+        return self.known[number]
+
+    def add(self, record: dict[str, Any]) -> None:
+        self.known.append(record)
+        with self.path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record) + "\n")
+
+
 def search(
     problem_name: str,
     name: str,
@@ -85,6 +127,7 @@ def search(
     trials: int = TRIALS_B,
     max_epochs: int = EPOCHS_B,
     directory: Path = SELECTION,
+    checkpoints: Path | None = None,
 ) -> dict[str, Any]:
     """Search one model on one problem and write what was chosen."""
     _quiet()
@@ -98,6 +141,7 @@ def search(
         "data": data_digests(),
         "versions": _versions(),
     }
+    replayed: list[float] = []
 
     if models.family(name) == "econometric":
         chosen, forecast, tried = econometric.select(problem, data, name)
@@ -108,11 +152,14 @@ def search(
         }
     else:
         history: list[dict[str, Any]] = []
+        journal = None
+        if checkpoints is not None:
+            stamp = {k: base[k] for k in ("problem", "model", "data", "versions")}
+            stamp |= {"max_epochs": max_epochs, "patience": PATIENCE, "seed": SAMPLER_SEED}
+            journal = Journal(checkpoints / f"{problem_name}__{name}.jsonl", stamp)
 
-        def objective(trial: optuna.Trial) -> float:
-            params = models.space(trial, problem, name)
-            record: dict[str, Any] = {"number": trial.number, "params": params}
-            history.append(record)
+        def attempt(number: int, params: dict[str, Any]) -> dict[str, Any]:
+            record: dict[str, Any] = {"number": number, "params": params}
             began = time.perf_counter()
             try:
                 outcome = models.fit(
@@ -128,12 +175,12 @@ def search(
                 loss = measures.score(problem, data, problem.validation, forecast)
             except (ValueError, FloatingPointError, np.linalg.LinAlgError, RuntimeError) as error:
                 record["error"] = f"{type(error).__name__}: {error}"[:300]
-                return math.inf
+                return record
             finally:
                 record["seconds"] = round(time.perf_counter() - began, 3)
             if not math.isfinite(loss):
                 record["error"] = "non-finite validation loss"
-                return math.inf
+                return record
             record["validation_loss"] = loss
             record["parameters"] = outcome.parameters
             record["validation_loss_a"] = loss
@@ -152,7 +199,19 @@ def search(
                     ),
                     default=math.inf,
                 )
-            return loss
+            return record
+
+        def objective(trial: optuna.Trial) -> float:
+            params = models.space(trial, problem, name)
+            record = journal.recall(trial.number, params) if journal else None
+            if record is None:
+                record = attempt(trial.number, params)
+                if journal:
+                    journal.add(record)
+            else:
+                replayed.append(record["seconds"])
+            history.append(record)
+            return float(record.get("validation_loss", math.inf))
 
         study = optuna.create_study(
             direction="minimize",
@@ -184,7 +243,9 @@ def search(
                 "max_epochs": EPOCHS_A,
             },
         }
-    base["seconds"] = round(time.perf_counter() - start, 2)
+    # trials taken from the journal cost what they cost when they were fitted
+    base["seconds"] = round(time.perf_counter() - start + sum(replayed), 2)
+    base["replayed_trials"] = len(replayed)
     _write(directory / f"{problem_name}__{name}.json", base)
     return base
 
@@ -326,7 +387,7 @@ def run_job(stage: str, problem: str, model: str, trials: int, epochs: int) -> t
     start = time.perf_counter()
     try:
         if stage == "search":
-            search(problem, model, trials=trials, max_epochs=epochs)
+            search(problem, model, trials=trials, max_epochs=epochs, checkpoints=WORK / "search")
         else:
             evaluate(problem, model)
     except Exception:  # a failed job is reported and the rest go on

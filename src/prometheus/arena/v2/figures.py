@@ -19,6 +19,7 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
+from matplotlib.ticker import MaxNLocator
 
 from prometheus.arena.v2 import circuits, models, problems, study
 
@@ -107,6 +108,14 @@ def _family(key: str) -> str:
     return models.family(key.split(":")[0])
 
 
+def _colour(key: str) -> str:
+    return COLOURS[_family(key)]
+
+
+def _pretty(key: str) -> str:
+    return "its classical-layer twin" if key.endswith(":classical") else key
+
+
 def losses_by_model(problem: str, table: dict[str, Any], champions: dict[str, Any]) -> None:
     keys = sorted((k for k in table if ":" not in k), key=lambda k: table[k]["test_loss"])
     values = [table[k]["test_loss"] for k in keys]
@@ -139,7 +148,13 @@ def losses_by_model(problem: str, table: dict[str, Any], champions: dict[str, An
     axes.set_title(TITLES[problem], loc="left")
     used = list(dict.fromkeys(_family(k) for k in keys))
     handles = [Rectangle((0, 0), 1, 1, color=COLOURS[f]) for f in used]
-    axes.legend(handles, [FAMILY_NAMES[f] for f in used], loc="lower right", fontsize=7)
+    axes.legend(
+        handles,
+        [FAMILY_NAMES[f] for f in used],
+        loc="upper left",
+        bbox_to_anchor=(1.01, 1.0),
+        fontsize=7,
+    )
     axes.grid(axis="x")
     _save(figure, f"losses_{problem}")
 
@@ -170,7 +185,10 @@ def hypotheses_forest(comparisons: dict[str, Any]) -> None:
     axes.axvline(0.0, color=INK2, linewidth=1.0)
     axes.set_yticks(
         range(len(rows)),
-        [f"{n}  {r['model']} vs {r['against']}" for n, r in rows.items()],
+        [
+            f"{n}  {r['problem'].split('_')[0].upper()} · {r['model']} vs {_pretty(r['against'])}"
+            for n, r in rows.items()
+        ],
     )
     axes.invert_yaxis()
     axes.set_xlabel(
@@ -195,13 +213,13 @@ def forecasts(problem_name: str, champions: dict[str, Any]) -> None:
 
     figure, axes = plt.subplots(figsize=(9.0, 3.0))
     axes.plot(stamps, average(target), color=INK, linewidth=1.2, label="actual")
-    axes.plot(
-        stamps,
-        average(chosen["C"]),
-        color=COLOURS["econometric"],
-        label=f"C: {champions['C']}",
-    )
-    axes.plot(stamps, average(chosen["D"]), color=COLOURS["deep"], label=f"D: {champions['D']}")
+    for role in ("C", "D"):
+        axes.plot(
+            stamps,
+            average(chosen[role]),
+            color=_colour(champions[role]),
+            label=f"{role}: {champions[role]}",
+        )
     axes.set_title(f"{TITLES[problem_name]} · average of the series", loc="left")
     axes.legend(ncols=3, loc="upper left", fontsize=8)
     axes.grid(axis="y")
@@ -217,14 +235,14 @@ def error_distributions(problem_name: str, champions: dict[str, Any]) -> None:
         }
     figure, axes = plt.subplots(figsize=(6.0, 3.0))
     bins = np.linspace(-3.0, 3.0, 61).tolist()
-    for role, colour in zip(("C", "D", "H"), ("econometric", "deep", "hybrid"), strict=True):
+    for role in ("C", "D", "H"):
         axes.hist(
             np.clip(errors[role], -3.0, 3.0),
             bins=bins,
             density=True,
             histtype="step",
             linewidth=1.5,
-            color=COLOURS[colour],
+            color=_colour(champions[role]),
             label=f"{role}: {champions[role]}",
         )
     axes.set_title(f"{TITLES[problem_name]} · errors", loc="left")
@@ -282,6 +300,7 @@ def search_histories() -> None:
             ceiling.append(best[-1])
         axes.set_ylim(min(ceiling) * 0.97, float(np.quantile(ceiling, 0.85)) * 1.25)
         axes.axvline(study.TRIALS_A + 0.5, color=INK2, linewidth=0.8, linestyle=(0, (3, 3)))
+        axes.xaxis.set_major_locator(MaxNLocator(integer=True))
         axes.set_title(problem.split("_")[0].upper() + " · best so far", fontsize=9)
         axes.set_xlabel("trial (dashed: end of track A)")
         axes.grid(axis="y")
@@ -308,10 +327,12 @@ def ablation_figure(ablation: dict[str, Any]) -> None:
     for axes, problem in zip(grid, problems.PANELS, strict=True):
         table = ablation[problem]["hybrid"]["losses"]
         for position, (_, losses) in enumerate(table.items()):
-            for arm, marker, colour in zip(arms, markers, colours, strict=True):
+            styles = zip(arms, markers, colours, strict=True)
+            for offset, (arm, marker, colour) in enumerate(styles):
+                # each arm on its own line, so that equal losses do not hide one another
                 axes.plot(
                     losses[arm],
-                    position,
+                    position + 0.13 * (offset - 2),
                     marker,
                     color=colour,
                     markersize=6,
@@ -329,7 +350,9 @@ def ablation_figure(ablation: dict[str, Any]) -> None:
     _save(figure, "ablations")
 
 
-def pareto(problem: str, table: dict[str, Any], cost: dict[str, Any]) -> None:
+def pareto(
+    problem: str, table: dict[str, Any], cost: dict[str, Any], champions: dict[str, Any]
+) -> None:
     figure, axes = plt.subplots(figsize=(6.4, 4.2))
     points = [
         (max(cost[k]["fit_seconds"], 1e-3), table[k]["test_loss"], k)
@@ -338,12 +361,19 @@ def pareto(problem: str, table: dict[str, Any], cost: dict[str, Any]) -> None:
     ]
     for seconds, loss, key in points:
         axes.plot(seconds, loss, "o", color=COLOURS[_family(key)], markersize=6)
+    roles = {champions[role]: role for role in ("C", "D", "H")}
     best = np.inf
     for seconds, loss, key in sorted(points):
-        if loss < best:
-            best = loss
+        frontier = loss < best
+        best = min(best, loss)
+        if frontier or key in roles:
             axes.annotate(
-                key, (seconds, loss), xytext=(3, -9), textcoords="offset points", fontsize=7
+                f"{roles[key]}: {key}" if key in roles else key,
+                (seconds, loss),
+                xytext=(3, -9),
+                textcoords="offset points",
+                fontsize=7,
+                fontweight="bold" if key in roles else "normal",
             )
     values = [p[1] for p in points]
     axes.set_ylim(min(values) * 0.95, float(np.quantile(values, 0.9)) * 1.1)
@@ -362,7 +392,7 @@ def recession_figures(scores: dict[str, Any], champions: dict[str, Any]) -> None
     from sklearn.metrics import precision_recall_curve, roc_curve
 
     chosen = [champions["C"], champions["D"], champions["H"]]
-    colours = (COLOURS["econometric"], COLOURS["deep"], COLOURS["hybrid"])
+    colours = [_colour(key) for key in chosen]
     with np.load(RESULTS / "predictions" / "e_recession.npz") as stored:
         label = stored["target"].astype(int)
         probability = {k: stored[f"{k}|B"].mean(axis=0) for k in chosen}
@@ -497,7 +527,7 @@ def main() -> None:
     cost = _read("computational_costs.json")
     for problem in table:
         losses_by_model(problem, table[problem], champions[problem])
-        pareto(problem, table[problem], cost[problem])
+        pareto(problem, table[problem], cost[problem], champions[problem])
     for problem in problems.PANELS:
         forecasts(problem, champions[problem])
         error_distributions(problem, champions[problem])

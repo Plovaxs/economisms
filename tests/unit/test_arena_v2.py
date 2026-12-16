@@ -6,6 +6,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
@@ -246,6 +247,42 @@ def test_training_stops_early_and_keeps_the_best_epoch(control: problems.Problem
     assert run.epochs == run.best_epoch + 3
     again = training.predict(run.model, validation, classification=False)
     assert training.loss_of(again, validation) == pytest.approx(run.validation_loss)
+
+
+def test_a_stopped_search_resumes_to_the_same_choice(
+    control: problems.Problem, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Past the random draws the sampler reads the recorded losses, so both parts are covered."""
+    monkeypatch.setattr(study.problems, "build", lambda name: control)
+
+    def run(part: str) -> dict[str, Any]:
+        return study.search(
+            "control",
+            "ridge",
+            trials=20,
+            directory=tmp_path / part,
+            checkpoints=tmp_path / "journal",
+        )
+
+    whole = run("whole")
+    journal = tmp_path / "journal" / "control__ridge.jsonl"
+    lines = journal.read_text(encoding="utf-8").splitlines()
+    # the stamp, 17 finished trials, and a line the stop cut short
+    journal.write_text("\n".join(lines[:18]) + "\n" + lines[18][:20], encoding="utf-8")
+    resumed = run("resumed")
+    assert resumed["replayed_trials"] == 17
+    assert [t["params"] for t in resumed["trials"]] == [t["params"] for t in whole["trials"]]
+    assert resumed["B"] == whole["B"]
+    assert resumed["validation_loss"] == whole["validation_loss"]
+
+
+def test_a_journal_made_under_other_limits_is_not_used(tmp_path: Path) -> None:
+    path = tmp_path / "x.jsonl"
+    first = study.Journal(path, {"max_epochs": 150})
+    first.add({"number": 0, "params": {"a": 1}, "seconds": 1.0, "validation_loss": 0.5})
+    assert study.Journal(path, {"max_epochs": 150}).recall(0, {"a": 1}) is not None
+    assert study.Journal(path, {"max_epochs": 150}).recall(0, {"a": 2}) is None
+    assert study.Journal(path, {"max_epochs": 60}).known == []
 
 
 def test_every_searched_model_has_a_family_and_a_space() -> None:
