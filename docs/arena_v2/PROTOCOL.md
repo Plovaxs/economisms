@@ -1,0 +1,132 @@
+# Model arena v2: protocol
+
+**Question.** Under stronger classical baselines, properly trained networks and data that this repository has not
+read, does model complexity buy forecasting accuracy? The study is built to try to show that it does.
+
+**Why it exists.** A supervisor asked which classical and deep-learning models were applied, what the networks look
+like, how the quantum part is combined with them, whether the datasets are comparable, what the basic forecasting
+rule is, and whether the deep-learning and hybrid implementations are right. [The first arena](../MODEL_ARENA_PROTOCOL.md)
+and its recorded result stay exactly as they are.
+
+**Status.** Written on 16 December 2026, after the first arena's results had been seen, and before any v2 model was
+fitted and before any value of a new panel below was read. (Three of the new files were requested once to see that
+their servers answer; they were deleted unread.) It is not the frozen
+[confirmatory protocol](../CONFIRMATORY_PROTOCOL.md) and reads none of its data. The repository's history is the
+timestamp; it is not an external registration.
+
+## 1. Two kinds of evidence
+
+| Track | Data | What its results are |
+| --- | --- | --- |
+| **E** | the four US problems of the first arena | **exploratory**: their test periods have been seen |
+| **N** | three new panels (below) | **pre-specified**: tests of the hypotheses in section 6 |
+
+Track N is new to this repository, not to the world. Its authors know roughly what happened in these years, the US
+industry portfolios move with the S&P 500 that the repository has studied, and every series is the latest revision.
+
+## 2. The new panels (track N)
+
+All monthly, all cut at target month 2026-09. A sample is one series at one month.
+
+| Panel | Series | Source | Predict (next month) | Train / validation / test (by target month) |
+| --- | --- | --- | --- | --- |
+| **N1 inflation** | CPI of AT BE CA CH CL DE DK ES FI FR GB IT JP KR MX NL NO SE | BIS long consumer prices, monthly index | annualised log change, 1200·Δlog CPI | to 2004-12 / 2005-2011 / 2012- |
+| **N2 volatility** | market of Japan, Europe, Asia Pacific ex Japan; 12 US industry portfolios | Kenneth R. French Data Library, daily | log realised volatility, ½·log Σr² | to 2002-12 / 2003-2010 / 2011- |
+| **N3 excess return** | the same 15 series | the same, daily compounded to months | monthly return over the risk-free rate, percent | to 2002-12 / 2003-2010 / 2011- |
+
+- N1 starts 1970-01. A country is dropped, and listed, if its series has a gap, starts after 1975-01 or ends before
+  2026-06. No US series (the confirmatory protocol reserves future US CPI).
+- A month of N2/N3 needs at least 15 trading days.
+
+**Information set, the same for every model.** The series' own history up to the decision month t, and the calendar
+month of t+1. For N2 and N3 that history includes what is derived from daily returns: log volatility of the month,
+of the last five days, the absolute last daily return, and the monthly return; a learned model sees them as the
+channels of its window (at most 36 months). Econometric recursions use the series' whole past; GARCH models use the
+daily returns directly. No model sees another series' future or present: a **global** (pooled) model learns its
+weights from all series of a panel but forecasts each from that series' own history. Scaling uses each series'
+training part only.
+
+## 3. Models
+
+| Family | Models | Fitted |
+| --- | --- | --- |
+| Basic rules | persistence, expanding mean, mean of the last 12 months, seasonal naive (N1) | per series |
+| Econometric | exponential smoothing, AR(p), ARIMA, SARIMA (N1), GARCH, EGARCH, GJR-GARCH and HAR-RV (N2) | per series |
+| Classical ML | ridge, lasso, elastic net, random forest, extra trees, gradient boosting, XGBoost, LightGBM, CatBoost, SVR, RBF kernel ridge | global |
+| Deep learning | MLP, deep MLP, residual MLP, RNN, LSTM, stacked LSTM, GRU, stacked GRU, bidirectional GRU, 1-D CNN, dilated causal CNN, TCN, CNN-LSTM, CNN-GRU, N-BEATS, N-HiTS, DeepAR, PatchTST, temporal fusion transformer, transformer encoder, S4D, selective state space | global |
+| Quantum only | variational circuit, quantum kernel ridge | global, on four principal components |
+| Hybrid | MLP, GRU, LSTM, CNN, TCN and transformer encoder, each feeding a variational circuit | global |
+
+The deep architectures are reduced implementations named for what they borrow; none is claimed to reproduce a
+published model. SVR and the two kernel methods learn from a seeded subsample of at most 4,000 training samples,
+because their cost grows with the square of the sample.
+
+On track E, ARIMAX, VAR, logistic and probit regression are added where a problem has other inputs or is a
+classification.
+
+**Quantum ablations**, for each hybrid, same encoder and same training: (a) trainable circuit; (b) the circuit
+frozen at its random initial weights; (c) a classical layer of about as many parameters in its place; (d) the
+bottleneck kept, nothing in the circuit's place; (e) no bottleneck: the encoder feeds the head directly. The
+circuit-only models are also compared with ridge, XGBoost and a small network on the same four components and on all
+inputs.
+
+## 4. Tuning and training
+
+- Search: Optuna's TPE sampler, seed 100, on validation loss only. Width 16-256, depth 1-4, learning rate
+  1e-5 to 1e-2, dropout 0-0.5, weight decay 1e-7 to 1e-2, batch 32-256, lookback 6, 12, 24 or 36, Adam or AdamW.
+  Qubits 2, 4, 6, 8; circuit depth 1, 2, 4; data re-uploading or one angle embedding; linear, ring or full
+  entanglement.
+- **Track A, equal budget:** the same number of trials and the same epoch limit for every tunable model.
+- **Track B, expanded:** more trials and epochs per model. **The primary comparisons use track B.**
+- Mini-batch training, gradient clipping at norm 1, early stopping on validation loss.
+- The numbers of trials and epochs are fixed after a timing pilot that reads training and validation samples only,
+  and are written in the amendment table below **before any test prediction is computed**. The code enforces the
+  order: test samples are predicted only from a written selection file.
+- The chosen setting is trained with seeds 0-4. A model's loss is the mean over seeds; the average forecast of the
+  five is reported separately.
+
+## 5. Measures
+
+- **Primary loss (track N):** squared error divided by the series' training variance, averaged over the series of a
+  panel in each target month. One number a month; series that move together are not counted as independent.
+- **Also:** MSE, RMSE, MAE, MASE, bias, out-of-sample R² and skill against the basic rule, directional accuracy
+  (N3), QLIKE (N2), 90% interval coverage and CRPS from a normal law with the validation residuals' spread (DeepAR
+  from its own).
+- **Recession (track E):** the Brier score stays primary. Also accuracy, balanced accuracy, precision, recall, F1,
+  macro F1, Matthews correlation, ROC-AUC, PR-AUC, log loss, calibration and the confusion matrix. The threshold
+  maximises F1 on validation and is fixed before test; 0.5 is shown beside it.
+
+## 6. Hypotheses and decision rule
+
+In each panel: **C** is the classical model (basic rule, econometric or classical ML) with the lowest validation
+loss; **D** the deep model with the lowest validation loss; **H** the hybrid with the lowest validation loss and
+**K** its control (c). Test losses never choose anything.
+
+| | Comparison | Written expectation |
+| --- | --- | --- |
+| H1 | N1: D against C | D is not better than C |
+| H2 | N2: D against C | D is not better than C |
+| H3 | N3: D against C | D is not better than C |
+| H4 | N1: H against K | the circuit does not help |
+| H5 | N2: H against K | the circuit does not help |
+| H6 | N3: H against K | the circuit does not help |
+
+- Paired moving-block bootstrap of the monthly loss difference, blocks of 12 months, 20,000 resamples, seed 0;
+  Holm's correction over the six, family-wise 5%.
+- **Better / worse:** the corrected test rejects, by sign. **Equivalent:** the 90% interval of the difference lies
+  within ±2% of C's (or K's) loss. **Inconclusive:** neither. Not significant is never read as equal.
+- Secondary, not part of the family: every model against C (Holm within the panel), the Model Confidence Set, blocks
+  of 6 and 24, Diebold-Mariano with the Harvey-Leybourne-Newbold correction, per-series results, a yearly
+  expanding-window refit of C, D, H and K with the chosen settings, and **the size experiment**: global models of N1
+  trained on 1, 3, 6, 12 and all countries, scored on the same test months of the same first country set.
+
+## 7. Verification before any result counts
+
+Gradient checks against finite differences; the parameter-shift rule for the circuit; the circuit against
+PennyLane; each network able to memorise a small batch; positive controls with a known signal and pure-noise
+problems; leakage tests (changing the future must not change a feature or a training statistic).
+
+## 8. Amendments and deviations
+
+| When | What | Why | Test predictions seen at the time? |
+| --- | --- | --- | --- |
