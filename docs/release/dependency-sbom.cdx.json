@@ -2,9 +2,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "version": 1,
-  "serialNumber": "urn:uuid:b647c624-115d-4013-8dbd-60fc72d8a62f",
+  "serialNumber": "urn:uuid:3be151ef-0950-4e36-a8b4-3dcebb4aa681",
   "metadata": {
-    "timestamp": "2026-11-30T08:21:56.162000043Z",
+    "timestamp": "2026-12-16T11:09:07.659890365Z",
     "tools": [
       {
         "vendor": "Astral Software Inc.",
@@ -14,9 +14,9 @@
     ],
     "component": {
       "type": "library",
-      "bom-ref": "prometheus-econ-1@0.6.0",
+      "bom-ref": "prometheus-econ-1@0.6.1",
       "name": "prometheus-econ",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "properties": [
         {
           "name": "uv:package:is_project_root",
@@ -1580,28 +1580,28 @@
     },
     {
       "type": "library",
-      "bom-ref": "filelock-6@4.2.7",
+      "bom-ref": "filelock-6@4.3.0",
       "name": "filelock",
-      "version": "4.2.7",
-      "purl": "pkg:pypi/filelock@4.2.7",
+      "version": "4.3.0",
+      "purl": "pkg:pypi/filelock@4.3.0",
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://files.pythonhosted.org/packages/e0/14/73688a22e91cfcfc6837a011ffa572e2ba3c348765f7bd482d8436fa9b6f/filelock-4.2.7.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/6c/bf/a895b0b8e83d0a64d134f658e393e83998abfc22bbb8b58181ce55268706/filelock-4.3.0.tar.gz",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "31f6f7e3a8b6f0bd89114d30c5d5218ea1cfb63e5c4aa695b7559314a209bc7f"
+              "content": "143407310acf479e82d88068e3b9a6486f45fb410c0ed8729fe7359eaabeb6f1"
             }
           ]
         },
         {
           "type": "distribution",
-          "url": "https://files.pythonhosted.org/packages/1d/1a/1fcf0d3886bad15b92459a0e529dd86a1ec4d9ef30e789df48044fd3698c/filelock-4.2.7-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/68/66/870b527908a06c7ec0e91239bd2c4d0bb22921efd4f915428b4e47d461a6/filelock-4.3.0-py3-none-any.whl",
           "hashes": [
             {
               "alg": "SHA-256",
-              "content": "d08972bbca2b8767ee552aff877b091dd111ffb1d22de7de885766ea7d719d5e"
+              "content": "f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979"
             }
           ]
         }
@@ -7610,7 +7610,7 @@
       ]
     },
     {
-      "ref": "filelock-6@4.2.7"
+      "ref": "filelock-6@4.3.0"
     },
     {
       "ref": "fsspec-7@2026.9.0"
@@ -7658,7 +7658,7 @@
       "ref": "numpy-17@2.5.4"
     },
     {
-      "ref": "prometheus-econ-1@0.6.0",
+      "ref": "prometheus-econ-1@0.6.1",
       "dependsOn": [
         "cryptography-5@50.0.2",
         "jsonschema-10@4.26.0",
@@ -7710,7 +7710,7 @@
     {
       "ref": "torch-25@2.15.0",
       "dependsOn": [
-        "filelock-6@4.2.7",
+        "filelock-6@4.3.0",
         "fsspec-7@2026.9.0",
         "jinja2-9@3.1.6",
         "networkx-14@3.6.1",
@@ -7723,7 +7723,7 @@
     {
       "ref": "torch-26@2.15.0+cpu",
       "dependsOn": [
-        "filelock-6@4.2.7",
+        "filelock-6@4.3.0",
         "fsspec-7@2026.9.0",
         "jinja2-9@3.1.6",
         "networkx-14@3.6.1",

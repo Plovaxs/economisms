@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata. It is research software with no independent review: cite the version you ran, and read docs/RESULTS_AND_LIMITATIONS.md before relying on any number."
 title: "ECONOSIM (PROMETHEUS-X): a research platform for quantitative economics, financial modeling, market forecasting, and neural risk control"
 type: software
-version: 0.6.0
-date-released: 2026-11-30
+version: 0.6.1
+date-released: 2026-12-16
 license: MIT
 identifiers:
   - type: doi

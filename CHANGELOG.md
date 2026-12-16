@@ -16,6 +16,10 @@ semantic-version history that never happened before `0.2.0`. Newest first.
 
 ## [Unreleased]
 
+## [0.6.1] -- 2026-12-16 -- a desktop crash fix on Python 3.11, updated dependencies, and the model arena
+
+**If you run the desktop app on Python 3.11, upgrade:** releases 0.5.0 to 0.6.0 can abort while drawing.
+
 - **Vulnerable dependencies updated (PR-244).** The weekly `security` workflow had been failing since December.
   `filelock` 4.2.7 (30 advisories; pulled in by PyTorch and by the audit tool) is now 4.3.0. In the frontend,
   `cross-spawn` (critical) and `ws` (high) are updated. **11 moderate npm advisories remain**, all in the ESLint
@@ -26,9 +30,8 @@ semantic-version history that never happened before `0.2.0`. Newest first.
   reference to `None` on most painting calls. Before Python 3.12 that eventually aborts the interpreter
   (`Fatal Python error: none_dealloc`): in a small test process a line chart took the app down at its tenth repaint.
   Now 6.12.1, with 6.12.0 excluded in `pyproject.toml` and a test that repaints a chart and watches the count.
-  **Release 0.6.0 and earlier releases with the desktop app are still affected on Python 3.11**, because the Linux
-  installer pins what their `uv.lock` records; Python 3.12 and later are not. Found by CI: the figure test of PR-242
-  failed on 3.11 only.
+  Releases 0.5.0 to 0.6.0 are affected on Python 3.11, because the Linux installer pins what their `uv.lock`
+  records; Python 3.12 and later are not. Found by CI: the figure test of PR-242 failed on 3.11 only.
 
 - **Model arena validation and slide figures (PR-242).** The recorded arena result was checked after it had been seen:
   the data against their publishers, the losses recomputed from saved predictions, every model rebuilt a second way
