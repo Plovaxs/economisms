@@ -20,6 +20,9 @@ semantic-version history that never happened before `0.2.0`. Newest first.
 
 **If you run the desktop app on Python 3.11, upgrade:** releases 0.5.0 to 0.6.0 can abort while drawing.
 
+Zenodo archived this release as `10.5281/zenodo.25289364` (read off the public record after the tag, created 12
+seconds after the release was published).
+
 - **Vulnerable dependencies updated (PR-244).** The weekly `security` workflow had been failing since December.
   `filelock` 4.2.7 (30 advisories; pulled in by PyTorch and by the audit tool) is now 4.3.0. In the frontend,
   `cross-spawn` (critical) and `ws` (high) are updated. **11 moderate npm advisories remain**, all in the ESLint
