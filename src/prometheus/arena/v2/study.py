@@ -291,8 +291,19 @@ def champions(names: Sequence[str]) -> dict[str, Any]:
     return out
 
 
-def evaluate(problem_name: str, name: str, *, work: Path = WORK) -> Path:
-    """Refit the chosen settings on the training period and predict validation and test."""
+def evaluate(
+    problem_name: str,
+    name: str,
+    *,
+    work: Path = WORK,
+    selection_dir: Path = SELECTION,
+    tracks: Sequence[str] | None = None,
+    ablation_set: Sequence[Ablation] | None = None,
+) -> Path:
+    """Refit the chosen settings on the training period and predict validation and test.
+
+    The defaults are track A and B read from `SELECTION`, with every ablation of a hybrid. Track L
+    names another directory of selection files, track B alone, and the two ablations it needs."""
     _quiet()
     if not CHAMPIONS.is_file() or problem_name not in json.loads(CHAMPIONS.read_text("utf-8")):
         raise ValueError(f"{problem_name}: the compared models are not named yet")
@@ -314,7 +325,7 @@ def evaluate(problem_name: str, name: str, *, work: Path = WORK) -> Path:
     if family == "basic":
         keep(f"{name}|B|0", lambda rows: problem.basic[name][rows], {"parameters": 0})
     elif family == "econometric":
-        selection = read_selection(problem_name, name)
+        selection = read_selection(problem_name, name, selection_dir)
         began = time.perf_counter()
         full = np.full(len(problem.target), np.nan)
         for s, config in enumerate(selection["series_settings"]):
@@ -329,17 +340,19 @@ def evaluate(problem_name: str, name: str, *, work: Path = WORK) -> Path:
             full[rows] = econometric.forecast(problem, data, name, config, s, rows)
         keep(f"{name}|B|0", lambda rows: full[rows], {"fit_seconds": time.perf_counter() - began})
     else:
-        selection = read_selection(problem_name, name)
-        tracks = ["B"]
-        if (selection["A"]["params"], selection["A"]["max_epochs"]) != (
+        selection = read_selection(problem_name, name, selection_dir)
+        kept = ["B"] if tracks is None else list(tracks)
+        if tracks is None and (selection["A"]["params"], selection["A"]["max_epochs"]) != (
             selection["B"]["params"],
             selection["B"]["max_epochs"],
         ):
-            tracks.append("A")
+            kept.append("A")
         ablations: tuple[Ablation, ...] = ("trainable",)
-        if family == "hybrid":
+        if ablation_set is not None:
+            ablations = tuple(ablation_set)
+        elif family == "hybrid":
             ablations = ABLATIONS
-        for track in tracks:
+        for track in kept:
             chosen = selection[track]
             for ablation in ablations if track == "B" else ablations[:1]:
                 label = name if ablation == "trainable" else f"{name}:{ablation}"

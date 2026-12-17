@@ -1,0 +1,1332 @@
+{
+ "stages": {
+  "0": "cheap models, 300 draws",
+  "1": "leading deep models and the hybrid H, 300 draws",
+  "2": "every other deep, hybrid and quantum model, 300 draws",
+  "3": "cheap models, 300 to 3,000 draws"
+ },
+ "ranked_by": "track B validation losses in manifests/champions.json; order by measured track B search seconds; no test result was read",
+ "epochs": 150,
+ "jobs": [
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "random_forest",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 1792.7
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "random_forest",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 1320.0
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "random_forest",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 1062.1
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "catboost",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 609.4
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "extra_trees",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 361.7
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "mlp_pc4",
+   "family": "compressed",
+   "trials": 300,
+   "track_b_seconds": 345.9
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "mlp_pc4",
+   "family": "compressed",
+   "trials": 300,
+   "track_b_seconds": 315.1
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "extra_trees",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 300.4
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "extra_trees",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 296.3
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "catboost",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 279.4
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "mlp_pc4",
+   "family": "compressed",
+   "trials": 300,
+   "track_b_seconds": 261.9
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "xgboost",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 108.5
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "lightgbm",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 88.7
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "kernel_ridge",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 87.7
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "kernel_ridge",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 82.2
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "svr",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 80.8
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "xgboost",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 79.1
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "svr",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 71.4
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "gradient_boosting",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 59.0
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "elastic_net",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 52.7
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "gradient_boosting",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 50.5
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "kernel_ridge",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 39.9
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "lightgbm",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 36.0
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "svr",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 35.2
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "catboost",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 34.2
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "gradient_boosting",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 33.9
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "xgboost_pc4",
+   "family": "compressed",
+   "trials": 300,
+   "track_b_seconds": 25.2
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "xgboost",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 25.1
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "xgboost_pc4",
+   "family": "compressed",
+   "trials": 300,
+   "track_b_seconds": 23.6
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "lightgbm",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 16.5
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "lasso",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 12.6
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "xgboost_pc4",
+   "family": "compressed",
+   "trials": 300,
+   "track_b_seconds": 7.0
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "elastic_net",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 3.9
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "lasso",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 3.9
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "ridge_pc4",
+   "family": "compressed",
+   "trials": 300,
+   "track_b_seconds": 3.4
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "ridge_pc4",
+   "family": "compressed",
+   "trials": 300,
+   "track_b_seconds": 2.6
+  },
+  {
+   "stage": 0,
+   "problem": "n3_return",
+   "model": "ridge",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 2.0
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "lasso",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 1.9
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "elastic_net",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 1.8
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "ridge_pc4",
+   "family": "compressed",
+   "trials": 300,
+   "track_b_seconds": 1.2
+  },
+  {
+   "stage": 0,
+   "problem": "n1_inflation",
+   "model": "ridge",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 1.1
+  },
+  {
+   "stage": 0,
+   "problem": "n2_volatility",
+   "model": "ridge",
+   "family": "ml",
+   "trials": 300,
+   "track_b_seconds": 0.9
+  },
+  {
+   "stage": 1,
+   "problem": "n1_inflation",
+   "model": "dilated_cnn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 40326.8
+  },
+  {
+   "stage": 1,
+   "problem": "n1_inflation",
+   "model": "hybrid_tcn",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 14091.5
+  },
+  {
+   "stage": 1,
+   "problem": "n1_inflation",
+   "model": "patchtst",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 13809.1
+  },
+  {
+   "stage": 1,
+   "problem": "n2_volatility",
+   "model": "hybrid_lstm",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 8605.0
+  },
+  {
+   "stage": 1,
+   "problem": "n3_return",
+   "model": "s4d",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 8245.4
+  },
+  {
+   "stage": 1,
+   "problem": "n3_return",
+   "model": "ssm_selective",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 7660.0
+  },
+  {
+   "stage": 1,
+   "problem": "n3_return",
+   "model": "hybrid_transformer",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 7516.2
+  },
+  {
+   "stage": 1,
+   "problem": "n2_volatility",
+   "model": "tcn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 6371.0
+  },
+  {
+   "stage": 1,
+   "problem": "n2_volatility",
+   "model": "stacked_lstm",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 5880.8
+  },
+  {
+   "stage": 1,
+   "problem": "n2_volatility",
+   "model": "bigru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 5749.1
+  },
+  {
+   "stage": 1,
+   "problem": "n2_volatility",
+   "model": "gru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1974.5
+  },
+  {
+   "stage": 1,
+   "problem": "n1_inflation",
+   "model": "nhits",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1802.4
+  },
+  {
+   "stage": 1,
+   "problem": "n3_return",
+   "model": "deepar",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1649.7
+  },
+  {
+   "stage": 1,
+   "problem": "n3_return",
+   "model": "gru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1008.0
+  },
+  {
+   "stage": 1,
+   "problem": "n1_inflation",
+   "model": "res_mlp",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 620.7
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "tft",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 26611.8
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "hybrid_transformer",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 26263.5
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "s4d",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 22125.1
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "patchtst",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 20487.8
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "hybrid_gru",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 19420.7
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "transformer",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 17633.7
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "ssm_selective",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 16984.6
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "tcn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 15669.4
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "stacked_gru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 15165.2
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "ssm_selective",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 13992.6
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "tcn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 13937.9
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "hybrid_tcn",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 12570.0
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "hybrid_transformer",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 12400.6
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "stacked_lstm",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 12262.8
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "s4d",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 10613.2
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "hybrid_lstm",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 9703.5
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "patchtst",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 9431.2
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "dilated_cnn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 9424.8
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "hybrid_mlp",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 8980.6
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "vqc",
+   "family": "quantum",
+   "trials": 300,
+   "track_b_seconds": 8186.9
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "hybrid_lstm",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 7753.5
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "transformer",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 7523.4
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "hybrid_tcn",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 7220.0
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "lstm",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 6985.3
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "transformer",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 6716.2
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "hybrid_cnn",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 6586.3
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "stacked_gru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 6347.8
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "cnn_gru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 6285.0
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "deepar",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 6073.4
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "tft",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 6062.1
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "hybrid_gru",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 5756.7
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "bigru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 5682.7
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "dilated_cnn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 5455.1
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "stacked_lstm",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 5109.4
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "cnn_gru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 4583.7
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "vqc",
+   "family": "quantum",
+   "trials": 300,
+   "track_b_seconds": 4379.9
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "gru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 3679.7
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "hybrid_gru",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 3598.4
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "vqc",
+   "family": "quantum",
+   "trials": 300,
+   "track_b_seconds": 3457.8
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "cnn_lstm",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 3300.0
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "hybrid_cnn",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 3093.2
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "bigru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 2789.8
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "tft",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 2577.4
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "cnn_lstm",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 2554.4
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "cnn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 2461.1
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "cnn_gru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 2154.1
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "hybrid_cnn",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 1877.8
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "lstm",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1813.7
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "deepar",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1753.1
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "stacked_gru",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1729.0
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "hybrid_mlp",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 1688.3
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "cnn_lstm",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1623.9
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "lstm",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1531.6
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "nbeats",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1445.3
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "hybrid_mlp",
+   "family": "hybrid",
+   "trials": 300,
+   "track_b_seconds": 1433.1
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "rnn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1410.9
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "nhits",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 1372.8
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "cnn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 997.3
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "deep_mlp",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 782.7
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "cnn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 764.8
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "rnn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 727.9
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "deep_mlp",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 676.6
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "deep_mlp",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 614.5
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "rnn",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 563.4
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "nbeats",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 484.0
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "res_mlp",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 441.9
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "mlp",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 424.3
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "nbeats",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 380.5
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "mlp",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 318.1
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "res_mlp",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 298.2
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "nhits",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 263.1
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "mlp",
+   "family": "deep",
+   "trials": 300,
+   "track_b_seconds": 207.6
+  },
+  {
+   "stage": 2,
+   "problem": "n2_volatility",
+   "model": "quantum_kernel",
+   "family": "quantum",
+   "trials": 300,
+   "track_b_seconds": 55.4
+  },
+  {
+   "stage": 2,
+   "problem": "n3_return",
+   "model": "quantum_kernel",
+   "family": "quantum",
+   "trials": 300,
+   "track_b_seconds": 50.1
+  },
+  {
+   "stage": 2,
+   "problem": "n1_inflation",
+   "model": "quantum_kernel",
+   "family": "quantum",
+   "trials": 300,
+   "track_b_seconds": 49.6
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "random_forest",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 1792.7
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "random_forest",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 1320.0
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "random_forest",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 1062.1
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "catboost",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 609.4
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "extra_trees",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 361.7
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "extra_trees",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 300.4
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "extra_trees",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 296.3
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "catboost",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 279.4
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "xgboost",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 108.5
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "lightgbm",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 88.7
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "kernel_ridge",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 87.7
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "kernel_ridge",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 82.2
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "svr",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 80.8
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "xgboost",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 79.1
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "svr",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 71.4
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "gradient_boosting",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 59.0
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "elastic_net",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 52.7
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "gradient_boosting",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 50.5
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "kernel_ridge",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 39.9
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "lightgbm",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 36.0
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "svr",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 35.2
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "catboost",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 34.2
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "gradient_boosting",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 33.9
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "xgboost",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 25.1
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "lightgbm",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 16.5
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "lasso",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 12.6
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "elastic_net",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 3.9
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "lasso",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 3.9
+  },
+  {
+   "stage": 3,
+   "problem": "n3_return",
+   "model": "ridge",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 2.0
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "lasso",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 1.9
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "elastic_net",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 1.8
+  },
+  {
+   "stage": 3,
+   "problem": "n1_inflation",
+   "model": "ridge",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 1.1
+  },
+  {
+   "stage": 3,
+   "problem": "n2_volatility",
+   "model": "ridge",
+   "family": "ml",
+   "trials": 3000,
+   "track_b_seconds": 0.9
+  }
+ ]
+}
