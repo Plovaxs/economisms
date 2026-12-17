@@ -139,3 +139,62 @@ problems; leakage tests (changing the future must not change a feature or a trai
 | 2026-12-16, before the search | Econometric orders are chosen for each series on its validation loss. Orders tried: exponential smoothing (level; damped trend; N1 also seasonal), AR(1-24), ARIMA up to (3,1,2), SARIMA (p≤2, d≤1, P≤1, D≤1, one moving-average term each). GARCH models use a constant mean, Student-t errors and 21 days, plus a constant fitted on training to undo the log-of-expectation bias | details section 3 leaves open | no |
 | 2026-12-16, before the search | Gradient boosting is scikit-learn's histogram version. Hybrid circuits' angles are not weight-decayed. Forecast intervals and CRPS use each series' validation residual spread | details left open | no |
 | 2026-12-16, before the search | Size experiment: the sets are runs of neighbouring countries, started once at every country and scored on that country, three seeds. Walk-forward: at each test year refit on everything before it; models that stop early hold out the last 24 months; three seeds | section 6 did not say how | no |
+| 2026-12-17, after the last of the 362 evaluation jobs finished and before any evaluation result was opened | **Track L, large search budget**, section 9. Reported separately; it does not replace track B, whose results stay the primary ones | the owner asked for many more search iterations, answering the doubt whether the deep models were tuned enough | no: the evaluation outputs of all 362 jobs exist on disk and have not been read |
+
+## 9. Track L: a much larger search budget (added 2026-12-17)
+
+**Purpose.** Track B gave every model 30 draws. Track L asks whether the primary reading changes when the search
+is ten times, and for the cheap models a hundred times, larger. It is a robustness track, written after the
+primary evaluation had run and before any of its results was opened. The primary comparisons H1-H6 stay on
+track B and are not replaced, re-ranked or re-tested by anything below.
+
+**Scope.** The three panels of track N only. Track E is left out: its validation sets hold 78, 119, 239 and 239
+windows, too few to tell thousands of draws apart from noise.
+
+**Which models.** Chosen from validation losses alone, read from the track B selection files, never from a test
+result. In each panel:
+
+- every econometric and classical machine-learning model that was searched in track B (the basic rules need no
+  search);
+- the three deep models with the lowest track B validation loss, in addition to D itself;
+- the hybrid H and its control K.
+
+**Budget.**
+
+- Cheap models (econometric, classical ML): **3,000 draws**, 150 epochs where epochs apply.
+- The deep models, H and K: **300 draws**, 150 epochs, patience 15.
+- Same sampler and seed as track B (TPE, seed 100, 15 start-up draws), a separate selection file and a separate
+  journal for each search. TPE is sequential, so the first *n* draws of a longer run are exactly an *n*-draw run:
+  every model is also scored at 30, 100, 300, 1,000 and 3,000 draws (cheap models) or at 30 and 300 draws (deep
+  models) from the same run, with no extra search. Selection at any *n* uses the validation loss of the first *n*
+  draws only.
+- The selected setting is trained with seeds 0-4 and scored once on the test months, as in track B.
+
+**Hypotheses, a family of their own** (Holm over the nine, family-wise 5%, same bootstrap and decision rule as
+section 6):
+
+| | Comparison | Written expectation |
+| --- | --- | --- |
+| L1-L3 | each panel: best deep model against best classical model, **300 draws each** (equal trials) | not better |
+| L4-L6 | each panel: best deep model at 300 draws against best classical model at 3,000 draws (equal order of compute) | not better |
+| L7-L9 | each panel: H against K, 300 draws each | the circuit does not help |
+
+"Best" is the lowest validation loss at that budget; D, C, H and K of track L are named by the same rule as in
+section 6 and written to `manifests/champions_large.json` before any track L test prediction.
+
+**What is reported besides the tests.**
+
+- A tuning curve for every model: validation loss and test loss of the setting chosen at each *n*. If the
+  validation loss keeps falling while the test loss does not, the extra draws fitted the validation set, and the
+  report says so.
+- The change in test loss from track B to track L for each model, and whether it exceeds the spread across the
+  five seeds.
+- The cost: seconds and trials per model, from measured times.
+
+**Limits stated in advance.**
+
+- Ten times more draws for the deep models is still a small search. A negative result for deep models here does
+  not show that no setting works.
+- Track L is not independent of track B: the same panels, the same test months. It adds a robustness reading, not
+  a second confirmation. Only data published after the date of `champions.json` can confirm.
+- Results are reported in whichever direction they fall.
