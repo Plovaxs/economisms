@@ -38,6 +38,12 @@ def _desktop_main(argv: list[str] | None) -> int:
     return main(argv)
 
 
+def _arena2_main(argv: list[str] | None) -> int:
+    from prometheus.arena.v2.summary import main
+
+    return main(argv)
+
+
 def _dashboard_main(argv: list[str] | None) -> int:
     from prometheus.dashboard.__main__ import main
 
@@ -95,6 +101,10 @@ def _webgateway_main(argv: list[str] | None) -> int:
 _Main = Callable[[list[str] | None], int]
 
 _SUBCOMMANDS: dict[str, tuple[str, _Main]] = {
+    "arena2": (
+        "Print the recorded result of the second model arena (stronger baselines, more networks).",
+        _arena2_main,
+    ),
     "data": (
         "Verify (check) or regenerate (write) the committed data snapshot manifest.",
         _data_main,

@@ -7,7 +7,9 @@ import { PageHeader } from "../../components/PageHeader";
 import { RunJobPanel } from "../../components/RunJobPanel";
 import { Segmented } from "../../components/controls";
 import { useJobPolling } from "../../hooks/useJobPolling";
+import summary from "../../data/arena-v2.json";
 import { useChartTheme } from "../../settings/useSettings";
+import { SecondStudy } from "./ArenaSecondStudy";
 
 // Mirrors orchestration/model_arena_run.py and arena/compare.py::evaluate_task.
 interface ModelRow {
@@ -327,6 +329,7 @@ export function ModelArenaLab() {
         }
       />
       {payload && <ArenaResults payload={payload} />}
+      <SecondStudy summary={summary} />
     </div>
   );
 }

@@ -1,0 +1,2656 @@
+{
+ "hypotheses": [
+  {
+   "against": "sarima",
+   "decision": "inconclusive",
+   "difference": 0.04409,
+   "expected": "the best deep model is not better than the best classical",
+   "id": "H1",
+   "model": "dilated_cnn",
+   "pHolm": 1.0,
+   "problem": "n1_inflation"
+  },
+  {
+   "against": "xgboost",
+   "decision": "inconclusive",
+   "difference": -0.013327,
+   "expected": "the best deep model is not better than the best classical",
+   "id": "H2",
+   "model": "gru",
+   "pHolm": 1.0,
+   "problem": "n2_volatility"
+  },
+  {
+   "against": "arima",
+   "decision": "inconclusive",
+   "difference": -0.005521,
+   "expected": "the best deep model is not better than the best classical",
+   "id": "H3",
+   "model": "ssm_selective",
+   "pHolm": 1.0,
+   "problem": "n3_return"
+  },
+  {
+   "against": "hybrid_tcn:classical",
+   "decision": "worse",
+   "difference": 0.132249,
+   "expected": "the circuit does not help",
+   "id": "H4",
+   "model": "hybrid_tcn",
+   "pHolm": 0.0003,
+   "problem": "n1_inflation"
+  },
+  {
+   "against": "hybrid_lstm:classical",
+   "decision": "equivalent",
+   "difference": -0.002709,
+   "expected": "the circuit does not help",
+   "id": "H5",
+   "model": "hybrid_lstm",
+   "pHolm": 1.0,
+   "problem": "n2_volatility"
+  },
+  {
+   "against": "hybrid_transformer:classical",
+   "decision": "equivalent",
+   "difference": 0.003035,
+   "expected": "the circuit does not help",
+   "id": "H6",
+   "model": "hybrid_transformer",
+   "pHolm": 1.0,
+   "problem": "n3_return"
+  }
+ ],
+ "problems": [
+  {
+   "basicRule": "seasonal_naive",
+   "evidence": "pre-specified",
+   "models": [
+    {
+     "model": "sarima",
+     "role": "C",
+     "skill": 0.3395,
+     "testLoss": 0.484902,
+     "validationLoss": 0.296263
+    },
+    {
+     "model": "mlp",
+     "role": "",
+     "skill": 0.326,
+     "testLoss": 0.49484,
+     "validationLoss": 0.337164
+    },
+    {
+     "model": "svr",
+     "role": "",
+     "skill": 0.3251,
+     "testLoss": 0.495466,
+     "validationLoss": 0.334298
+    },
+    {
+     "model": "ets",
+     "role": "",
+     "skill": 0.325,
+     "testLoss": 0.495539,
+     "validationLoss": 0.324781
+    },
+    {
+     "model": "res_mlp",
+     "role": "",
+     "skill": 0.3218,
+     "testLoss": 0.497905,
+     "validationLoss": 0.330838
+    },
+    {
+     "model": "patchtst",
+     "role": "",
+     "skill": 0.321,
+     "testLoss": 0.498445,
+     "validationLoss": 0.334794
+    },
+    {
+     "model": "lasso",
+     "role": "",
+     "skill": 0.318,
+     "testLoss": 0.50069,
+     "validationLoss": 0.340589
+    },
+    {
+     "model": "elastic_net",
+     "role": "",
+     "skill": 0.3179,
+     "testLoss": 0.500783,
+     "validationLoss": 0.340604
+    },
+    {
+     "model": "ridge",
+     "role": "",
+     "skill": 0.3172,
+     "testLoss": 0.501294,
+     "validationLoss": 0.3412
+    },
+    {
+     "model": "nhits",
+     "role": "",
+     "skill": 0.3163,
+     "testLoss": 0.501933,
+     "validationLoss": 0.335237
+    },
+    {
+     "model": "kernel_ridge",
+     "role": "",
+     "skill": 0.3162,
+     "testLoss": 0.501974,
+     "validationLoss": 0.341423
+    },
+    {
+     "model": "nbeats",
+     "role": "",
+     "skill": 0.3132,
+     "testLoss": 0.504204,
+     "validationLoss": 0.335163
+    },
+    {
+     "model": "dilated_cnn",
+     "role": "D",
+     "skill": 0.3104,
+     "testLoss": 0.506281,
+     "validationLoss": 0.325185
+    },
+    {
+     "model": "tcn",
+     "role": "",
+     "skill": 0.2935,
+     "testLoss": 0.518646,
+     "validationLoss": 0.340084
+    },
+    {
+     "model": "xgboost",
+     "role": "",
+     "skill": 0.2933,
+     "testLoss": 0.518791,
+     "validationLoss": 0.34294
+    },
+    {
+     "model": "catboost",
+     "role": "",
+     "skill": 0.2892,
+     "testLoss": 0.521838,
+     "validationLoss": 0.342882
+    },
+    {
+     "model": "random_forest",
+     "role": "",
+     "skill": 0.2889,
+     "testLoss": 0.522044,
+     "validationLoss": 0.338702
+    },
+    {
+     "model": "gradient_boosting",
+     "role": "",
+     "skill": 0.2876,
+     "testLoss": 0.522995,
+     "validationLoss": 0.348327
+    },
+    {
+     "model": "lightgbm",
+     "role": "",
+     "skill": 0.2858,
+     "testLoss": 0.524351,
+     "validationLoss": 0.344202
+    },
+    {
+     "model": "hybrid_transformer",
+     "role": "",
+     "skill": 0.2801,
+     "testLoss": 0.52851,
+     "validationLoss": 0.360118
+    },
+    {
+     "model": "rnn",
+     "role": "",
+     "skill": 0.2792,
+     "testLoss": 0.529132,
+     "validationLoss": 0.351414
+    },
+    {
+     "model": "extra_trees",
+     "role": "",
+     "skill": 0.2761,
+     "testLoss": 0.531409,
+     "validationLoss": 0.343867
+    },
+    {
+     "model": "deep_mlp",
+     "role": "",
+     "skill": 0.2659,
+     "testLoss": 0.538896,
+     "validationLoss": 0.340573
+    },
+    {
+     "model": "transformer",
+     "role": "",
+     "skill": 0.2654,
+     "testLoss": 0.539298,
+     "validationLoss": 0.362003
+    },
+    {
+     "model": "cnn",
+     "role": "",
+     "skill": 0.2566,
+     "testLoss": 0.545753,
+     "validationLoss": 0.398691
+    },
+    {
+     "model": "hybrid_mlp",
+     "role": "",
+     "skill": 0.2338,
+     "testLoss": 0.562514,
+     "validationLoss": 0.365633
+    },
+    {
+     "model": "bigru",
+     "role": "",
+     "skill": 0.2295,
+     "testLoss": 0.565626,
+     "validationLoss": 0.374148
+    },
+    {
+     "model": "ar",
+     "role": "",
+     "skill": 0.213,
+     "testLoss": 0.577773,
+     "validationLoss": 0.367063
+    },
+    {
+     "model": "cnn_gru",
+     "role": "",
+     "skill": 0.2123,
+     "testLoss": 0.578258,
+     "validationLoss": 0.377295
+    },
+    {
+     "model": "hybrid_cnn",
+     "role": "",
+     "skill": 0.2028,
+     "testLoss": 0.585255,
+     "validationLoss": 0.406195
+    },
+    {
+     "model": "cnn_lstm",
+     "role": "",
+     "skill": 0.2012,
+     "testLoss": 0.586424,
+     "validationLoss": 0.364666
+    },
+    {
+     "model": "tft",
+     "role": "",
+     "skill": 0.1927,
+     "testLoss": 0.592659,
+     "validationLoss": 0.392782
+    },
+    {
+     "model": "stacked_gru",
+     "role": "",
+     "skill": 0.1915,
+     "testLoss": 0.593538,
+     "validationLoss": 0.381663
+    },
+    {
+     "model": "gru",
+     "role": "",
+     "skill": 0.1904,
+     "testLoss": 0.594372,
+     "validationLoss": 0.371099
+    },
+    {
+     "model": "stacked_lstm",
+     "role": "",
+     "skill": 0.1839,
+     "testLoss": 0.599136,
+     "validationLoss": 0.378627
+    },
+    {
+     "model": "lstm",
+     "role": "",
+     "skill": 0.1834,
+     "testLoss": 0.599518,
+     "validationLoss": 0.38899
+    },
+    {
+     "model": "hybrid_gru",
+     "role": "",
+     "skill": 0.1821,
+     "testLoss": 0.600446,
+     "validationLoss": 0.389508
+    },
+    {
+     "model": "ssm_selective",
+     "role": "",
+     "skill": 0.1525,
+     "testLoss": 0.622202,
+     "validationLoss": 0.412951
+    },
+    {
+     "model": "hybrid_tcn",
+     "role": "H",
+     "skill": 0.1236,
+     "testLoss": 0.643387,
+     "validationLoss": 0.435653
+    },
+    {
+     "model": "hybrid_lstm",
+     "role": "",
+     "skill": 0.1184,
+     "testLoss": 0.647218,
+     "validationLoss": 0.393476
+    },
+    {
+     "model": "deepar",
+     "role": "",
+     "skill": 0.0773,
+     "testLoss": 0.677413,
+     "validationLoss": 0.42428
+    },
+    {
+     "model": "mean_12",
+     "role": "",
+     "skill": 0.0628,
+     "testLoss": 0.688019,
+     "validationLoss": 0.547075
+    },
+    {
+     "model": "s4d",
+     "role": "",
+     "skill": 0.0582,
+     "testLoss": 0.69141,
+     "validationLoss": 0.510764
+    },
+    {
+     "model": "ridge_pc4",
+     "role": "",
+     "skill": 0.0549,
+     "testLoss": 0.693811,
+     "validationLoss": 0.504721
+    },
+    {
+     "model": "xgboost_pc4",
+     "role": "",
+     "skill": 0.0511,
+     "testLoss": 0.696629,
+     "validationLoss": 0.464361
+    },
+    {
+     "model": "arima",
+     "role": "",
+     "skill": 0.0396,
+     "testLoss": 0.705075,
+     "validationLoss": 0.477138
+    },
+    {
+     "model": "quantum_kernel",
+     "role": "",
+     "skill": 0.0349,
+     "testLoss": 0.70855,
+     "validationLoss": 0.466913
+    },
+    {
+     "model": "mlp_pc4",
+     "role": "",
+     "skill": 0.0341,
+     "testLoss": 0.709076,
+     "validationLoss": 0.466349
+    },
+    {
+     "model": "vqc",
+     "role": "",
+     "skill": 0.0091,
+     "testLoss": 0.727454,
+     "validationLoss": 0.47593
+    },
+    {
+     "model": "seasonal_naive",
+     "role": "",
+     "skill": 0.0,
+     "testLoss": 0.734136,
+     "validationLoss": 0.524925
+    },
+    {
+     "model": "expanding_mean",
+     "role": "",
+     "skill": -0.164,
+     "testLoss": 0.854499,
+     "validationLoss": 0.760271
+    },
+    {
+     "model": "persistence",
+     "role": "",
+     "skill": -0.7978,
+     "testLoss": 1.319828,
+     "validationLoss": 0.937558
+    }
+   ],
+   "name": "n1_inflation",
+   "title": "Inflation, 18 countries"
+  },
+  {
+   "basicRule": "persistence",
+   "evidence": "pre-specified",
+   "models": [
+    {
+     "model": "tft",
+     "role": "",
+     "skill": 0.2725,
+     "testLoss": 0.443323,
+     "validationLoss": 0.341546
+    },
+    {
+     "model": "lstm",
+     "role": "",
+     "skill": 0.2721,
+     "testLoss": 0.443579,
+     "validationLoss": 0.336026
+    },
+    {
+     "model": "s4d",
+     "role": "",
+     "skill": 0.2715,
+     "testLoss": 0.443979,
+     "validationLoss": 0.343035
+    },
+    {
+     "model": "stacked_lstm",
+     "role": "",
+     "skill": 0.2705,
+     "testLoss": 0.444541,
+     "validationLoss": 0.342665
+    },
+    {
+     "model": "cnn_gru",
+     "role": "",
+     "skill": 0.2688,
+     "testLoss": 0.445632,
+     "validationLoss": 0.35064
+    },
+    {
+     "model": "gru",
+     "role": "D",
+     "skill": 0.2651,
+     "testLoss": 0.447887,
+     "validationLoss": 0.331352
+    },
+    {
+     "model": "bigru",
+     "role": "",
+     "skill": 0.2627,
+     "testLoss": 0.449294,
+     "validationLoss": 0.339097
+    },
+    {
+     "model": "cnn_lstm",
+     "role": "",
+     "skill": 0.2625,
+     "testLoss": 0.449431,
+     "validationLoss": 0.350115
+    },
+    {
+     "model": "egarch",
+     "role": "",
+     "skill": 0.2611,
+     "testLoss": 0.450287,
+     "validationLoss": 0.356052
+    },
+    {
+     "model": "hybrid_lstm",
+     "role": "H",
+     "skill": 0.2595,
+     "testLoss": 0.451298,
+     "validationLoss": 0.352844
+    },
+    {
+     "model": "res_mlp",
+     "role": "",
+     "skill": 0.2594,
+     "testLoss": 0.45134,
+     "validationLoss": 0.337302
+    },
+    {
+     "model": "stacked_gru",
+     "role": "",
+     "skill": 0.2589,
+     "testLoss": 0.451628,
+     "validationLoss": 0.351071
+    },
+    {
+     "model": "lightgbm",
+     "role": "",
+     "skill": 0.2588,
+     "testLoss": 0.45171,
+     "validationLoss": 0.353304
+    },
+    {
+     "model": "catboost",
+     "role": "",
+     "skill": 0.2579,
+     "testLoss": 0.452229,
+     "validationLoss": 0.352418
+    },
+    {
+     "model": "patchtst",
+     "role": "",
+     "skill": 0.2578,
+     "testLoss": 0.452303,
+     "validationLoss": 0.35359
+    },
+    {
+     "model": "deepar",
+     "role": "",
+     "skill": 0.2569,
+     "testLoss": 0.452837,
+     "validationLoss": 0.348421
+    },
+    {
+     "model": "cnn",
+     "role": "",
+     "skill": 0.256,
+     "testLoss": 0.453391,
+     "validationLoss": 0.339387
+    },
+    {
+     "model": "gradient_boosting",
+     "role": "",
+     "skill": 0.2553,
+     "testLoss": 0.453831,
+     "validationLoss": 0.355143
+    },
+    {
+     "model": "xgboost",
+     "role": "C",
+     "skill": 0.2551,
+     "testLoss": 0.453937,
+     "validationLoss": 0.357802
+    },
+    {
+     "model": "tcn",
+     "role": "",
+     "skill": 0.2538,
+     "testLoss": 0.454714,
+     "validationLoss": 0.338842
+    },
+    {
+     "model": "transformer",
+     "role": "",
+     "skill": 0.2511,
+     "testLoss": 0.456417,
+     "validationLoss": 0.340353
+    },
+    {
+     "model": "hybrid_transformer",
+     "role": "",
+     "skill": 0.2497,
+     "testLoss": 0.457269,
+     "validationLoss": 0.352327
+    },
+    {
+     "model": "extra_trees",
+     "role": "",
+     "skill": 0.2483,
+     "testLoss": 0.458118,
+     "validationLoss": 0.365908
+    },
+    {
+     "model": "mlp",
+     "role": "",
+     "skill": 0.2471,
+     "testLoss": 0.458814,
+     "validationLoss": 0.341073
+    },
+    {
+     "model": "dilated_cnn",
+     "role": "",
+     "skill": 0.2456,
+     "testLoss": 0.459753,
+     "validationLoss": 0.347759
+    },
+    {
+     "model": "ssm_selective",
+     "role": "",
+     "skill": 0.2443,
+     "testLoss": 0.460522,
+     "validationLoss": 0.350003
+    },
+    {
+     "model": "nbeats",
+     "role": "",
+     "skill": 0.244,
+     "testLoss": 0.460727,
+     "validationLoss": 0.34097
+    },
+    {
+     "model": "lasso",
+     "role": "",
+     "skill": 0.2418,
+     "testLoss": 0.462074,
+     "validationLoss": 0.351461
+    },
+    {
+     "model": "rnn",
+     "role": "",
+     "skill": 0.2405,
+     "testLoss": 0.462854,
+     "validationLoss": 0.345476
+    },
+    {
+     "model": "random_forest",
+     "role": "",
+     "skill": 0.2402,
+     "testLoss": 0.463036,
+     "validationLoss": 0.366167
+    },
+    {
+     "model": "deep_mlp",
+     "role": "",
+     "skill": 0.2396,
+     "testLoss": 0.463427,
+     "validationLoss": 0.352242
+    },
+    {
+     "model": "hybrid_gru",
+     "role": "",
+     "skill": 0.2383,
+     "testLoss": 0.464175,
+     "validationLoss": 0.349241
+    },
+    {
+     "model": "hybrid_tcn",
+     "role": "",
+     "skill": 0.2382,
+     "testLoss": 0.464228,
+     "validationLoss": 0.355593
+    },
+    {
+     "model": "elastic_net",
+     "role": "",
+     "skill": 0.2382,
+     "testLoss": 0.464269,
+     "validationLoss": 0.351534
+    },
+    {
+     "model": "ridge",
+     "role": "",
+     "skill": 0.2336,
+     "testLoss": 0.467053,
+     "validationLoss": 0.351657
+    },
+    {
+     "model": "kernel_ridge",
+     "role": "",
+     "skill": 0.2285,
+     "testLoss": 0.470173,
+     "validationLoss": 0.354059
+    },
+    {
+     "model": "svr",
+     "role": "",
+     "skill": 0.2273,
+     "testLoss": 0.470918,
+     "validationLoss": 0.350897
+    },
+    {
+     "model": "gjr_garch",
+     "role": "",
+     "skill": 0.2255,
+     "testLoss": 0.47201,
+     "validationLoss": 0.35051
+    },
+    {
+     "model": "hybrid_mlp",
+     "role": "",
+     "skill": 0.2244,
+     "testLoss": 0.472647,
+     "validationLoss": 0.36504
+    },
+    {
+     "model": "nhits",
+     "role": "",
+     "skill": 0.2228,
+     "testLoss": 0.473618,
+     "validationLoss": 0.347534
+    },
+    {
+     "model": "hybrid_cnn",
+     "role": "",
+     "skill": 0.2214,
+     "testLoss": 0.474516,
+     "validationLoss": 0.361186
+    },
+    {
+     "model": "garch",
+     "role": "",
+     "skill": 0.218,
+     "testLoss": 0.476569,
+     "validationLoss": 0.356271
+    },
+    {
+     "model": "ar",
+     "role": "",
+     "skill": 0.1887,
+     "testLoss": 0.494426,
+     "validationLoss": 0.376244
+    },
+    {
+     "model": "har_rv",
+     "role": "",
+     "skill": 0.1862,
+     "testLoss": 0.495925,
+     "validationLoss": 0.389605
+    },
+    {
+     "model": "arima",
+     "role": "",
+     "skill": 0.1853,
+     "testLoss": 0.496471,
+     "validationLoss": 0.374608
+    },
+    {
+     "model": "xgboost_pc4",
+     "role": "",
+     "skill": 0.1719,
+     "testLoss": 0.504656,
+     "validationLoss": 0.379304
+    },
+    {
+     "model": "mlp_pc4",
+     "role": "",
+     "skill": 0.17,
+     "testLoss": 0.505785,
+     "validationLoss": 0.373948
+    },
+    {
+     "model": "quantum_kernel",
+     "role": "",
+     "skill": 0.17,
+     "testLoss": 0.50581,
+     "validationLoss": 0.374262
+    },
+    {
+     "model": "ridge_pc4",
+     "role": "",
+     "skill": 0.1613,
+     "testLoss": 0.51112,
+     "validationLoss": 0.379236
+    },
+    {
+     "model": "ets",
+     "role": "",
+     "skill": 0.1455,
+     "testLoss": 0.520725,
+     "validationLoss": 0.421393
+    },
+    {
+     "model": "vqc",
+     "role": "",
+     "skill": 0.116,
+     "testLoss": 0.538697,
+     "validationLoss": 0.421186
+    },
+    {
+     "model": "persistence",
+     "role": "",
+     "skill": 0.0,
+     "testLoss": 0.609412,
+     "validationLoss": 0.434901
+    },
+    {
+     "model": "mean_12",
+     "role": "",
+     "skill": -0.0352,
+     "testLoss": 0.63089,
+     "validationLoss": 0.640015
+    },
+    {
+     "model": "expanding_mean",
+     "role": "",
+     "skill": -0.3342,
+     "testLoss": 0.813057,
+     "validationLoss": 1.067314
+    }
+   ],
+   "name": "n2_volatility",
+   "title": "Realised volatility, 15 portfolios"
+  },
+  {
+   "basicRule": "expanding_mean",
+   "evidence": "pre-specified",
+   "models": [
+    {
+     "model": "xgboost_pc4",
+     "role": "",
+     "skill": 0.0006,
+     "testLoss": 0.747019,
+     "validationLoss": 0.781567
+    },
+    {
+     "model": "expanding_mean",
+     "role": "",
+     "skill": 0.0,
+     "testLoss": 0.747504,
+     "validationLoss": 0.800146
+    },
+    {
+     "model": "extra_trees",
+     "role": "",
+     "skill": -0.0004,
+     "testLoss": 0.74781,
+     "validationLoss": 0.803603
+    },
+    {
+     "model": "quantum_kernel",
+     "role": "",
+     "skill": -0.0007,
+     "testLoss": 0.748062,
+     "validationLoss": 0.804063
+    },
+    {
+     "model": "svr",
+     "role": "",
+     "skill": -0.0009,
+     "testLoss": 0.748176,
+     "validationLoss": 0.800495
+    },
+    {
+     "model": "ets",
+     "role": "",
+     "skill": -0.0011,
+     "testLoss": 0.748332,
+     "validationLoss": 0.8003
+    },
+    {
+     "model": "dilated_cnn",
+     "role": "",
+     "skill": -0.0018,
+     "testLoss": 0.748864,
+     "validationLoss": 0.797898
+    },
+    {
+     "model": "ridge_pc4",
+     "role": "",
+     "skill": -0.002,
+     "testLoss": 0.749035,
+     "validationLoss": 0.807729
+    },
+    {
+     "model": "catboost",
+     "role": "",
+     "skill": -0.003,
+     "testLoss": 0.749779,
+     "validationLoss": 0.801915
+    },
+    {
+     "model": "kernel_ridge",
+     "role": "",
+     "skill": -0.0033,
+     "testLoss": 0.74994,
+     "validationLoss": 0.801779
+    },
+    {
+     "model": "random_forest",
+     "role": "",
+     "skill": -0.0047,
+     "testLoss": 0.750989,
+     "validationLoss": 0.814548
+    },
+    {
+     "model": "lasso",
+     "role": "",
+     "skill": -0.0053,
+     "testLoss": 0.751482,
+     "validationLoss": 0.797175
+    },
+    {
+     "model": "xgboost",
+     "role": "",
+     "skill": -0.0055,
+     "testLoss": 0.751629,
+     "validationLoss": 0.799793
+    },
+    {
+     "model": "stacked_lstm",
+     "role": "",
+     "skill": -0.0057,
+     "testLoss": 0.751735,
+     "validationLoss": 0.789347
+    },
+    {
+     "model": "patchtst",
+     "role": "",
+     "skill": -0.0059,
+     "testLoss": 0.751929,
+     "validationLoss": 0.794774
+    },
+    {
+     "model": "elastic_net",
+     "role": "",
+     "skill": -0.0066,
+     "testLoss": 0.752419,
+     "validationLoss": 0.79624
+    },
+    {
+     "model": "lightgbm",
+     "role": "",
+     "skill": -0.0067,
+     "testLoss": 0.752532,
+     "validationLoss": 0.799455
+    },
+    {
+     "model": "hybrid_tcn",
+     "role": "",
+     "skill": -0.0089,
+     "testLoss": 0.754179,
+     "validationLoss": 0.802517
+    },
+    {
+     "model": "mlp",
+     "role": "",
+     "skill": -0.0092,
+     "testLoss": 0.754352,
+     "validationLoss": 0.804964
+    },
+    {
+     "model": "hybrid_gru",
+     "role": "",
+     "skill": -0.0095,
+     "testLoss": 0.754598,
+     "validationLoss": 0.793838
+    },
+    {
+     "model": "gradient_boosting",
+     "role": "",
+     "skill": -0.01,
+     "testLoss": 0.754967,
+     "validationLoss": 0.803303
+    },
+    {
+     "model": "stacked_gru",
+     "role": "",
+     "skill": -0.0157,
+     "testLoss": 0.759263,
+     "validationLoss": 0.79827
+    },
+    {
+     "model": "hybrid_lstm",
+     "role": "",
+     "skill": -0.0164,
+     "testLoss": 0.759774,
+     "validationLoss": 0.804216
+    },
+    {
+     "model": "deepar",
+     "role": "",
+     "skill": -0.0186,
+     "testLoss": 0.761399,
+     "validationLoss": 0.793821
+    },
+    {
+     "model": "hybrid_mlp",
+     "role": "",
+     "skill": -0.0202,
+     "testLoss": 0.762583,
+     "validationLoss": 0.801983
+    },
+    {
+     "model": "tft",
+     "role": "",
+     "skill": -0.0212,
+     "testLoss": 0.763327,
+     "validationLoss": 0.808434
+    },
+    {
+     "model": "mlp_pc4",
+     "role": "",
+     "skill": -0.0214,
+     "testLoss": 0.763516,
+     "validationLoss": 0.778042
+    },
+    {
+     "model": "zero",
+     "role": "",
+     "skill": -0.0215,
+     "testLoss": 0.763593,
+     "validationLoss": 0.811523
+    },
+    {
+     "model": "hybrid_transformer",
+     "role": "H",
+     "skill": -0.0231,
+     "testLoss": 0.764746,
+     "validationLoss": 0.792775
+    },
+    {
+     "model": "deep_mlp",
+     "role": "",
+     "skill": -0.0235,
+     "testLoss": 0.765058,
+     "validationLoss": 0.815183
+    },
+    {
+     "model": "rnn",
+     "role": "",
+     "skill": -0.0239,
+     "testLoss": 0.765399,
+     "validationLoss": 0.785693
+    },
+    {
+     "model": "ridge",
+     "role": "",
+     "skill": -0.0245,
+     "testLoss": 0.765788,
+     "validationLoss": 0.812984
+    },
+    {
+     "model": "hybrid_cnn",
+     "role": "",
+     "skill": -0.0251,
+     "testLoss": 0.76623,
+     "validationLoss": 0.786402
+    },
+    {
+     "model": "ssm_selective",
+     "role": "D",
+     "skill": -0.0257,
+     "testLoss": 0.766682,
+     "validationLoss": 0.787513
+    },
+    {
+     "model": "bigru",
+     "role": "",
+     "skill": -0.0278,
+     "testLoss": 0.768267,
+     "validationLoss": 0.790859
+    },
+    {
+     "model": "s4d",
+     "role": "",
+     "skill": -0.0296,
+     "testLoss": 0.769631,
+     "validationLoss": 0.790107
+    },
+    {
+     "model": "cnn_gru",
+     "role": "",
+     "skill": -0.0306,
+     "testLoss": 0.770344,
+     "validationLoss": 0.814611
+    },
+    {
+     "model": "arima",
+     "role": "C",
+     "skill": -0.0314,
+     "testLoss": 0.770938,
+     "validationLoss": 0.769571
+    },
+    {
+     "model": "cnn_lstm",
+     "role": "",
+     "skill": -0.0314,
+     "testLoss": 0.77094,
+     "validationLoss": 0.802102
+    },
+    {
+     "model": "vqc",
+     "role": "",
+     "skill": -0.0315,
+     "testLoss": 0.771051,
+     "validationLoss": 0.832092
+    },
+    {
+     "model": "lstm",
+     "role": "",
+     "skill": -0.0318,
+     "testLoss": 0.77125,
+     "validationLoss": 0.786717
+    },
+    {
+     "model": "ar",
+     "role": "",
+     "skill": -0.0336,
+     "testLoss": 0.772655,
+     "validationLoss": 0.772609
+    },
+    {
+     "model": "transformer",
+     "role": "",
+     "skill": -0.0371,
+     "testLoss": 0.775245,
+     "validationLoss": 0.785966
+    },
+    {
+     "model": "cnn",
+     "role": "",
+     "skill": -0.0387,
+     "testLoss": 0.776468,
+     "validationLoss": 0.799964
+    },
+    {
+     "model": "res_mlp",
+     "role": "",
+     "skill": -0.0448,
+     "testLoss": 0.780962,
+     "validationLoss": 0.817288
+    },
+    {
+     "model": "gru",
+     "role": "",
+     "skill": -0.0489,
+     "testLoss": 0.78402,
+     "validationLoss": 0.775089
+    },
+    {
+     "model": "nbeats",
+     "role": "",
+     "skill": -0.0514,
+     "testLoss": 0.785906,
+     "validationLoss": 0.79374
+    },
+    {
+     "model": "tcn",
+     "role": "",
+     "skill": -0.0573,
+     "testLoss": 0.790315,
+     "validationLoss": 0.816306
+    },
+    {
+     "model": "mean_12",
+     "role": "",
+     "skill": -0.0883,
+     "testLoss": 0.81354,
+     "validationLoss": 0.877669
+    },
+    {
+     "model": "nhits",
+     "role": "",
+     "skill": -0.0891,
+     "testLoss": 0.814108,
+     "validationLoss": 0.820837
+    },
+    {
+     "model": "persistence",
+     "role": "",
+     "skill": -1.1715,
+     "testLoss": 1.623191,
+     "validationLoss": 1.269701
+    }
+   ],
+   "name": "n3_return",
+   "title": "Excess return, 15 portfolios"
+  },
+  {
+   "basicRule": "base_rate",
+   "evidence": "exploratory: these test periods had been seen",
+   "models": [
+    {
+     "model": "patchtst",
+     "role": "",
+     "skill": 0.3834,
+     "testLoss": 0.046307,
+     "validationLoss": 0.03851
+    },
+    {
+     "model": "random_forest",
+     "role": "C",
+     "skill": 0.1692,
+     "testLoss": 0.062389,
+     "validationLoss": 0.026492
+    },
+    {
+     "model": "xgboost",
+     "role": "",
+     "skill": 0.0945,
+     "testLoss": 0.068006,
+     "validationLoss": 0.042827
+    },
+    {
+     "model": "ssm_selective",
+     "role": "",
+     "skill": 0.0771,
+     "testLoss": 0.069306,
+     "validationLoss": 0.025633
+    },
+    {
+     "model": "extra_trees",
+     "role": "",
+     "skill": 0.0721,
+     "testLoss": 0.069686,
+     "validationLoss": 0.045755
+    },
+    {
+     "model": "lightgbm",
+     "role": "",
+     "skill": 0.0584,
+     "testLoss": 0.070715,
+     "validationLoss": 0.030452
+    },
+    {
+     "model": "xgboost_pc4",
+     "role": "",
+     "skill": 0.0544,
+     "testLoss": 0.071017,
+     "validationLoss": 0.057328
+    },
+    {
+     "model": "tft",
+     "role": "D",
+     "skill": 0.0493,
+     "testLoss": 0.071397,
+     "validationLoss": 0.044174
+    },
+    {
+     "model": "catboost",
+     "role": "",
+     "skill": 0.0321,
+     "testLoss": 0.072692,
+     "validationLoss": 0.049275
+    },
+    {
+     "model": "svr",
+     "role": "",
+     "skill": 0.0226,
+     "testLoss": 0.073405,
+     "validationLoss": 0.044645
+    },
+    {
+     "model": "dilated_cnn",
+     "role": "",
+     "skill": 0.0178,
+     "testLoss": 0.073765,
+     "validationLoss": 0.054113
+    },
+    {
+     "model": "hybrid_lstm",
+     "role": "",
+     "skill": 0.0153,
+     "testLoss": 0.073949,
+     "validationLoss": 0.034324
+    },
+    {
+     "model": "gru",
+     "role": "",
+     "skill": 0.0091,
+     "testLoss": 0.074414,
+     "validationLoss": 0.017554
+    },
+    {
+     "model": "base_rate",
+     "role": "",
+     "skill": 0.0,
+     "testLoss": 0.075099,
+     "validationLoss": 0.060514
+    },
+    {
+     "model": "hybrid_gru",
+     "role": "",
+     "skill": -0.0022,
+     "testLoss": 0.075267,
+     "validationLoss": 0.027615
+    },
+    {
+     "model": "hybrid_tcn",
+     "role": "",
+     "skill": -0.0025,
+     "testLoss": 0.07529,
+     "validationLoss": 0.04197
+    },
+    {
+     "model": "quantum_kernel",
+     "role": "",
+     "skill": -0.0076,
+     "testLoss": 0.075671,
+     "validationLoss": 0.055417
+    },
+    {
+     "model": "hybrid_transformer",
+     "role": "H",
+     "skill": -0.008,
+     "testLoss": 0.075702,
+     "validationLoss": 0.025299
+    },
+    {
+     "model": "cnn_gru",
+     "role": "",
+     "skill": -0.0105,
+     "testLoss": 0.075886,
+     "validationLoss": 0.058938
+    },
+    {
+     "model": "gradient_boosting",
+     "role": "",
+     "skill": -0.0108,
+     "testLoss": 0.075911,
+     "validationLoss": 0.038573
+    },
+    {
+     "model": "hybrid_mlp",
+     "role": "",
+     "skill": -0.0132,
+     "testLoss": 0.076092,
+     "validationLoss": 0.024993
+    },
+    {
+     "model": "cnn_lstm",
+     "role": "",
+     "skill": -0.0206,
+     "testLoss": 0.076645,
+     "validationLoss": 0.052095
+    },
+    {
+     "model": "cnn",
+     "role": "",
+     "skill": -0.0238,
+     "testLoss": 0.07689,
+     "validationLoss": 0.047277
+    },
+    {
+     "model": "stacked_lstm",
+     "role": "",
+     "skill": -0.0283,
+     "testLoss": 0.077225,
+     "validationLoss": 0.015271
+    },
+    {
+     "model": "stacked_gru",
+     "role": "",
+     "skill": -0.0288,
+     "testLoss": 0.077258,
+     "validationLoss": 0.020714
+    },
+    {
+     "model": "hybrid_cnn",
+     "role": "",
+     "skill": -0.0298,
+     "testLoss": 0.07734,
+     "validationLoss": 0.026349
+    },
+    {
+     "model": "lstm",
+     "role": "",
+     "skill": -0.0309,
+     "testLoss": 0.077417,
+     "validationLoss": 0.02024
+    },
+    {
+     "model": "bigru",
+     "role": "",
+     "skill": -0.0329,
+     "testLoss": 0.077573,
+     "validationLoss": 0.015958
+    },
+    {
+     "model": "tcn",
+     "role": "",
+     "skill": -0.0354,
+     "testLoss": 0.077761,
+     "validationLoss": 0.056644
+    },
+    {
+     "model": "vqc",
+     "role": "",
+     "skill": -0.06,
+     "testLoss": 0.079601,
+     "validationLoss": 0.04441
+    },
+    {
+     "model": "kernel_ridge",
+     "role": "",
+     "skill": -0.0642,
+     "testLoss": 0.079918,
+     "validationLoss": 0.033033
+    },
+    {
+     "model": "s4d",
+     "role": "",
+     "skill": -0.0895,
+     "testLoss": 0.08182,
+     "validationLoss": 0.027376
+    },
+    {
+     "model": "transformer",
+     "role": "",
+     "skill": -0.1317,
+     "testLoss": 0.084989,
+     "validationLoss": 0.019484
+    },
+    {
+     "model": "deep_mlp",
+     "role": "",
+     "skill": -0.1684,
+     "testLoss": 0.087748,
+     "validationLoss": 0.014972
+    },
+    {
+     "model": "mlp_pc4",
+     "role": "",
+     "skill": -0.2296,
+     "testLoss": 0.092338,
+     "validationLoss": 0.042359
+    },
+    {
+     "model": "res_mlp",
+     "role": "",
+     "skill": -0.234,
+     "testLoss": 0.092674,
+     "validationLoss": 0.026578
+    },
+    {
+     "model": "rnn",
+     "role": "",
+     "skill": -0.2978,
+     "testLoss": 0.097465,
+     "validationLoss": 0.038864
+    },
+    {
+     "model": "mlp",
+     "role": "",
+     "skill": -0.5044,
+     "testLoss": 0.112976,
+     "validationLoss": 0.02384
+    },
+    {
+     "model": "lasso",
+     "role": "",
+     "skill": -0.5502,
+     "testLoss": 0.116418,
+     "validationLoss": 0.054487
+    },
+    {
+     "model": "ridge_pc4",
+     "role": "",
+     "skill": -0.658,
+     "testLoss": 0.124515,
+     "validationLoss": 0.050633
+    },
+    {
+     "model": "elastic_net",
+     "role": "",
+     "skill": -0.9169,
+     "testLoss": 0.143961,
+     "validationLoss": 0.051528
+    },
+    {
+     "model": "ridge",
+     "role": "",
+     "skill": -0.9635,
+     "testLoss": 0.147455,
+     "validationLoss": 0.051155
+    },
+    {
+     "model": "logit",
+     "role": "",
+     "skill": -0.967,
+     "testLoss": 0.147721,
+     "validationLoss": 0.101508
+    },
+    {
+     "model": "probit",
+     "role": "",
+     "skill": -0.9694,
+     "testLoss": 0.147898,
+     "validationLoss": 0.099925
+    }
+   ],
+   "name": "e_recession",
+   "title": "US recession"
+  },
+  {
+   "basicRule": "mean_12",
+   "evidence": "exploratory: these test periods had been seen",
+   "models": [
+    {
+     "model": "sarima",
+     "role": "",
+     "skill": 0.2187,
+     "testLoss": 0.708959,
+     "validationLoss": 0.270144
+    },
+    {
+     "model": "lasso",
+     "role": "",
+     "skill": 0.2005,
+     "testLoss": 0.725502,
+     "validationLoss": 0.282311
+    },
+    {
+     "model": "elastic_net",
+     "role": "",
+     "skill": 0.1905,
+     "testLoss": 0.73451,
+     "validationLoss": 0.282653
+    },
+    {
+     "model": "arima",
+     "role": "",
+     "skill": 0.1792,
+     "testLoss": 0.744778,
+     "validationLoss": 0.276737
+    },
+    {
+     "model": "ar",
+     "role": "",
+     "skill": 0.1762,
+     "testLoss": 0.747532,
+     "validationLoss": 0.287727
+    },
+    {
+     "model": "hybrid_tcn",
+     "role": "",
+     "skill": 0.1737,
+     "testLoss": 0.74984,
+     "validationLoss": 0.258873
+    },
+    {
+     "model": "s4d",
+     "role": "",
+     "skill": 0.165,
+     "testLoss": 0.757696,
+     "validationLoss": 0.26765
+    },
+    {
+     "model": "hybrid_cnn",
+     "role": "H",
+     "skill": 0.1607,
+     "testLoss": 0.761609,
+     "validationLoss": 0.251534
+    },
+    {
+     "model": "hybrid_mlp",
+     "role": "",
+     "skill": 0.1511,
+     "testLoss": 0.770274,
+     "validationLoss": 0.27521
+    },
+    {
+     "model": "lightgbm",
+     "role": "",
+     "skill": 0.1506,
+     "testLoss": 0.770757,
+     "validationLoss": 0.264215
+    },
+    {
+     "model": "mlp",
+     "role": "",
+     "skill": 0.1498,
+     "testLoss": 0.771439,
+     "validationLoss": 0.269525
+    },
+    {
+     "model": "catboost",
+     "role": "",
+     "skill": 0.1474,
+     "testLoss": 0.773675,
+     "validationLoss": 0.268244
+    },
+    {
+     "model": "tcn",
+     "role": "",
+     "skill": 0.1462,
+     "testLoss": 0.774729,
+     "validationLoss": 0.268521
+    },
+    {
+     "model": "hybrid_transformer",
+     "role": "",
+     "skill": 0.1452,
+     "testLoss": 0.775635,
+     "validationLoss": 0.264102
+    },
+    {
+     "model": "hybrid_gru",
+     "role": "",
+     "skill": 0.144,
+     "testLoss": 0.776744,
+     "validationLoss": 0.276318
+    },
+    {
+     "model": "gradient_boosting",
+     "role": "",
+     "skill": 0.1433,
+     "testLoss": 0.777392,
+     "validationLoss": 0.27663
+    },
+    {
+     "model": "transformer",
+     "role": "",
+     "skill": 0.1415,
+     "testLoss": 0.779018,
+     "validationLoss": 0.268914
+    },
+    {
+     "model": "svr",
+     "role": "",
+     "skill": 0.1395,
+     "testLoss": 0.780833,
+     "validationLoss": 0.269123
+    },
+    {
+     "model": "cnn_gru",
+     "role": "",
+     "skill": 0.1369,
+     "testLoss": 0.78322,
+     "validationLoss": 0.272813
+    },
+    {
+     "model": "ridge",
+     "role": "",
+     "skill": 0.1345,
+     "testLoss": 0.785366,
+     "validationLoss": 0.270676
+    },
+    {
+     "model": "cnn_lstm",
+     "role": "",
+     "skill": 0.132,
+     "testLoss": 0.78764,
+     "validationLoss": 0.277194
+    },
+    {
+     "model": "ridge_pc4",
+     "role": "",
+     "skill": 0.1276,
+     "testLoss": 0.791659,
+     "validationLoss": 0.298843
+    },
+    {
+     "model": "cnn",
+     "role": "",
+     "skill": 0.1268,
+     "testLoss": 0.792382,
+     "validationLoss": 0.266845
+    },
+    {
+     "model": "kernel_ridge",
+     "role": "",
+     "skill": 0.1259,
+     "testLoss": 0.793167,
+     "validationLoss": 0.270366
+    },
+    {
+     "model": "xgboost",
+     "role": "",
+     "skill": 0.1258,
+     "testLoss": 0.79326,
+     "validationLoss": 0.261219
+    },
+    {
+     "model": "extra_trees",
+     "role": "",
+     "skill": 0.1178,
+     "testLoss": 0.800518,
+     "validationLoss": 0.265897
+    },
+    {
+     "model": "mlp_pc4",
+     "role": "",
+     "skill": 0.1173,
+     "testLoss": 0.801,
+     "validationLoss": 0.272657
+    },
+    {
+     "model": "xgboost_pc4",
+     "role": "",
+     "skill": 0.1145,
+     "testLoss": 0.803488,
+     "validationLoss": 0.268487
+    },
+    {
+     "model": "bigru",
+     "role": "",
+     "skill": 0.1063,
+     "testLoss": 0.810913,
+     "validationLoss": 0.264198
+    },
+    {
+     "model": "gru",
+     "role": "",
+     "skill": 0.1026,
+     "testLoss": 0.814289,
+     "validationLoss": 0.278649
+    },
+    {
+     "model": "dilated_cnn",
+     "role": "",
+     "skill": 0.1007,
+     "testLoss": 0.816072,
+     "validationLoss": 0.25521
+    },
+    {
+     "model": "tft",
+     "role": "D",
+     "skill": 0.0981,
+     "testLoss": 0.818362,
+     "validationLoss": 0.255259
+    },
+    {
+     "model": "patchtst",
+     "role": "",
+     "skill": 0.094,
+     "testLoss": 0.82208,
+     "validationLoss": 0.259878
+    },
+    {
+     "model": "ets",
+     "role": "",
+     "skill": 0.0928,
+     "testLoss": 0.823186,
+     "validationLoss": 0.287188
+    },
+    {
+     "model": "nhits",
+     "role": "",
+     "skill": 0.0848,
+     "testLoss": 0.830482,
+     "validationLoss": 0.259919
+    },
+    {
+     "model": "random_forest",
+     "role": "C",
+     "skill": 0.083,
+     "testLoss": 0.832128,
+     "validationLoss": 0.259276
+    },
+    {
+     "model": "rnn",
+     "role": "",
+     "skill": 0.0539,
+     "testLoss": 0.858498,
+     "validationLoss": 0.287107
+    },
+    {
+     "model": "nbeats",
+     "role": "",
+     "skill": 0.049,
+     "testLoss": 0.862921,
+     "validationLoss": 0.254253
+    },
+    {
+     "model": "lstm",
+     "role": "",
+     "skill": 0.0481,
+     "testLoss": 0.86376,
+     "validationLoss": 0.26499
+    },
+    {
+     "model": "hybrid_lstm",
+     "role": "",
+     "skill": 0.047,
+     "testLoss": 0.864783,
+     "validationLoss": 0.317428
+    },
+    {
+     "model": "res_mlp",
+     "role": "",
+     "skill": 0.0462,
+     "testLoss": 0.865515,
+     "validationLoss": 0.256806
+    },
+    {
+     "model": "deepar",
+     "role": "",
+     "skill": 0.0387,
+     "testLoss": 0.872285,
+     "validationLoss": 0.264514
+    },
+    {
+     "model": "persistence",
+     "role": "",
+     "skill": 0.0249,
+     "testLoss": 0.884795,
+     "validationLoss": 0.426716
+    },
+    {
+     "model": "stacked_lstm",
+     "role": "",
+     "skill": 0.0245,
+     "testLoss": 0.885154,
+     "validationLoss": 0.257712
+    },
+    {
+     "model": "deep_mlp",
+     "role": "",
+     "skill": 0.0154,
+     "testLoss": 0.893416,
+     "validationLoss": 0.365068
+    },
+    {
+     "model": "ssm_selective",
+     "role": "",
+     "skill": 0.0046,
+     "testLoss": 0.903219,
+     "validationLoss": 0.264356
+    },
+    {
+     "model": "mean_12",
+     "role": "",
+     "skill": 0.0,
+     "testLoss": 0.907413,
+     "validationLoss": 0.270154
+    },
+    {
+     "model": "stacked_gru",
+     "role": "",
+     "skill": -0.0081,
+     "testLoss": 0.914781,
+     "validationLoss": 0.267335
+    },
+    {
+     "model": "expanding_mean",
+     "role": "",
+     "skill": -0.0879,
+     "testLoss": 0.987214,
+     "validationLoss": 0.382036
+    },
+    {
+     "model": "vqc",
+     "role": "",
+     "skill": -0.2107,
+     "testLoss": 1.098623,
+     "validationLoss": 0.481701
+    },
+    {
+     "model": "quantum_kernel",
+     "role": "",
+     "skill": -0.3199,
+     "testLoss": 1.197653,
+     "validationLoss": 0.280453
+    },
+    {
+     "model": "seasonal_naive",
+     "role": "",
+     "skill": -1.059,
+     "testLoss": 1.868321,
+     "validationLoss": 0.570311
+    }
+   ],
+   "name": "e_inflation",
+   "title": "US inflation"
+  },
+  {
+   "basicRule": "mean_12",
+   "evidence": "exploratory: these test periods had been seen",
+   "models": [
+    {
+     "model": "egarch",
+     "role": "",
+     "skill": 0.3596,
+     "testLoss": 0.384148,
+     "validationLoss": 0.273764
+    },
+    {
+     "model": "gjr_garch",
+     "role": "",
+     "skill": 0.3573,
+     "testLoss": 0.385509,
+     "validationLoss": 0.305134
+    },
+    {
+     "model": "deepar",
+     "role": "",
+     "skill": 0.3547,
+     "testLoss": 0.387078,
+     "validationLoss": 0.239945
+    },
+    {
+     "model": "lstm",
+     "role": "",
+     "skill": 0.3543,
+     "testLoss": 0.387353,
+     "validationLoss": 0.241377
+    },
+    {
+     "model": "stacked_lstm",
+     "role": "",
+     "skill": 0.3509,
+     "testLoss": 0.3894,
+     "validationLoss": 0.243341
+    },
+    {
+     "model": "var",
+     "role": "",
+     "skill": 0.3426,
+     "testLoss": 0.394359,
+     "validationLoss": 0.257212
+    },
+    {
+     "model": "transformer",
+     "role": "",
+     "skill": 0.3422,
+     "testLoss": 0.394591,
+     "validationLoss": 0.252914
+    },
+    {
+     "model": "garch",
+     "role": "",
+     "skill": 0.3415,
+     "testLoss": 0.395003,
+     "validationLoss": 0.28968
+    },
+    {
+     "model": "catboost",
+     "role": "C",
+     "skill": 0.341,
+     "testLoss": 0.395295,
+     "validationLoss": 0.249629
+    },
+    {
+     "model": "quantum_kernel",
+     "role": "",
+     "skill": 0.3397,
+     "testLoss": 0.396098,
+     "validationLoss": 0.252034
+    },
+    {
+     "model": "tft",
+     "role": "",
+     "skill": 0.3389,
+     "testLoss": 0.396572,
+     "validationLoss": 0.246619
+    },
+    {
+     "model": "gru",
+     "role": "",
+     "skill": 0.3382,
+     "testLoss": 0.396986,
+     "validationLoss": 0.246468
+    },
+    {
+     "model": "elastic_net",
+     "role": "",
+     "skill": 0.3379,
+     "testLoss": 0.3972,
+     "validationLoss": 0.252813
+    },
+    {
+     "model": "arimax",
+     "role": "",
+     "skill": 0.3369,
+     "testLoss": 0.397782,
+     "validationLoss": 0.251885
+    },
+    {
+     "model": "mlp_pc4",
+     "role": "",
+     "skill": 0.3366,
+     "testLoss": 0.39796,
+     "validationLoss": 0.244955
+    },
+    {
+     "model": "ridge",
+     "role": "",
+     "skill": 0.3354,
+     "testLoss": 0.398653,
+     "validationLoss": 0.250794
+    },
+    {
+     "model": "cnn_lstm",
+     "role": "",
+     "skill": 0.3348,
+     "testLoss": 0.399029,
+     "validationLoss": 0.243095
+    },
+    {
+     "model": "tcn",
+     "role": "",
+     "skill": 0.3346,
+     "testLoss": 0.399129,
+     "validationLoss": 0.246349
+    },
+    {
+     "model": "lightgbm",
+     "role": "",
+     "skill": 0.3342,
+     "testLoss": 0.399424,
+     "validationLoss": 0.252557
+    },
+    {
+     "model": "lasso",
+     "role": "",
+     "skill": 0.3336,
+     "testLoss": 0.399764,
+     "validationLoss": 0.253716
+    },
+    {
+     "model": "kernel_ridge",
+     "role": "",
+     "skill": 0.3335,
+     "testLoss": 0.399812,
+     "validationLoss": 0.250666
+    },
+    {
+     "model": "cnn",
+     "role": "",
+     "skill": 0.331,
+     "testLoss": 0.40129,
+     "validationLoss": 0.243857
+    },
+    {
+     "model": "hybrid_lstm",
+     "role": "",
+     "skill": 0.3273,
+     "testLoss": 0.403525,
+     "validationLoss": 0.243038
+    },
+    {
+     "model": "res_mlp",
+     "role": "",
+     "skill": 0.3271,
+     "testLoss": 0.403649,
+     "validationLoss": 0.249202
+    },
+    {
+     "model": "rnn",
+     "role": "",
+     "skill": 0.3265,
+     "testLoss": 0.404008,
+     "validationLoss": 0.249529
+    },
+    {
+     "model": "deep_mlp",
+     "role": "",
+     "skill": 0.3261,
+     "testLoss": 0.404235,
+     "validationLoss": 0.24983
+    },
+    {
+     "model": "bigru",
+     "role": "D",
+     "skill": 0.3253,
+     "testLoss": 0.404712,
+     "validationLoss": 0.238584
+    },
+    {
+     "model": "mlp",
+     "role": "",
+     "skill": 0.3226,
+     "testLoss": 0.406379,
+     "validationLoss": 0.244184
+    },
+    {
+     "model": "nbeats",
+     "role": "",
+     "skill": 0.3194,
+     "testLoss": 0.408269,
+     "validationLoss": 0.249229
+    },
+    {
+     "model": "nhits",
+     "role": "",
+     "skill": 0.3178,
+     "testLoss": 0.40921,
+     "validationLoss": 0.250892
+    },
+    {
+     "model": "cnn_gru",
+     "role": "",
+     "skill": 0.3167,
+     "testLoss": 0.409893,
+     "validationLoss": 0.240573
+    },
+    {
+     "model": "ridge_pc4",
+     "role": "",
+     "skill": 0.3157,
+     "testLoss": 0.410473,
+     "validationLoss": 0.251926
+    },
+    {
+     "model": "random_forest",
+     "role": "",
+     "skill": 0.3156,
+     "testLoss": 0.410564,
+     "validationLoss": 0.257965
+    },
+    {
+     "model": "hybrid_tcn",
+     "role": "H",
+     "skill": 0.3153,
+     "testLoss": 0.410739,
+     "validationLoss": 0.23787
+    },
+    {
+     "model": "ssm_selective",
+     "role": "",
+     "skill": 0.3134,
+     "testLoss": 0.411845,
+     "validationLoss": 0.261834
+    },
+    {
+     "model": "gradient_boosting",
+     "role": "",
+     "skill": 0.3109,
+     "testLoss": 0.413344,
+     "validationLoss": 0.256532
+    },
+    {
+     "model": "dilated_cnn",
+     "role": "",
+     "skill": 0.3109,
+     "testLoss": 0.413349,
+     "validationLoss": 0.246986
+    },
+    {
+     "model": "extra_trees",
+     "role": "",
+     "skill": 0.3075,
+     "testLoss": 0.415427,
+     "validationLoss": 0.258972
+    },
+    {
+     "model": "s4d",
+     "role": "",
+     "skill": 0.3051,
+     "testLoss": 0.416827,
+     "validationLoss": 0.245158
+    },
+    {
+     "model": "stacked_gru",
+     "role": "",
+     "skill": 0.3033,
+     "testLoss": 0.417947,
+     "validationLoss": 0.245488
+    },
+    {
+     "model": "patchtst",
+     "role": "",
+     "skill": 0.3016,
+     "testLoss": 0.41893,
+     "validationLoss": 0.249804
+    },
+    {
+     "model": "hybrid_gru",
+     "role": "",
+     "skill": 0.2992,
+     "testLoss": 0.42036,
+     "validationLoss": 0.255138
+    },
+    {
+     "model": "xgboost",
+     "role": "",
+     "skill": 0.2984,
+     "testLoss": 0.420867,
+     "validationLoss": 0.262716
+    },
+    {
+     "model": "ar",
+     "role": "",
+     "skill": 0.2971,
+     "testLoss": 0.421661,
+     "validationLoss": 0.259613
+    },
+    {
+     "model": "hybrid_transformer",
+     "role": "",
+     "skill": 0.2922,
+     "testLoss": 0.424585,
+     "validationLoss": 0.267869
+    },
+    {
+     "model": "arima",
+     "role": "",
+     "skill": 0.2887,
+     "testLoss": 0.426704,
+     "validationLoss": 0.257112
+    },
+    {
+     "model": "xgboost_pc4",
+     "role": "",
+     "skill": 0.2843,
+     "testLoss": 0.429349,
+     "validationLoss": 0.252083
+    },
+    {
+     "model": "hybrid_mlp",
+     "role": "",
+     "skill": 0.2788,
+     "testLoss": 0.432606,
+     "validationLoss": 0.254979
+    },
+    {
+     "model": "har_rv",
+     "role": "",
+     "skill": 0.2729,
+     "testLoss": 0.436153,
+     "validationLoss": 0.297121
+    },
+    {
+     "model": "svr",
+     "role": "",
+     "skill": 0.2576,
+     "testLoss": 0.445352,
+     "validationLoss": 0.253225
+    },
+    {
+     "model": "ets",
+     "role": "",
+     "skill": 0.2499,
+     "testLoss": 0.449949,
+     "validationLoss": 0.264063
+    },
+    {
+     "model": "hybrid_cnn",
+     "role": "",
+     "skill": 0.2194,
+     "testLoss": 0.468275,
+     "validationLoss": 0.267308
+    },
+    {
+     "model": "vqc",
+     "role": "",
+     "skill": 0.2081,
+     "testLoss": 0.475066,
+     "validationLoss": 0.274786
+    },
+    {
+     "model": "persistence",
+     "role": "",
+     "skill": 0.1433,
+     "testLoss": 0.513888,
+     "validationLoss": 0.350802
+    },
+    {
+     "model": "mean_12",
+     "role": "",
+     "skill": 0.0,
+     "testLoss": 0.599871,
+     "validationLoss": 0.312642
+    },
+    {
+     "model": "expanding_mean",
+     "role": "",
+     "skill": -0.3293,
+     "testLoss": 0.79739,
+     "validationLoss": 0.41972
+    }
+   ],
+   "name": "e_volatility",
+   "title": "S&P 500 volatility"
+  },
+  {
+   "basicRule": "expanding_mean",
+   "evidence": "exploratory: these test periods had been seen",
+   "models": [
+    {
+     "model": "ridge",
+     "role": "",
+     "skill": 0.003,
+     "testLoss": 0.572152,
+     "validationLoss": 0.556741
+    },
+    {
+     "model": "stacked_gru",
+     "role": "",
+     "skill": 0.0024,
+     "testLoss": 0.572475,
+     "validationLoss": 0.554991
+    },
+    {
+     "model": "extra_trees",
+     "role": "",
+     "skill": 0.0022,
+     "testLoss": 0.572601,
+     "validationLoss": 0.555719
+    },
+    {
+     "model": "ridge_pc4",
+     "role": "",
+     "skill": 0.0021,
+     "testLoss": 0.572674,
+     "validationLoss": 0.552245
+    },
+    {
+     "model": "kernel_ridge",
+     "role": "",
+     "skill": 0.0017,
+     "testLoss": 0.572925,
+     "validationLoss": 0.554611
+    },
+    {
+     "model": "cnn_gru",
+     "role": "",
+     "skill": 0.0012,
+     "testLoss": 0.573164,
+     "validationLoss": 0.571372
+    },
+    {
+     "model": "elastic_net",
+     "role": "",
+     "skill": 0.0012,
+     "testLoss": 0.573211,
+     "validationLoss": 0.554919
+    },
+    {
+     "model": "lasso",
+     "role": "",
+     "skill": 0.0012,
+     "testLoss": 0.573211,
+     "validationLoss": 0.554919
+    },
+    {
+     "model": "gradient_boosting",
+     "role": "",
+     "skill": 0.0011,
+     "testLoss": 0.573265,
+     "validationLoss": 0.552343
+    },
+    {
+     "model": "ets",
+     "role": "",
+     "skill": 0.001,
+     "testLoss": 0.573279,
+     "validationLoss": 0.554791
+    },
+    {
+     "model": "svr",
+     "role": "",
+     "skill": 0.0008,
+     "testLoss": 0.573416,
+     "validationLoss": 0.552165
+    },
+    {
+     "model": "s4d",
+     "role": "",
+     "skill": 0.0004,
+     "testLoss": 0.573641,
+     "validationLoss": 0.560685
+    },
+    {
+     "model": "expanding_mean",
+     "role": "",
+     "skill": 0.0,
+     "testLoss": 0.573875,
+     "validationLoss": 0.555094
+    },
+    {
+     "model": "deepar",
+     "role": "",
+     "skill": -0.0008,
+     "testLoss": 0.574347,
+     "validationLoss": 0.554174
+    },
+    {
+     "model": "lstm",
+     "role": "",
+     "skill": -0.001,
+     "testLoss": 0.574465,
+     "validationLoss": 0.55922
+    },
+    {
+     "model": "gru",
+     "role": "",
+     "skill": -0.0011,
+     "testLoss": 0.574487,
+     "validationLoss": 0.557759
+    },
+    {
+     "model": "cnn_lstm",
+     "role": "",
+     "skill": -0.0013,
+     "testLoss": 0.574616,
+     "validationLoss": 0.552414
+    },
+    {
+     "model": "catboost",
+     "role": "",
+     "skill": -0.0017,
+     "testLoss": 0.574877,
+     "validationLoss": 0.547813
+    },
+    {
+     "model": "dilated_cnn",
+     "role": "",
+     "skill": -0.0019,
+     "testLoss": 0.574972,
+     "validationLoss": 0.553347
+    },
+    {
+     "model": "bigru",
+     "role": "",
+     "skill": -0.0025,
+     "testLoss": 0.57531,
+     "validationLoss": 0.570907
+    },
+    {
+     "model": "cnn",
+     "role": "",
+     "skill": -0.0033,
+     "testLoss": 0.575756,
+     "validationLoss": 0.557545
+    },
+    {
+     "model": "xgboost_pc4",
+     "role": "",
+     "skill": -0.0045,
+     "testLoss": 0.576437,
+     "validationLoss": 0.553245
+    },
+    {
+     "model": "hybrid_gru",
+     "role": "",
+     "skill": -0.0063,
+     "testLoss": 0.5775,
+     "validationLoss": 0.558472
+    },
+    {
+     "model": "stacked_lstm",
+     "role": "",
+     "skill": -0.0069,
+     "testLoss": 0.577853,
+     "validationLoss": 0.551914
+    },
+    {
+     "model": "arima",
+     "role": "",
+     "skill": -0.0074,
+     "testLoss": 0.578096,
+     "validationLoss": 0.553305
+    },
+    {
+     "model": "lightgbm",
+     "role": "C",
+     "skill": -0.0089,
+     "testLoss": 0.578998,
+     "validationLoss": 0.546308
+    },
+    {
+     "model": "hybrid_lstm",
+     "role": "",
+     "skill": -0.009,
+     "testLoss": 0.579051,
+     "validationLoss": 0.555915
+    },
+    {
+     "model": "random_forest",
+     "role": "",
+     "skill": -0.0093,
+     "testLoss": 0.579218,
+     "validationLoss": 0.550219
+    },
+    {
+     "model": "quantum_kernel",
+     "role": "",
+     "skill": -0.0101,
+     "testLoss": 0.579668,
+     "validationLoss": 0.54838
+    },
+    {
+     "model": "rnn",
+     "role": "",
+     "skill": -0.0125,
+     "testLoss": 0.58105,
+     "validationLoss": 0.573203
+    },
+    {
+     "model": "hybrid_transformer",
+     "role": "",
+     "skill": -0.0129,
+     "testLoss": 0.58126,
+     "validationLoss": 0.556343
+    },
+    {
+     "model": "hybrid_tcn",
+     "role": "",
+     "skill": -0.0153,
+     "testLoss": 0.582633,
+     "validationLoss": 0.553101
+    },
+    {
+     "model": "tcn",
+     "role": "",
+     "skill": -0.0154,
+     "testLoss": 0.582711,
+     "validationLoss": 0.581369
+    },
+    {
+     "model": "hybrid_cnn",
+     "role": "H",
+     "skill": -0.0166,
+     "testLoss": 0.583416,
+     "validationLoss": 0.558778
+    },
+    {
+     "model": "tft",
+     "role": "",
+     "skill": -0.0188,
+     "testLoss": 0.58469,
+     "validationLoss": 0.559747
+    },
+    {
+     "model": "zero",
+     "role": "",
+     "skill": -0.019,
+     "testLoss": 0.584782,
+     "validationLoss": 0.574784
+    },
+    {
+     "model": "transformer",
+     "role": "",
+     "skill": -0.0212,
+     "testLoss": 0.586056,
+     "validationLoss": 0.563455
+    },
+    {
+     "model": "xgboost",
+     "role": "",
+     "skill": -0.0215,
+     "testLoss": 0.586199,
+     "validationLoss": 0.546761
+    },
+    {
+     "model": "vqc",
+     "role": "",
+     "skill": -0.0283,
+     "testLoss": 0.590118,
+     "validationLoss": 0.557112
+    },
+    {
+     "model": "mlp_pc4",
+     "role": "",
+     "skill": -0.0306,
+     "testLoss": 0.591429,
+     "validationLoss": 0.545557
+    },
+    {
+     "model": "ssm_selective",
+     "role": "",
+     "skill": -0.0401,
+     "testLoss": 0.596862,
+     "validationLoss": 0.563609
+    },
+    {
+     "model": "ar",
+     "role": "",
+     "skill": -0.0418,
+     "testLoss": 0.597887,
+     "validationLoss": 0.555353
+    },
+    {
+     "model": "mlp",
+     "role": "",
+     "skill": -0.0518,
+     "testLoss": 0.603623,
+     "validationLoss": 0.584992
+    },
+    {
+     "model": "arimax",
+     "role": "",
+     "skill": -0.0573,
+     "testLoss": 0.606754,
+     "validationLoss": 0.593947
+    },
+    {
+     "model": "var",
+     "role": "",
+     "skill": -0.058,
+     "testLoss": 0.607179,
+     "validationLoss": 0.593612
+    },
+    {
+     "model": "hybrid_mlp",
+     "role": "",
+     "skill": -0.062,
+     "testLoss": 0.609453,
+     "validationLoss": 0.558159
+    },
+    {
+     "model": "mean_12",
+     "role": "",
+     "skill": -0.0659,
+     "testLoss": 0.611718,
+     "validationLoss": 0.609161
+    },
+    {
+     "model": "nbeats",
+     "role": "",
+     "skill": -0.0966,
+     "testLoss": 0.629294,
+     "validationLoss": 0.566242
+    },
+    {
+     "model": "patchtst",
+     "role": "",
+     "skill": -0.1041,
+     "testLoss": 0.633593,
+     "validationLoss": 0.55535
+    },
+    {
+     "model": "deep_mlp",
+     "role": "D",
+     "skill": -0.1144,
+     "testLoss": 0.639544,
+     "validationLoss": 0.556245
+    },
+    {
+     "model": "res_mlp",
+     "role": "",
+     "skill": -0.1418,
+     "testLoss": 0.655254,
+     "validationLoss": 0.583372
+    },
+    {
+     "model": "nhits",
+     "role": "",
+     "skill": -0.1419,
+     "testLoss": 0.655335,
+     "validationLoss": 0.563567
+    },
+    {
+     "model": "persistence",
+     "role": "",
+     "skill": -0.9416,
+     "testLoss": 1.114252,
+     "validationLoss": 1.049813
+    }
+   ],
+   "name": "e_market_return",
+   "title": "US market return"
+  }
+ ]
+}
