@@ -1,0 +1,121 @@
+{
+ "candidates": [
+  {
+   "config": {
+    "order": [
+     0,
+     0,
+     0
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.6055902631534544
+  },
+  {
+   "config": {
+    "order": [
+     0,
+     0,
+     1
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.5939332140286314
+  },
+  {
+   "config": {
+    "order": [
+     1,
+     0,
+     0
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.5940973906562594
+  },
+  {
+   "config": {
+    "order": [
+     1,
+     0,
+     1
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.5939901015503223
+  },
+  {
+   "config": {
+    "order": [
+     2,
+     0,
+     0
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.5939404339934651
+  },
+  {
+   "config": {
+    "order": [
+     2,
+     0,
+     1
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.6008546148887515
+  },
+  {
+   "config": {
+    "order": [
+     3,
+     0,
+     0
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.6014898850409337
+  },
+  {
+   "config": {
+    "order": [
+     3,
+     0,
+     1
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.6037033939850166
+  }
+ ],
+ "data": {
+  "panels_manifest": "b7bbcfdf4d5a6e51e6afa66a986e76e80c4fb95eb1472becd4275ed5a04ad0da"
+ },
+ "family": "econometric",
+ "model": "arimax",
+ "problem": "e_market_return",
+ "replayed_trials": 0,
+ "seconds": 2.05,
+ "series_settings": [
+  {
+   "order": [
+    0,
+    0,
+    1
+   ]
+  }
+ ],
+ "validation_loss": 0.5939332140286314,
+ "versions": {
+  "arch": "9.0.0",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "optuna": "5.1.0",
+  "scikit-learn": "1.9.1",
+  "statsmodels": "0.15.0",
+  "torch": "2.15.0+cpu",
+  "xgboost-cpu": "3.2.0"
+ }
+}

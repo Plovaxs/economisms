@@ -1,0 +1,371 @@
+{
+ "candidates": [
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 0,
+   "validation_loss": 0.7605658933369162
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 0,
+   "validation_loss": 0.762558073499657
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 1,
+   "validation_loss": 0.7209218793121414
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 1,
+   "validation_loss": 0.7244333413998417
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 2,
+   "validation_loss": 0.5632874098351387
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 2,
+   "validation_loss": 0.5641777112824783
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 3,
+   "validation_loss": 0.378538708120361
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 3,
+   "validation_loss": 0.37966965587076845
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 4,
+   "validation_loss": 0.4353156007767265
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 4,
+   "validation_loss": 0.4359089460588847
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 5,
+   "validation_loss": 0.33599879526896537
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 5,
+   "validation_loss": 0.33695794439798626
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 6,
+   "validation_loss": 0.4325552860687433
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 6,
+   "validation_loss": 0.4352168500765315
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 7,
+   "validation_loss": 0.37483671746277963
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 7,
+   "validation_loss": 0.37510316184153014
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 8,
+   "validation_loss": 0.335926265014822
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 8,
+   "validation_loss": 0.3366766745206032
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 9,
+   "validation_loss": 0.2753639373377503
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 9,
+   "validation_loss": 0.2787235655687575
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 10,
+   "validation_loss": 0.24294000040797972
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 10,
+   "validation_loss": 0.24439325389072453
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 11,
+   "validation_loss": 0.3103813780427128
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 11,
+   "validation_loss": 0.31087174103778853
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 12,
+   "validation_loss": 0.42479852434316295
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 12,
+   "validation_loss": 0.4255652753127664
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 13,
+   "validation_loss": 0.35803581877721474
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 13,
+   "validation_loss": 0.3610665252831451
+  },
+  {
+   "config": {
+    "damped": false,
+    "seasonal": null,
+    "trend": false
+   },
+   "series": 14,
+   "validation_loss": 0.3714355664771405
+  },
+  {
+   "config": {
+    "damped": true,
+    "seasonal": null,
+    "trend": true
+   },
+   "series": 14,
+   "validation_loss": 0.37292713755711243
+  }
+ ],
+ "data": {
+  "panels_manifest": "b7bbcfdf4d5a6e51e6afa66a986e76e80c4fb95eb1472becd4275ed5a04ad0da"
+ },
+ "family": "econometric",
+ "model": "ets",
+ "problem": "n2_volatility",
+ "replayed_trials": 0,
+ "seconds": 3.69,
+ "series_settings": [
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  },
+  {
+   "damped": false,
+   "seasonal": null,
+   "trend": false
+  }
+ ],
+ "validation_loss": 0.421393452038837,
+ "versions": {
+  "arch": "9.0.0",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "optuna": "5.1.0",
+  "scikit-learn": "1.9.1",
+  "statsmodels": "0.15.0",
+  "torch": "2.15.0+cpu",
+  "xgboost-cpu": "3.2.0"
+ }
+}

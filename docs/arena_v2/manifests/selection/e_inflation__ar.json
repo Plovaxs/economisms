@@ -1,0 +1,71 @@
+{
+ "candidates": [
+  {
+   "config": {
+    "p": 1
+   },
+   "series": 0,
+   "validation_loss": 0.3218548231330323
+  },
+  {
+   "config": {
+    "p": 2
+   },
+   "series": 0,
+   "validation_loss": 0.3342472104260611
+  },
+  {
+   "config": {
+    "p": 3
+   },
+   "series": 0,
+   "validation_loss": 0.30798971799679253
+  },
+  {
+   "config": {
+    "p": 4
+   },
+   "series": 0,
+   "validation_loss": 0.3004655583884876
+  },
+  {
+   "config": {
+    "p": 6
+   },
+   "series": 0,
+   "validation_loss": 0.2949295825512525
+  },
+  {
+   "config": {
+    "p": 12
+   },
+   "series": 0,
+   "validation_loss": 0.287726957852178
+  }
+ ],
+ "data": {
+  "panels_manifest": "b7bbcfdf4d5a6e51e6afa66a986e76e80c4fb95eb1472becd4275ed5a04ad0da"
+ },
+ "family": "econometric",
+ "model": "ar",
+ "problem": "e_inflation",
+ "replayed_trials": 0,
+ "seconds": 0.02,
+ "series_settings": [
+  {
+   "p": 12
+  }
+ ],
+ "validation_loss": 0.287726957852178,
+ "versions": {
+  "arch": "9.0.0",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "optuna": "5.1.0",
+  "scikit-learn": "1.9.1",
+  "statsmodels": "0.15.0",
+  "torch": "2.15.0+cpu",
+  "xgboost-cpu": "3.2.0"
+ }
+}

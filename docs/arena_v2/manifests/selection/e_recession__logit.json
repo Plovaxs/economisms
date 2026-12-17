@@ -1,0 +1,32 @@
+{
+ "candidates": [
+  {
+   "config": {},
+   "series": 0,
+   "validation_loss": 0.10150778607333857
+  }
+ ],
+ "data": {
+  "panels_manifest": "b7bbcfdf4d5a6e51e6afa66a986e76e80c4fb95eb1472becd4275ed5a04ad0da"
+ },
+ "family": "econometric",
+ "model": "logit",
+ "problem": "e_recession",
+ "replayed_trials": 0,
+ "seconds": 0.34,
+ "series_settings": [
+  {}
+ ],
+ "validation_loss": 0.10150778607333857,
+ "versions": {
+  "arch": "9.0.0",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "optuna": "5.1.0",
+  "scikit-learn": "1.9.1",
+  "statsmodels": "0.15.0",
+  "torch": "2.15.0+cpu",
+  "xgboost-cpu": "3.2.0"
+ }
+}

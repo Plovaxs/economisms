@@ -1,0 +1,447 @@
+{
+ "candidates": [
+  {
+   "config": {
+    "order": [
+     0,
+     0,
+     1
+    ],
+    "seasonal": [
+     0,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.3146658409566055
+  },
+  {
+   "config": {
+    "order": [
+     0,
+     0,
+     1
+    ],
+    "seasonal": [
+     0,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2824893959433625
+  },
+  {
+   "config": {
+    "order": [
+     0,
+     0,
+     1
+    ],
+    "seasonal": [
+     1,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.28596967952901386
+  },
+  {
+   "config": {
+    "order": [
+     0,
+     0,
+     1
+    ],
+    "seasonal": [
+     1,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2766815488070911
+  },
+  {
+   "config": {
+    "order": [
+     0,
+     1,
+     1
+    ],
+    "seasonal": [
+     0,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.29154699397388595
+  },
+  {
+   "config": {
+    "order": [
+     0,
+     1,
+     1
+    ],
+    "seasonal": [
+     0,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2894225993178863
+  },
+  {
+   "config": {
+    "order": [
+     0,
+     1,
+     1
+    ],
+    "seasonal": [
+     1,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2920111890583575
+  },
+  {
+   "config": {
+    "order": [
+     0,
+     1,
+     1
+    ],
+    "seasonal": [
+     1,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.28220055800490446
+  },
+  {
+   "config": {
+    "order": [
+     1,
+     0,
+     1
+    ],
+    "seasonal": [
+     0,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.29019473523284517
+  },
+  {
+   "config": {
+    "order": [
+     1,
+     0,
+     1
+    ],
+    "seasonal": [
+     0,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2876221154265097
+  },
+  {
+   "config": {
+    "order": [
+     1,
+     0,
+     1
+    ],
+    "seasonal": [
+     1,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2909920891537551
+  },
+  {
+   "config": {
+    "order": [
+     1,
+     0,
+     1
+    ],
+    "seasonal": [
+     1,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2803538228753294
+  },
+  {
+   "config": {
+    "order": [
+     1,
+     1,
+     1
+    ],
+    "seasonal": [
+     0,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2817377644189457
+  },
+  {
+   "config": {
+    "order": [
+     1,
+     1,
+     1
+    ],
+    "seasonal": [
+     0,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.27743969066499535
+  },
+  {
+   "config": {
+    "order": [
+     1,
+     1,
+     1
+    ],
+    "seasonal": [
+     1,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2829644647266669
+  },
+  {
+   "config": {
+    "order": [
+     1,
+     1,
+     1
+    ],
+    "seasonal": [
+     1,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.27202201007878546
+  },
+  {
+   "config": {
+    "order": [
+     2,
+     0,
+     1
+    ],
+    "seasonal": [
+     0,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.28052872125070927
+  },
+  {
+   "config": {
+    "order": [
+     2,
+     0,
+     1
+    ],
+    "seasonal": [
+     0,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2756397567188767
+  },
+  {
+   "config": {
+    "order": [
+     2,
+     0,
+     1
+    ],
+    "seasonal": [
+     1,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2820559032734403
+  },
+  {
+   "config": {
+    "order": [
+     2,
+     0,
+     1
+    ],
+    "seasonal": [
+     1,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.27014354607110297
+  },
+  {
+   "config": {
+    "order": [
+     2,
+     1,
+     1
+    ],
+    "seasonal": [
+     0,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.2801134784145176
+  },
+  {
+   "config": {
+    "order": [
+     2,
+     1,
+     1
+    ],
+    "seasonal": [
+     0,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.27803937107830584
+  },
+  {
+   "config": {
+    "order": [
+     2,
+     1,
+     1
+    ],
+    "seasonal": [
+     1,
+     0,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.28079427956438946
+  },
+  {
+   "config": {
+    "order": [
+     2,
+     1,
+     1
+    ],
+    "seasonal": [
+     1,
+     1,
+     1,
+     12
+    ]
+   },
+   "series": 0,
+   "validation_loss": 0.27172315741248443
+  }
+ ],
+ "data": {
+  "panels_manifest": "b7bbcfdf4d5a6e51e6afa66a986e76e80c4fb95eb1472becd4275ed5a04ad0da"
+ },
+ "family": "econometric",
+ "model": "sarima",
+ "problem": "e_inflation",
+ "replayed_trials": 0,
+ "seconds": 19.81,
+ "series_settings": [
+  {
+   "order": [
+    2,
+    0,
+    1
+   ],
+   "seasonal": [
+    1,
+    1,
+    1,
+    12
+   ]
+  }
+ ],
+ "validation_loss": 0.27014354607110297,
+ "versions": {
+  "arch": "9.0.0",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "optuna": "5.1.0",
+  "scikit-learn": "1.9.1",
+  "statsmodels": "0.15.0",
+  "torch": "2.15.0+cpu",
+  "xgboost-cpu": "3.2.0"
+ }
+}

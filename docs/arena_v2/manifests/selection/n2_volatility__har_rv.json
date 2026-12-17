@@ -1,0 +1,116 @@
+{
+ "candidates": [
+  {
+   "config": {},
+   "series": 0,
+   "validation_loss": 0.7197862777582692
+  },
+  {
+   "config": {},
+   "series": 1,
+   "validation_loss": 0.6619771263932964
+  },
+  {
+   "config": {},
+   "series": 2,
+   "validation_loss": 0.5626434940581487
+  },
+  {
+   "config": {},
+   "series": 3,
+   "validation_loss": 0.32173733802382204
+  },
+  {
+   "config": {},
+   "series": 4,
+   "validation_loss": 0.4038241403572778
+  },
+  {
+   "config": {},
+   "series": 5,
+   "validation_loss": 0.3072244652484446
+  },
+  {
+   "config": {},
+   "series": 6,
+   "validation_loss": 0.4370495543356178
+  },
+  {
+   "config": {},
+   "series": 7,
+   "validation_loss": 0.3334162275973683
+  },
+  {
+   "config": {},
+   "series": 8,
+   "validation_loss": 0.3065980999546695
+  },
+  {
+   "config": {},
+   "series": 9,
+   "validation_loss": 0.2421818726503513
+  },
+  {
+   "config": {},
+   "series": 10,
+   "validation_loss": 0.21255484715377096
+  },
+  {
+   "config": {},
+   "series": 11,
+   "validation_loss": 0.27615744001902404
+  },
+  {
+   "config": {},
+   "series": 12,
+   "validation_loss": 0.39152157055645004
+  },
+  {
+   "config": {},
+   "series": 13,
+   "validation_loss": 0.34888225462169986
+  },
+  {
+   "config": {},
+   "series": 14,
+   "validation_loss": 0.31852663334676445
+  }
+ ],
+ "data": {
+  "panels_manifest": "b7bbcfdf4d5a6e51e6afa66a986e76e80c4fb95eb1472becd4275ed5a04ad0da"
+ },
+ "family": "econometric",
+ "model": "har_rv",
+ "problem": "n2_volatility",
+ "replayed_trials": 0,
+ "seconds": 0.69,
+ "series_settings": [
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ],
+ "validation_loss": 0.3896054228049983,
+ "versions": {
+  "arch": "9.0.0",
+  "catboost": "1.2.10",
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.4",
+  "optuna": "5.1.0",
+  "scikit-learn": "1.9.1",
+  "statsmodels": "0.15.0",
+  "torch": "2.15.0+cpu",
+  "xgboost-cpu": "3.2.0"
+ }
+}
