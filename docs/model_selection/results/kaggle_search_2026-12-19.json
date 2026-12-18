@@ -1,0 +1,322 @@
+{
+ "pages_per_query": 2,
+ "per_task": {
+  "asset_allocation": {
+   "gb": 1.195292159,
+   "relevant": 21,
+   "relevant_quality": 7
+  },
+  "capital_flows": {
+   "gb": 0.000846931,
+   "relevant": 12,
+   "relevant_quality": 5
+  },
+  "commodity": {
+   "gb": 2.615554251,
+   "relevant": 57,
+   "relevant_quality": 48
+  },
+  "consumer_behaviour": {
+   "gb": 1.772517869,
+   "relevant": 41,
+   "relevant_quality": 40
+  },
+  "credit_risk": {
+   "gb": 16.553747767,
+   "relevant": 64,
+   "relevant_quality": 50
+  },
+  "exchange_rate": {
+   "gb": 0.173916175,
+   "relevant": 52,
+   "relevant_quality": 30
+  },
+  "financial_crisis": {
+   "gb": 0.00284315,
+   "relevant": 17,
+   "relevant_quality": 7
+  },
+  "gdp_growth": {
+   "gb": 0.002878937,
+   "relevant": 30,
+   "relevant_quality": 20
+  },
+  "interest_rate": {
+   "gb": 0.003594317,
+   "relevant": 49,
+   "relevant_quality": 15
+  },
+  "liquidity_risk": {
+   "gb": 1.232098526,
+   "relevant": 15,
+   "relevant_quality": 3
+  },
+  "monetary_policy": {
+   "gb": 0.005763002,
+   "relevant": 21,
+   "relevant_quality": 5
+  },
+  "portfolio_risk": {
+   "gb": 9.558504256,
+   "relevant": 71,
+   "relevant_quality": 69
+  },
+  "ppi": {
+   "gb": 0.038199654,
+   "relevant": 24,
+   "relevant_quality": 6
+  },
+  "regime_detection": {
+   "gb": 0.002302288,
+   "relevant": 10,
+   "relevant_quality": 3
+  },
+  "scenario_analysis": {
+   "gb": 0.0,
+   "relevant": 4,
+   "relevant_quality": 0
+  },
+  "sentiment": {
+   "gb": 0.391232183,
+   "relevant": 58,
+   "relevant_quality": 33
+  },
+  "sovereign_debt": {
+   "gb": 0.019863072,
+   "relevant": 13,
+   "relevant_quality": 1
+  },
+  "stochastic_forecasting": {
+   "gb": 0.0,
+   "relevant": 2,
+   "relevant_quality": 0
+  },
+  "systemic_risk": {
+   "gb": 0.052115866,
+   "relevant": 36,
+   "relevant_quality": 13
+  },
+  "unemployment": {
+   "gb": 0.03561434,
+   "relevant": 30,
+   "relevant_quality": 26
+  }
+ },
+ "queries": 57,
+ "searched_on": "2026-12-19",
+ "shortlist": {
+  "asset_allocation": [
+   {
+    "downloads": 31637,
+    "license": "CC0: Public Domain",
+    "mb": 370.5,
+    "ref": "stefanoleone992/mutual-funds-and-etfs",
+    "updated": "2021-12-11"
+   }
+  ],
+  "capital_flows": [],
+  "commodity": [
+   {
+    "downloads": 9331,
+    "license": "CC0: Public Domain",
+    "mb": 0.0,
+    "ref": "sc231997/crude-oil-price",
+    "updated": "2026-12-17"
+   },
+   {
+    "downloads": 113610,
+    "license": "CC0: Public Domain",
+    "mb": 103.4,
+    "ref": "novandraanugrah/xauusd-gold-price-historical-data-2004-2024",
+    "updated": "2026-05-01"
+   }
+  ],
+  "consumer_behaviour": [],
+  "credit_risk": [
+   {
+    "downloads": 119811,
+    "license": "CC0: Public Domain",
+    "mb": 1.0,
+    "ref": "uciml/default-of-credit-card-clients-dataset",
+    "updated": "2016-11-03"
+   },
+   {
+    "downloads": 79725,
+    "license": "CC0: Public Domain",
+    "mb": 0.4,
+    "ref": "laotse/credit-risk-dataset",
+    "updated": "2020-06-02"
+   },
+   {
+    "downloads": 86399,
+    "license": "Database: Open Database, Contents: Database Contents",
+    "mb": 0.0,
+    "ref": "uciml/german-credit",
+    "updated": "2016-12-14"
+   }
+  ],
+  "exchange_rate": [
+   {
+    "downloads": 14474,
+    "license": "CC0: Public Domain",
+    "mb": 1.3,
+    "ref": "brunotly/foreign-exchange-rates-per-dollar-20002019",
+    "updated": "2020-03-03"
+   },
+   {
+    "downloads": 5540,
+    "license": "ODC Attribution License (ODC-By)",
+    "mb": 3.1,
+    "ref": "asaniczka/forex-exchange-rate-since-2004-updated-daily",
+    "updated": "2026-12-18"
+   }
+  ],
+  "financial_crisis": [
+   {
+    "downloads": 20708,
+    "license": "Data files \u00a9 Original Authors",
+    "mb": 0.0,
+    "ref": "chirin/africa-economic-banking-and-systemic-crisis-data",
+    "updated": "2019-07-21"
+   }
+  ],
+  "gdp_growth": [
+   {
+    "downloads": 7709,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "mb": 0.0,
+    "ref": "rinichristy/countries-gdp-19602020",
+    "updated": "2022-04-08"
+   },
+   {
+    "downloads": 5296,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "mb": 0.2,
+    "ref": "zackerym/gdp-annual-growth-for-each-country-1960-2020",
+    "updated": "2021-11-06"
+   }
+  ],
+  "interest_rate": [
+   {
+    "downloads": 11714,
+    "license": "CC0: Public Domain",
+    "mb": 0.0,
+    "ref": "federalreserve/interest-rates",
+    "updated": "2017-03-16"
+   },
+   {
+    "downloads": 1862,
+    "license": "CC0: Public Domain",
+    "mb": 0.8,
+    "ref": "cybermaxtools/curvewire-us-macro-panel",
+    "updated": "2026-12-16"
+   }
+  ],
+  "liquidity_risk": [
+   {
+    "downloads": 6130,
+    "license": "CC0: Public Domain",
+    "mb": 1041.6,
+    "ref": "martinsn/high-frequency-crypto-limit-order-book-data",
+    "updated": "2021-09-02"
+   }
+  ],
+  "monetary_policy": [
+   {
+    "downloads": 1268,
+    "license": "CC0: Public Domain",
+    "mb": 3.3,
+    "ref": "vladtasca/fomc-meeting-statements-and-minutes",
+    "updated": "2026-12-16"
+   }
+  ],
+  "portfolio_risk": [
+   {
+    "downloads": 203685,
+    "license": "CC0: Public Domain",
+    "mb": 515.6,
+    "ref": "borismarjanovic/price-volume-data-for-all-us-stocks-etfs",
+    "updated": "2017-11-16"
+   },
+   {
+    "downloads": 69447,
+    "license": "CC0: Public Domain",
+    "mb": 19.6,
+    "ref": "andrewmvd/sp-500-stocks",
+    "updated": "2024-12-23"
+   }
+  ],
+  "ppi": [
+   {
+    "downloads": 1263,
+    "license": "CC0: Public Domain",
+    "mb": 30.4,
+    "ref": "bls/producer-price-index",
+    "updated": "2017-09-12"
+   }
+  ],
+  "regime_detection": [
+   {
+    "downloads": 5516,
+    "license": "Database: Open Database, Contents: \u00a9 Original Authors",
+    "mb": 1.0,
+    "ref": "mikoajfish99/us-recession-and-financial-indicators",
+    "updated": "2023-05-04"
+   }
+  ],
+  "scenario_analysis": [],
+  "sentiment": [
+   {
+    "downloads": 31306,
+    "license": "CC0: Public Domain",
+    "mb": 0.3,
+    "ref": "sbhatti/financial-sentiment-analysis",
+    "updated": "2022-02-19"
+   },
+   {
+    "downloads": 46229,
+    "license": "CC BY-NC-SA 4.0",
+    "mb": 0.9,
+    "ref": "ankurzing/sentiment-analysis-for-financial-news",
+    "updated": "2020-05-27"
+   },
+   {
+    "downloads": 19831,
+    "license": "CC0: Public Domain",
+    "mb": 220.5,
+    "ref": "miguelaenlle/massive-stock-news-analysis-db-for-nlpbacktests",
+    "updated": "2020-07-04"
+   }
+  ],
+  "sovereign_debt": [
+   {
+    "downloads": 727,
+    "license": "CC0: Public Domain",
+    "mb": 19.9,
+    "ref": "prasad22/government-financial-statistics-dataset",
+    "updated": "2023-04-02"
+   }
+  ],
+  "stochastic_forecasting": [],
+  "systemic_risk": [
+   {
+    "downloads": 3421,
+    "license": "CC0: Public Domain",
+    "mb": 0.1,
+    "ref": "fdic/bank-failures",
+    "updated": "2017-03-09"
+   }
+  ],
+  "unemployment": [
+   {
+    "downloads": 7396,
+    "license": "CC BY-NC-SA 4.0",
+    "mb": 0.9,
+    "ref": "justin2028/unemployment-in-america-per-us-state",
+    "updated": "2026-01-15"
+   }
+  ]
+ },
+ "shortlist_compressed_gb": 2.335,
+ "unique_results": 1567
+}

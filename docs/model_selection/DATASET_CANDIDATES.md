@@ -52,3 +52,28 @@ while Track L is running**, because both would compete for the same 20 threads.
    look-ahead, all without reading test windows.
 3. After Track L ends: search, fix champions from validation and commit them, evaluate, add a version of the
    assignments that covers the new tasks, and update the matrix and the model taxonomy.
+
+## Kaggle search, 2026-12-19 (metadata only, nothing downloaded)
+
+57 searches (about three per task, two pages of 20 each, sorted by votes) returned **1,567 distinct datasets**.
+A dataset counted as *relevant* if its title or subtitle names the task's subject, and as *usable* if it also has
+a named licence, a Kaggle usability rating of at least 0.7 and at least 200 downloads. This screen is mechanical:
+it let through, for example, a 15.7 GB collection of quantum circuits under "credit risk" (matched on "default"),
+so every shortlisted dataset was also read by hand. Totals per task:
+[results/kaggle_search_2026-12-19.json](results/kaggle_search_2026-12-19.json).
+
+| Result | Datasets | Size (compressed, as Kaggle lists it) |
+|---|---|---|
+| everything the searches returned | 1,567 | 419.5 GB |
+| relevant and usable (mechanical screen) | 368 | 33.5 GB, of which 15.7 GB is the one irrelevant circuit collection |
+| shortlist read by hand | 25 | **2.3 GB** |
+
+Thin on Kaggle: capital flows (only single-country FDI files), sovereign debt (one usable file), regime detection
+(the recession backbone already in use), liquidity (crypto order books, not an economy), stochastic forecasting and
+scenario analysis (nothing usable). For these, the agency and JST sources above stay the better choice.
+
+**Storage.** Unpacked CSV is usually two to five times the compressed size, so the shortlist is about 5 to 12 GB on
+disk. The second arena's whole working directory, after 339 searches and 362 evaluations, is 112 MB, and its
+recorded results 29 MB. Fifteen more panels of that kind would add well under 10 GB. The machine has **573 GB
+free** of 915 GB. An external drive is not needed for the data; it is worth having as a second copy of the
+backups.
