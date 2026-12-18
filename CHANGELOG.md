@@ -24,9 +24,9 @@ semantic-version history that never happened before `0.2.0`. Newest first.
   still running and is not part of this result. Available as `econosim arena2`, in the Model Arena page and as
   Finding 36.
 - **Coverage gate repaired (PR-246).** CI on `main` had been red for nine commits, on coverage only (89% against 94%),
-  because the second arena's code had almost no tests. 118 tests were added; the floor was not lowered. Local full
-  suite: 5,803 passed, 94.42% total. Whether CI is green on the pushed commit is recorded in
-  `docs/arena_v2/TEST_EXECUTION_REPORT.md` once the run has finished.
+  because the second arena's code had almost no tests. 118 tests were added; the floor was not lowered. Full
+  suite on CI (e29d565): 5,800 passed on Python 3.11, 3.12, 3.13 and 3.14.7, 94.50% total; see
+  `docs/arena_v2/TEST_EXECUTION_REPORT.md`.
 
 ## [0.6.1] -- 2026-12-16 -- a desktop crash fix on Python 3.11, updated dependencies, and the model arena
 

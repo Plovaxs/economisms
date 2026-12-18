@@ -45,7 +45,7 @@ It reproduced when run alone on the same loaded machine (18 passed, 1 error). Th
 which time out on the client side remain in flight on the server, so later probes are shed; this was not
 separately proven. The fixture now treats a 503 during start-up as "not ready yet" and still fails on any other
 service error or after the 10-second budget. The file then passed alone (19 passed, 17.97 s) at load average 20.
-**The full suite was not re-run after this one-line change**; the post-push CI run is the check for that.
+The full suite was not re-run locally after this change; CI ran it (section 9), and the test passed on all four Python versions.
 
 ## 4. Tests added for the second arena
 
@@ -93,10 +93,22 @@ only on the explicit files CI lists and on the new test files, never directory-w
 
 ## 8. Not yet run
 
-- The CI run of the pushed fix on the four Python versions (3.11, 3.12, 3.13, 3.14.7): see section 9.
-- The Track L evaluation, because the Track L search was still running (49 of 165 jobs done when this was
+- The Track L evaluation, because the Track L search was still running (about 50 of 165 jobs done when this was
   written). Its test predictions have not been opened.
 
 ## 9. CI verdict after the push
 
-To be filled in from the GitHub run once it has finished; until then this fix is **not** confirmed in CI.
+Commit e29d565, CI run 50241897336 on `main`, 2026-12-18. **All four test legs passed.** The coverage gate, which
+had failed on the nine commits before, was reached on each:
+
+| Python | Result | Total coverage | Wall time |
+|---|---|---|---|
+| 3.11 | 5,800 passed, 17 skipped | 94.50% | 21 min 38 s |
+| 3.12 | 5,800 passed, 17 skipped | 94.50% | 23 min 05 s |
+| 3.13 | 5,800 passed, 17 skipped | 94.50% | 21 min 49 s |
+| 3.14.7 | 5,800 passed, 17 skipped | 94.50% | 40 min 38 s |
+
+CodeQL on the same commit also passed. The local run in section 2 (5,803 passed, 13 skipped, 1 error) differs from
+CI by the skips that depend on the platform and by the service-client test of section 3, which passed in CI. The
+other workflows (docker-build, frontend-ci, screen-reader) were not triggered by this commit, which changed only
+tests and documents, so they were not re-checked here.
