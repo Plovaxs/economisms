@@ -64,3 +64,37 @@ real records.
 3. Evaluate Track L (champions fixed from validation and committed before any Track L test prediction; protocol
    section 9 of `docs/arena_v2/PROTOCOL.md`), then add version 2 of the assignments with the same rules and
    regenerate the matrix (`python -m prometheus.selection.documents`).
+
+## To-do list (updated 2026-12-19)
+
+Done items keep their commit. Order matters where a step says "before".
+
+**Model arena v2 and Track L**
+- [x] Main study: 339 searches, 362 evaluations, statistics, report (af237b7); coverage gate repaired (e29d565)
+- [ ] Track L search finishes (running since 2026-12-17; about 31% of its work done on 2026-12-19)
+- [ ] Track L champions fixed from validation and committed **before** any Track L test prediction
+- [ ] Track L evaluation, hypotheses L1 to L9, tuning curves, report
+- [ ] Commit `docs/arena_v2/manifests/selection_large/` once the search has finished
+- [ ] Desktop app page for the second arena (the catalogue's `model_arena` entry still runs the first arena only)
+
+**Task-specific model selection**
+- [x] Protocol (98c50c3), task registry, trial index with backups, assignments version 1, router, monitor (beca5c4)
+- [ ] Assignments version 2 from Track L, with the same rules; matrix regenerated
+- [ ] Model taxonomy: model × task × family table generated from the assignments
+- [ ] A dashboard page for the monitor; the first ECONOSIM module that asks the router for its model
+- [ ] Regime-split and synthetic stress tests of the champions
+
+**Track T: the 20 new task panels** ([PROTOCOL_PANELS.md](PROTOCOL_PANELS.md))
+- [x] Dataset search: Kaggle (1,567 found, 25 shortlisted) and the open web ([DATASET_CANDIDATES.md](DATASET_CANDIDATES.md))
+- [x] Protocol written before any download (2ac1a1a); economic theory as inputs, theory models and the TE ablation (50e667d)
+- [x] Raw data downloaded and checksummed: 10 files, 32 MB (aad1863)
+- [ ] **Owner:** download the Laeven-Valencia Systemic Banking Crises Database 1970-2025 by hand into `track_t_data/` (the IMF site refuses automated downloads)
+- [ ] Download the remaining sources: Census retail trade (T14), IMF balance of payments (T19), short interest rates and CPI for the FX theory inputs (T04, T05), Loughran-McDonald word list if its licence allows (T15)
+- [ ] Panel builder: theory inputs computed one-sided, gap and look-ahead checks, split dates written to each panel's manifest **before** any model is fitted
+- [ ] New model code the protocol needs: text models (T15), count models (T13), quantile models (T16), the allocation layer (T17), theory models (Phillips, Okun, UIP, Taylor, Schularick-Taylor logit, Markov switching)
+- [ ] Searches for 19 panels, **after** Track L ends
+- [ ] Champions committed, evaluation, TD/TH/TE hypotheses with Holm, assignments version 3 covering the new tasks
+
+**Note on the roadmap.** [docs/ROADMAP.md](../ROADMAP.md) declares a feature freeze before 1.0 (no new model or
+dataset unless it serves the confirmatory protocol or closes an integrity gap). Track T is new research for the thesis,
+outside that freeze; it does not touch the confirmatory data, the frozen findings or the NO-GO status.
