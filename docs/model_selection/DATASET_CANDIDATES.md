@@ -85,7 +85,7 @@ the tasks that Kaggle covers thinly.
 
 | Task | Source | What it adds | Access on 2026-12-19 |
 |---|---|---|---|
-| Financial crisis | Laeven and Valencia, Systemic Banking Crises Database, 1970-2025 (IMF WP 2026/094) | 164 dated systemic banking crises, many countries; the standard crisis labels | IMF file refused automated download (403); a person can fetch it |
+| Financial crisis | Laeven and Valencia, Systemic Banking Crises Database, 1970-2025 (IMF WP 2026/094) | 164 dated systemic banking crises, many countries; the standard crisis labels | IMF file refused automated download (403); fetched by the owner 2026-12-19, Table A1 extracted (164 episodes) |
 | Sovereign debt | Bank of Canada / Bank of England Sovereign Default Database (2024 edition, annual) | value of sovereign debt in default by country; most countries 1990-2023 per its methodology paper | refused automated download (403); a person can fetch it |
 | Liquidity risk | Pástor-Stambaugh aggregate liquidity, monthly 1962-2025 (Wharton text file) | a recognised market-liquidity measure, replacing the weak Amihud proxy | answered (200) |
 | Monetary policy | Romer-Romer shocks updated by Wieland and Yang (openICPSR 135741) | identified policy shocks to 2007 | openICPSR asks for a login (403) |

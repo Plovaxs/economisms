@@ -72,6 +72,36 @@
    "sha256": "0b3d19bc9012f188fc78e91bd3c61999eafddf3a59d2b0295e29af8b45b4b626",
    "url": "kaggle:danielaijdkx/world-commodity-prices-monthly-pink-sheet"
   },
+  "laeven_valencia_2026_data_file.pdf": {
+   "bytes": 183793,
+   "fetched": "2026-12-19T02:19:00+00:00",
+   "licence": "(c) 2026 International Monetary Fund; IMF terms of use (imf.org/en/about/copyright-and-terms); cite Laeven and Valencia (2026), IMF WP/26/94; kept out of git, not redistributed",
+   "panels": [
+    "T09"
+   ],
+   "sha256": "c710fe42ff250caf634e15234bb557f7782b0149e4d8395fc3ab2d878cd7cda5",
+   "url": "https://www.imf.org/en/publications/wp/issues/2026/05/14/systemic-banking-crises-database-1970-2025-576036 (accompanying data file, printed from Excel to PDF; supplied by the owner)"
+  },
+  "laeven_valencia_2026_table_a1.csv": {
+   "bytes": 6614,
+   "fetched": "2026-12-19",
+   "licence": "(c) 2026 International Monetary Fund; IMF terms of use (imf.org/en/about/copyright-and-terms); cite Laeven and Valencia (2026), IMF WP/26/94; kept out of git, not redistributed",
+   "panels": [
+    "T09"
+   ],
+   "sha256": "89784a8c81686fa7d96e3a0fdcaa3e3c1357a5701c18e68e6e10e68b4587dfcb",
+   "url": "derived: tools/extract_laeven_valencia.py from the two PDFs above (Table A1, 164 episodes)"
+  },
+  "laeven_valencia_2026_wp26094.pdf": {
+   "bytes": 2340704,
+   "fetched": "2026-12-19T02:19:00+00:00",
+   "licence": "(c) 2026 International Monetary Fund; IMF terms of use (imf.org/en/about/copyright-and-terms); cite Laeven and Valencia (2026), IMF WP/26/94; kept out of git, not redistributed",
+   "panels": [
+    "T09"
+   ],
+   "sha256": "266074fede721a5254b60b2c2800e68c996cf11305fcb42e8ed005845b1bebb1",
+   "url": "https://www.imf.org/en/publications/wp/issues/2026/05/14/systemic-banking-crises-database-1970-2025-576036 (paper PDF, downloaded by the owner in a browser)"
+  },
   "oecd_qna_real_growth.csv": {
    "bytes": 22286333,
    "fetched": "2026-12-18T19:04:18+00:00",
