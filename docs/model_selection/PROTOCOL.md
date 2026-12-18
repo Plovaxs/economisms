@@ -102,4 +102,4 @@ prospective windows.
 
 | Date | Change | Why | Results seen before the change |
 |---|---|---|---|
-| | | | |
+| 2026-12-19 | `rejected`: Holm's correction for "worse than the basic rule" runs over the models of one problem (every eligible model against that problem's basic rule) | The rule above did not name the family | None of these comparisons had been computed |

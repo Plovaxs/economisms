@@ -16,6 +16,13 @@ semantic-version history that never happened before `0.2.0`. Newest first.
 
 ## [Unreleased]
 
+- **Task-specific model selection (PR-247).** Every economic task named in the second request is now in a
+  registry (`prometheus.selection`): 4 of 24 are benchmarked, the rest say what the repository has on them. A
+  versioned task-to-model assignment is computed from the second arena's records under rules committed first
+  (`docs/model_selection/`); only volatility gets a `provisional` model (the GRU), and the router answers
+  `insufficient_evidence` instead of substituting a model elsewhere. Also an SQLite index of every search trial
+  with checked backups, and a monitor for the running Track L search. Nothing is approved for use.
+
 - **Second model arena, written for the supervisor's feedback (PR-245).** The question was why deep-learning and hybrid
   quantum-classical models did not beat classical ones. A second arena was pre-registered and run (`docs/arena_v2/`):
   22 deep networks, 6 hybrids with 4 controls each, 2 quantum-only, 12 econometric and 11 machine-learning models on
