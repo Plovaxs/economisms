@@ -59,7 +59,12 @@ uvicorn.Server(config).run(sockets=[socket.socket(fileno=int(sys.argv[2]))])
             try:
                 client.list_jobs()
                 break
-            except ClientTransportError:
+            except (ClientTransportError, ServiceError) as exc:
+                # A probe that times out client-side stays in flight on a busy machine, so the
+                # service may shed the next one with 503 "overloaded". That is "not ready yet",
+                # not a failure; any other service error is a real failure.
+                if isinstance(exc, ServiceError) and exc.status != 503:
+                    raise
                 assert time.monotonic() < until, (tmp_path / "server.log").read_text()
                 time.sleep(0.02)
         yield client, tmp_path

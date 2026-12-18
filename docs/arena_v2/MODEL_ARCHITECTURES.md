@@ -41,104 +41,115 @@ flowchart LR
 
 Flattened window → dense layers. The plain baseline of the deep ladder.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 2,657 trainable parameters.
+Setting (as chosen for N2 (track B)): activation=relu, batch=32, depth=1, dropout=0.496, learning_rate=0.000641, lookback=6, optimizer=adamw, weight_decay=8.69e-06, width=256.  
+Input 6×4, output 1; 6,657 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.body.0` | Linear | 32 | 1568 |
-| `encoder.body.1` | GELU | 32 | 0 |
-| `encoder.body.2` | Dropout | 32 | 0 |
-| `encoder.body.3` | Linear | 32 | 1056 |
-| `encoder.body.4` | GELU | 32 | 0 |
-| `encoder.body.5` | Dropout | 32 | 0 |
-| `head` | Linear | 1 | 33 |
+| `encoder.body.0` | Linear | 256 | 6400 |
+| `encoder.body.1` | ReLU | 256 | 0 |
+| `encoder.body.2` | Dropout | 256 | 0 |
+| `head` | Linear | 1 | 257 |
 
 ### `deep_mlp`
 
 Three or four dense layers, each with layer normalisation.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 2,785 trainable parameters.
+Setting (as chosen for N2 (track B)): activation=gelu, batch=32, depth=3, dropout=0.316, learning_rate=0.00261, lookback=6, optimizer=adamw, weight_decay=4.44e-06, width=16.  
+Input 6×4, output 1; 1,057 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.body.0` | Linear | 32 | 1568 |
-| `encoder.body.1` | LayerNorm | 32 | 64 |
-| `encoder.body.2` | GELU | 32 | 0 |
-| `encoder.body.3` | Dropout | 32 | 0 |
-| `encoder.body.4` | Linear | 32 | 1056 |
-| `encoder.body.5` | LayerNorm | 32 | 64 |
-| `encoder.body.6` | GELU | 32 | 0 |
-| `encoder.body.7` | Dropout | 32 | 0 |
-| `head` | Linear | 1 | 33 |
+| `encoder.body.0` | Linear | 16 | 400 |
+| `encoder.body.1` | LayerNorm | 16 | 32 |
+| `encoder.body.2` | GELU | 16 | 0 |
+| `encoder.body.3` | Dropout | 16 | 0 |
+| `encoder.body.4` | Linear | 16 | 272 |
+| `encoder.body.5` | LayerNorm | 16 | 32 |
+| `encoder.body.6` | GELU | 16 | 0 |
+| `encoder.body.7` | Dropout | 16 | 0 |
+| `encoder.body.8` | Linear | 16 | 272 |
+| `encoder.body.9` | LayerNorm | 16 | 32 |
+| `encoder.body.10` | GELU | 16 | 0 |
+| `encoder.body.11` | Dropout | 16 | 0 |
+| `head` | Linear | 1 | 17 |
 
 ### `res_mlp`
 
 Dense embedding, then pre-norm residual blocks.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 5,953 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=128, depth=4, dropout=0.342, learning_rate=0.00071, lookback=6, optimizer=adam, weight_decay=0.00715, width=128.  
+Input 6×4, output 1; 136,449 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.embed` | Linear | 32 | 1568 |
-| `encoder.blocks.0.body.0` | LayerNorm | 32 | 64 |
-| `encoder.blocks.0.body.1` | Linear | 32 | 1056 |
-| `encoder.blocks.0.body.2` | GELU | 32 | 0 |
-| `encoder.blocks.0.body.3` | Dropout | 32 | 0 |
-| `encoder.blocks.0.body.4` | Linear | 32 | 1056 |
-| `encoder.blocks.1.body.0` | LayerNorm | 32 | 64 |
-| `encoder.blocks.1.body.1` | Linear | 32 | 1056 |
-| `encoder.blocks.1.body.2` | GELU | 32 | 0 |
-| `encoder.blocks.1.body.3` | Dropout | 32 | 0 |
-| `encoder.blocks.1.body.4` | Linear | 32 | 1056 |
-| `head` | Linear | 1 | 33 |
+| `encoder.embed` | Linear | 128 | 3200 |
+| `encoder.blocks.0.body.0` | LayerNorm | 128 | 256 |
+| `encoder.blocks.0.body.1` | Linear | 128 | 16512 |
+| `encoder.blocks.0.body.2` | GELU | 128 | 0 |
+| `encoder.blocks.0.body.3` | Dropout | 128 | 0 |
+| `encoder.blocks.0.body.4` | Linear | 128 | 16512 |
+| `encoder.blocks.1.body.0` | LayerNorm | 128 | 256 |
+| `encoder.blocks.1.body.1` | Linear | 128 | 16512 |
+| `encoder.blocks.1.body.2` | GELU | 128 | 0 |
+| `encoder.blocks.1.body.3` | Dropout | 128 | 0 |
+| `encoder.blocks.1.body.4` | Linear | 128 | 16512 |
+| `encoder.blocks.2.body.0` | LayerNorm | 128 | 256 |
+| `encoder.blocks.2.body.1` | Linear | 128 | 16512 |
+| `encoder.blocks.2.body.2` | GELU | 128 | 0 |
+| `encoder.blocks.2.body.3` | Dropout | 128 | 0 |
+| `encoder.blocks.2.body.4` | Linear | 128 | 16512 |
+| `encoder.blocks.3.body.0` | LayerNorm | 128 | 256 |
+| `encoder.blocks.3.body.1` | Linear | 128 | 16512 |
+| `encoder.blocks.3.body.2` | GELU | 128 | 0 |
+| `encoder.blocks.3.body.3` | Dropout | 128 | 0 |
+| `encoder.blocks.3.body.4` | Linear | 128 | 16512 |
+| `head` | Linear | 1 | 129 |
 
 ### `rnn`
 
 One vanilla (tanh) recurrent layer; the last state.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 1,249 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=32, dropout=0.322, learning_rate=0.00285, lookback=24, optimizer=adam, weight_decay=0.00769, width=64.  
+Input 24×4, output 1; 4,545 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.rnn` | RNN | 12×32 | 1216 |
-| `encoder.drop` | Dropout | 32 | 0 |
-| `head` | Linear | 1 | 33 |
+| `encoder.rnn` | RNN | 24×64 | 4480 |
+| `encoder.drop` | Dropout | 64 | 0 |
+| `head` | Linear | 1 | 65 |
 
 ### `lstm`
 
 One LSTM layer; the last state.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 4,897 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=256, dropout=0.413, learning_rate=0.00536, lookback=36, optimizer=adam, weight_decay=5.42e-06, width=64.  
+Input 36×4, output 1; 17,985 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.rnn` | LSTM | 12×32 | 4864 |
-| `encoder.drop` | Dropout | 32 | 0 |
-| `head` | Linear | 1 | 33 |
+| `encoder.rnn` | LSTM | 36×64 | 17920 |
+| `encoder.drop` | Dropout | 64 | 0 |
+| `head` | Linear | 1 | 65 |
 
 ### `stacked_lstm`
 
 Two to four LSTM layers; the last state of the top one.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 13,345 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=64, depth=2, dropout=0.0871, learning_rate=0.00137, lookback=36, optimizer=adamw, weight_decay=1.57e-06, width=128.  
+Input 36×4, output 1; 200,833 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.rnn` | LSTM | 12×32 | 13312 |
-| `encoder.drop` | Dropout | 32 | 0 |
-| `head` | Linear | 1 | 33 |
+| `encoder.rnn` | LSTM | 36×128 | 200704 |
+| `encoder.drop` | Dropout | 128 | 0 |
+| `head` | Linear | 1 | 129 |
 
 ### `gru`
 
 One GRU layer; the last state.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
+Setting (as chosen for N2 (track B)): batch=32, dropout=0.311, learning_rate=0.00319, lookback=12, optimizer=adam, weight_decay=0.000237, width=32.  
 Input 12×4, output 1; 3,681 trainable parameters.
 
 | module | type | output | own parameters |
@@ -151,12 +162,12 @@ Input 12×4, output 1; 3,681 trainable parameters.
 
 Two to four GRU layers.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 10,017 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=256, depth=3, dropout=0.197, learning_rate=0.0085, lookback=36, optimizer=adamw, weight_decay=6.82e-07, width=32.  
+Input 36×4, output 1; 16,353 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.rnn` | GRU | 12×32 | 9984 |
+| `encoder.rnn` | GRU | 36×32 | 16320 |
 | `encoder.drop` | Dropout | 32 | 0 |
 | `head` | Linear | 1 | 33 |
 
@@ -164,182 +175,185 @@ Input 12×4, output 1; 10,017 trainable parameters.
 
 GRU read forwards and backwards **inside the window** (no future is read).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 26,177 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=256, depth=1, dropout=0.123, learning_rate=0.00596, lookback=36, optimizer=adamw, weight_decay=3.03e-07, width=64.  
+Input 36×4, output 1; 27,009 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.rnn` | GRU | 12×64 | 26112 |
-| `encoder.drop` | Dropout | 64 | 0 |
-| `head` | Linear | 1 | 65 |
+| `encoder.rnn` | GRU | 36×128 | 26880 |
+| `encoder.drop` | Dropout | 128 | 0 |
+| `head` | Linear | 1 | 129 |
 
 ### `cnn`
 
 Convolutions over time; average and last step.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 3,585 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=128, depth=1, dropout=0.231, kernel=3, learning_rate=0.00815, lookback=6, optimizer=adamw, weight_decay=6.62e-07, width=16.  
+Input 6×4, output 1; 241 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.body.0` | Conv1d | 32×12 | 416 |
-| `encoder.body.1` | ReLU | 32×12 | 0 |
-| `encoder.body.2` | Dropout | 32×12 | 0 |
-| `encoder.body.3` | Conv1d | 32×12 | 3104 |
-| `encoder.body.4` | ReLU | 32×12 | 0 |
-| `encoder.body.5` | Dropout | 32×12 | 0 |
-| `head` | Linear | 1 | 65 |
+| `encoder.body.0` | Conv1d | 16×6 | 208 |
+| `encoder.body.1` | ReLU | 16×6 | 0 |
+| `encoder.body.2` | Dropout | 16×6 | 0 |
+| `head` | Linear | 1 | 33 |
 
 ### `dilated_cnn`
 
 Causal convolutions, dilation doubling, deepened until they span the window.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 6,657 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=64, depth=3, dropout=0.0131, kernel=2, learning_rate=0.000204, lookback=6, optimizer=adamw, weight_decay=3.62e-05, width=64.  
+Input 6×4, output 1; 17,153 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.body.0.conv` | Conv1d | 32×12 | 416 |
-| `encoder.body.1` | ReLU | 32×12 | 0 |
-| `encoder.body.2` | Dropout | 32×12 | 0 |
-| `encoder.body.3.conv` | Conv1d | 32×12 | 3104 |
-| `encoder.body.4` | ReLU | 32×12 | 0 |
-| `encoder.body.5` | Dropout | 32×12 | 0 |
-| `encoder.body.6.conv` | Conv1d | 32×12 | 3104 |
-| `encoder.body.7` | ReLU | 32×12 | 0 |
-| `encoder.body.8` | Dropout | 32×12 | 0 |
-| `head` | Linear | 1 | 33 |
+| `encoder.body.0.conv` | Conv1d | 64×6 | 576 |
+| `encoder.body.1` | ReLU | 64×6 | 0 |
+| `encoder.body.2` | Dropout | 64×6 | 0 |
+| `encoder.body.3.conv` | Conv1d | 64×6 | 8256 |
+| `encoder.body.4` | ReLU | 64×6 | 0 |
+| `encoder.body.5` | Dropout | 64×6 | 0 |
+| `encoder.body.6.conv` | Conv1d | 64×6 | 8256 |
+| `encoder.body.7` | ReLU | 64×6 | 0 |
+| `encoder.body.8` | Dropout | 64×6 | 0 |
+| `head` | Linear | 1 | 65 |
 
 ### `tcn`
 
 Residual blocks of two dilated causal convolutions (Bai et al. 2018), reduced.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 9,921 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=32, depth=2, dropout=0.227, kernel=2, learning_rate=0.00162, lookback=6, optimizer=adamw, weight_decay=2.76e-06, width=64.  
+Input 6×4, output 1; 25,729 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.body.0.body.0.conv` | Conv1d | 32×12 | 416 |
-| `encoder.body.0.body.1` | ReLU | 32×12 | 0 |
-| `encoder.body.0.body.2` | Dropout | 32×12 | 0 |
-| `encoder.body.0.body.3.conv` | Conv1d | 32×12 | 3104 |
-| `encoder.body.0.body.4` | ReLU | 32×12 | 0 |
-| `encoder.body.0.body.5` | Dropout | 32×12 | 0 |
-| `encoder.body.0.match` | Conv1d | 32×12 | 160 |
-| `encoder.body.1.body.0.conv` | Conv1d | 32×12 | 3104 |
-| `encoder.body.1.body.1` | ReLU | 32×12 | 0 |
-| `encoder.body.1.body.2` | Dropout | 32×12 | 0 |
-| `encoder.body.1.body.3.conv` | Conv1d | 32×12 | 3104 |
-| `encoder.body.1.body.4` | ReLU | 32×12 | 0 |
-| `encoder.body.1.body.5` | Dropout | 32×12 | 0 |
-| `encoder.body.1.match` | Identity | 32×12 | 0 |
-| `head` | Linear | 1 | 33 |
+| `encoder.body.0.body.0.conv` | Conv1d | 64×6 | 576 |
+| `encoder.body.0.body.1` | ReLU | 64×6 | 0 |
+| `encoder.body.0.body.2` | Dropout | 64×6 | 0 |
+| `encoder.body.0.body.3.conv` | Conv1d | 64×6 | 8256 |
+| `encoder.body.0.body.4` | ReLU | 64×6 | 0 |
+| `encoder.body.0.body.5` | Dropout | 64×6 | 0 |
+| `encoder.body.0.match` | Conv1d | 64×6 | 320 |
+| `encoder.body.1.body.0.conv` | Conv1d | 64×6 | 8256 |
+| `encoder.body.1.body.1` | ReLU | 64×6 | 0 |
+| `encoder.body.1.body.2` | Dropout | 64×6 | 0 |
+| `encoder.body.1.body.3.conv` | Conv1d | 64×6 | 8256 |
+| `encoder.body.1.body.4` | ReLU | 64×6 | 0 |
+| `encoder.body.1.body.5` | Dropout | 64×6 | 0 |
+| `encoder.body.1.match` | Identity | 64×6 | 0 |
+| `head` | Linear | 1 | 65 |
 
 ### `cnn_lstm`
 
 Causal convolutions, then an LSTM.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 12,001 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=64, depth=1, dropout=0.0488, learning_rate=0.00701, lookback=12, optimizer=adamw, weight_decay=9.28e-06, width=16.  
+Input 12×4, output 1; 2,401 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.conv.0.conv` | Conv1d | 32×12 | 416 |
-| `encoder.conv.1` | ReLU | 32×12 | 0 |
-| `encoder.conv.2` | Dropout | 32×12 | 0 |
-| `encoder.conv.3.conv` | Conv1d | 32×12 | 3104 |
-| `encoder.conv.4` | ReLU | 32×12 | 0 |
-| `encoder.conv.5` | Dropout | 32×12 | 0 |
-| `encoder.recurrent.rnn` | LSTM | 12×32 | 8448 |
-| `encoder.recurrent.drop` | Dropout | 32 | 0 |
-| `head` | Linear | 1 | 33 |
+| `encoder.conv.0.conv` | Conv1d | 16×12 | 208 |
+| `encoder.conv.1` | ReLU | 16×12 | 0 |
+| `encoder.conv.2` | Dropout | 16×12 | 0 |
+| `encoder.recurrent.rnn` | LSTM | 12×16 | 2176 |
+| `encoder.recurrent.drop` | Dropout | 16 | 0 |
+| `head` | Linear | 1 | 17 |
 
 ### `cnn_gru`
 
 Causal convolutions, then a GRU.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 9,889 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=128, depth=2, dropout=0.0688, learning_rate=0.00381, lookback=36, optimizer=adam, weight_decay=0.00397, width=16.  
+Input 36×4, output 1; 2,641 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.conv.0.conv` | Conv1d | 32×12 | 416 |
-| `encoder.conv.1` | ReLU | 32×12 | 0 |
-| `encoder.conv.2` | Dropout | 32×12 | 0 |
-| `encoder.conv.3.conv` | Conv1d | 32×12 | 3104 |
-| `encoder.conv.4` | ReLU | 32×12 | 0 |
-| `encoder.conv.5` | Dropout | 32×12 | 0 |
-| `encoder.recurrent.rnn` | GRU | 12×32 | 6336 |
-| `encoder.recurrent.drop` | Dropout | 32 | 0 |
-| `head` | Linear | 1 | 33 |
+| `encoder.conv.0.conv` | Conv1d | 16×36 | 208 |
+| `encoder.conv.1` | ReLU | 16×36 | 0 |
+| `encoder.conv.2` | Dropout | 16×36 | 0 |
+| `encoder.conv.3.conv` | Conv1d | 16×36 | 784 |
+| `encoder.conv.4` | ReLU | 16×36 | 0 |
+| `encoder.conv.5` | Dropout | 16×36 | 0 |
+| `encoder.recurrent.rnn` | GRU | 36×16 | 1632 |
+| `encoder.recurrent.drop` | Dropout | 16 | 0 |
+| `head` | Linear | 1 | 17 |
 
 ### `nbeats`
 
 Three blocks, each subtracting a backcast and adding a forecast (N-BEATS, reduced).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 9,159 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=64, depth=2, dropout=0.182, learning_rate=0.00145, lookback=6, optimizer=adamw, weight_decay=0.00179, width=32.  
+Input 6×4, output 1; 6,261 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `blocks.0.0` | Linear | 32 | 1568 |
+| `blocks.0.0` | Linear | 32 | 800 |
 | `blocks.0.1` | ReLU | 32 | 0 |
 | `blocks.0.2` | Dropout | 32 | 0 |
 | `blocks.0.3` | Linear | 32 | 1056 |
 | `blocks.0.4` | ReLU | 32 | 0 |
 | `blocks.0.5` | Dropout | 32 | 0 |
-| `blocks.0.6` | Linear | 13 | 429 |
-| `blocks.1.0` | Linear | 32 | 1568 |
-| `blocks.1.1` | ReLU | 32 | 0 |
-| `blocks.1.2` | Dropout | 32 | 0 |
-| `blocks.1.3` | Linear | 32 | 1056 |
-| `blocks.1.4` | ReLU | 32 | 0 |
-| `blocks.1.5` | Dropout | 32 | 0 |
-| `blocks.1.6` | Linear | 13 | 429 |
-| `blocks.2.0` | Linear | 32 | 1568 |
-| `blocks.2.1` | ReLU | 32 | 0 |
-| `blocks.2.2` | Dropout | 32 | 0 |
-| `blocks.2.3` | Linear | 32 | 1056 |
-| `blocks.2.4` | ReLU | 32 | 0 |
-| `blocks.2.5` | Dropout | 32 | 0 |
-| `blocks.2.6` | Linear | 13 | 429 |
-
-### `nhits`
-
-N-BEATS with blocks reading the window max-pooled by 4, 2, 1 (N-HiTS, reduced).
-
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 8,184 trainable parameters.
-
-| module | type | output | own parameters |
-| --- | --- | --- | --- |
-| `blocks.0.0` | Linear | 32 | 1280 |
-| `blocks.0.1` | ReLU | 32 | 0 |
-| `blocks.0.2` | Dropout | 32 | 0 |
-| `blocks.0.3` | Linear | 32 | 1056 |
-| `blocks.0.4` | ReLU | 32 | 0 |
-| `blocks.0.5` | Dropout | 32 | 0 |
-| `blocks.0.6` | Linear | 4 | 132 |
-| `blocks.1.0` | Linear | 32 | 1376 |
+| `blocks.0.6` | Linear | 7 | 231 |
+| `blocks.1.0` | Linear | 32 | 800 |
 | `blocks.1.1` | ReLU | 32 | 0 |
 | `blocks.1.2` | Dropout | 32 | 0 |
 | `blocks.1.3` | Linear | 32 | 1056 |
 | `blocks.1.4` | ReLU | 32 | 0 |
 | `blocks.1.5` | Dropout | 32 | 0 |
 | `blocks.1.6` | Linear | 7 | 231 |
-| `blocks.2.0` | Linear | 32 | 1568 |
+| `blocks.2.0` | Linear | 32 | 800 |
 | `blocks.2.1` | ReLU | 32 | 0 |
 | `blocks.2.2` | Dropout | 32 | 0 |
 | `blocks.2.3` | Linear | 32 | 1056 |
 | `blocks.2.4` | ReLU | 32 | 0 |
 | `blocks.2.5` | Dropout | 32 | 0 |
-| `blocks.2.6` | Linear | 13 | 429 |
+| `blocks.2.6` | Linear | 7 | 231 |
+
+### `nhits`
+
+N-BEATS with blocks reading the window max-pooled by 4, 2, 1 (N-HiTS, reduced).
+
+Setting (as chosen for N2 (track B)): batch=256, depth=3, dropout=0.137, learning_rate=4.29e-05, lookback=6, optimizer=adamw, weight_decay=6.35e-06, width=64.  
+Input 6×4, output 1; 30,222 trainable parameters.
+
+| module | type | output | own parameters |
+| --- | --- | --- | --- |
+| `blocks.0.0` | Linear | 64 | 1344 |
+| `blocks.0.1` | ReLU | 64 | 0 |
+| `blocks.0.2` | Dropout | 64 | 0 |
+| `blocks.0.3` | Linear | 64 | 4160 |
+| `blocks.0.4` | ReLU | 64 | 0 |
+| `blocks.0.5` | Dropout | 64 | 0 |
+| `blocks.0.6` | Linear | 64 | 4160 |
+| `blocks.0.7` | ReLU | 64 | 0 |
+| `blocks.0.8` | Dropout | 64 | 0 |
+| `blocks.0.9` | Linear | 3 | 195 |
+| `blocks.1.0` | Linear | 64 | 1408 |
+| `blocks.1.1` | ReLU | 64 | 0 |
+| `blocks.1.2` | Dropout | 64 | 0 |
+| `blocks.1.3` | Linear | 64 | 4160 |
+| `blocks.1.4` | ReLU | 64 | 0 |
+| `blocks.1.5` | Dropout | 64 | 0 |
+| `blocks.1.6` | Linear | 64 | 4160 |
+| `blocks.1.7` | ReLU | 64 | 0 |
+| `blocks.1.8` | Dropout | 64 | 0 |
+| `blocks.1.9` | Linear | 4 | 260 |
+| `blocks.2.0` | Linear | 64 | 1600 |
+| `blocks.2.1` | ReLU | 64 | 0 |
+| `blocks.2.2` | Dropout | 64 | 0 |
+| `blocks.2.3` | Linear | 64 | 4160 |
+| `blocks.2.4` | ReLU | 64 | 0 |
+| `blocks.2.5` | Dropout | 64 | 0 |
+| `blocks.2.6` | Linear | 64 | 4160 |
+| `blocks.2.7` | ReLU | 64 | 0 |
+| `blocks.2.8` | Dropout | 64 | 0 |
+| `blocks.2.9` | Linear | 7 | 455 |
 
 ### `deepar`
 
 LSTM giving a normal law of the next value at every step; likelihood training.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
+Setting (as chosen for N2 (track B)): batch=32, depth=2, dropout=0.316, learning_rate=0.000762, lookback=12, optimizer=adamw, weight_decay=9.34e-07, width=32.  
 Input 12×4, output 1; 13,444 trainable parameters.
 
 | module | type | output | own parameters |
@@ -352,193 +366,188 @@ Input 12×4, output 1; 13,444 trainable parameters.
 
 Each channel cut into patches, one shared transformer (PatchTST, reduced).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 21,665 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=32, depth=2, dropout=0.162, heads=4, learning_rate=0.00306, lookback=12, optimizer=adamw, patch=3, weight_decay=1.89e-06, width=16.  
+Input 12×4, output 1; 5,713 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.embed` | Linear | 4×32 | 128 |
-| `encoder.body.layers.0.norm1` | LayerNorm | 4×32 | 64 |
-| `encoder.body.layers.0.self_attn` | MultiheadAttention | 4×32 | 3168 |
-| `encoder.body.layers.0.dropout1` | Dropout | 4×32 | 0 |
-| `encoder.body.layers.0.norm2` | LayerNorm | 4×32 | 64 |
-| `encoder.body.layers.0.linear1` | Linear | 4×64 | 2112 |
-| `encoder.body.layers.0.dropout` | Dropout | 4×64 | 0 |
-| `encoder.body.layers.0.linear2` | Linear | 4×32 | 2080 |
-| `encoder.body.layers.0.dropout2` | Dropout | 4×32 | 0 |
-| `encoder.body.layers.1.norm1` | LayerNorm | 4×32 | 64 |
-| `encoder.body.layers.1.self_attn` | MultiheadAttention | 4×32 | 3168 |
-| `encoder.body.layers.1.dropout1` | Dropout | 4×32 | 0 |
-| `encoder.body.layers.1.norm2` | LayerNorm | 4×32 | 64 |
-| `encoder.body.layers.1.linear1` | Linear | 4×64 | 2112 |
-| `encoder.body.layers.1.dropout` | Dropout | 4×64 | 0 |
-| `encoder.body.layers.1.linear2` | Linear | 4×32 | 2080 |
-| `encoder.body.layers.1.dropout2` | Dropout | 4×32 | 0 |
-| `encoder.body.norm` | LayerNorm | 4×32 | 64 |
-| `encoder.reduce` | Linear | 32 | 4128 |
-| `head` | Linear | 1 | 129 |
+| `encoder.embed` | Linear | 4×16 | 64 |
+| `encoder.body.layers.0.norm1` | LayerNorm | 4×16 | 32 |
+| `encoder.body.layers.0.self_attn` | MultiheadAttention | 4×16 | 816 |
+| `encoder.body.layers.0.dropout1` | Dropout | 4×16 | 0 |
+| `encoder.body.layers.0.norm2` | LayerNorm | 4×16 | 32 |
+| `encoder.body.layers.0.linear1` | Linear | 4×32 | 544 |
+| `encoder.body.layers.0.dropout` | Dropout | 4×32 | 0 |
+| `encoder.body.layers.0.linear2` | Linear | 4×16 | 528 |
+| `encoder.body.layers.0.dropout2` | Dropout | 4×16 | 0 |
+| `encoder.body.layers.1.norm1` | LayerNorm | 4×16 | 32 |
+| `encoder.body.layers.1.self_attn` | MultiheadAttention | 4×16 | 816 |
+| `encoder.body.layers.1.dropout1` | Dropout | 4×16 | 0 |
+| `encoder.body.layers.1.norm2` | LayerNorm | 4×16 | 32 |
+| `encoder.body.layers.1.linear1` | Linear | 4×32 | 544 |
+| `encoder.body.layers.1.dropout` | Dropout | 4×32 | 0 |
+| `encoder.body.layers.1.linear2` | Linear | 4×16 | 528 |
+| `encoder.body.layers.1.dropout2` | Dropout | 4×16 | 0 |
+| `encoder.body.norm` | LayerNorm | 4×16 | 32 |
+| `encoder.reduce` | Linear | 16 | 1040 |
+| `head` | Linear | 1 | 65 |
 
 ### `tft`
 
 Variable selection, gated networks, LSTM, one attention step (TFT, much reduced).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 19,445 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=256, dropout=0.0804, heads=4, learning_rate=0.000948, lookback=24, optimizer=adam, weight_decay=1.87e-06, width=16.  
+Input 24×4, output 1; 5,125 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.select` | Linear | 12×4 | 20 |
-| `encoder.embed.0` | Linear | 12×32 | 64 |
-| `encoder.variable.first` | Linear | 12×32 | 1056 |
-| `encoder.variable.drop` | Dropout | 12×32 | 0 |
-| `encoder.variable.second` | Linear | 12×64 | 2112 |
-| `encoder.variable.norm` | LayerNorm | 12×32 | 64 |
-| `encoder.embed.1` | Linear | 12×32 | 64 |
-| `encoder.variable.first` | Linear | 12×32 | 1056 |
-| `encoder.variable.drop` | Dropout | 12×32 | 0 |
-| `encoder.variable.second` | Linear | 12×64 | 2112 |
-| `encoder.variable.norm` | LayerNorm | 12×32 | 64 |
-| `encoder.embed.2` | Linear | 12×32 | 64 |
-| `encoder.variable.first` | Linear | 12×32 | 1056 |
-| `encoder.variable.drop` | Dropout | 12×32 | 0 |
-| `encoder.variable.second` | Linear | 12×64 | 2112 |
-| `encoder.variable.norm` | LayerNorm | 12×32 | 64 |
-| `encoder.embed.3` | Linear | 12×32 | 64 |
-| `encoder.variable.first` | Linear | 12×32 | 1056 |
-| `encoder.variable.drop` | Dropout | 12×32 | 0 |
-| `encoder.variable.second` | Linear | 12×64 | 2112 |
-| `encoder.variable.norm` | LayerNorm | 12×32 | 64 |
-| `encoder.lstm` | LSTM | 12×32 | 8448 |
-| `encoder.attention` | MultiheadAttention | 1×32 | 3168 |
-| `encoder.output.first` | Linear | 32 | 1056 |
-| `encoder.output.drop` | Dropout | 32 | 0 |
-| `encoder.output.second` | Linear | 64 | 2112 |
-| `encoder.output.norm` | LayerNorm | 32 | 64 |
-| `head` | Linear | 1 | 33 |
+| `encoder.select` | Linear | 24×4 | 20 |
+| `encoder.embed.0` | Linear | 24×16 | 32 |
+| `encoder.variable.first` | Linear | 24×16 | 272 |
+| `encoder.variable.drop` | Dropout | 24×16 | 0 |
+| `encoder.variable.second` | Linear | 24×32 | 544 |
+| `encoder.variable.norm` | LayerNorm | 24×16 | 32 |
+| `encoder.embed.1` | Linear | 24×16 | 32 |
+| `encoder.variable.first` | Linear | 24×16 | 272 |
+| `encoder.variable.drop` | Dropout | 24×16 | 0 |
+| `encoder.variable.second` | Linear | 24×32 | 544 |
+| `encoder.variable.norm` | LayerNorm | 24×16 | 32 |
+| `encoder.embed.2` | Linear | 24×16 | 32 |
+| `encoder.variable.first` | Linear | 24×16 | 272 |
+| `encoder.variable.drop` | Dropout | 24×16 | 0 |
+| `encoder.variable.second` | Linear | 24×32 | 544 |
+| `encoder.variable.norm` | LayerNorm | 24×16 | 32 |
+| `encoder.embed.3` | Linear | 24×16 | 32 |
+| `encoder.variable.first` | Linear | 24×16 | 272 |
+| `encoder.variable.drop` | Dropout | 24×16 | 0 |
+| `encoder.variable.second` | Linear | 24×32 | 544 |
+| `encoder.variable.norm` | LayerNorm | 24×16 | 32 |
+| `encoder.lstm` | LSTM | 24×16 | 2176 |
+| `encoder.attention` | MultiheadAttention | 1×16 | 816 |
+| `encoder.output.first` | Linear | 16 | 272 |
+| `encoder.output.drop` | Dropout | 16 | 0 |
+| `encoder.output.second` | Linear | 32 | 544 |
+| `encoder.output.norm` | LayerNorm | 16 | 32 |
+| `head` | Linear | 1 | 17 |
 
 ### `transformer`
 
 Pre-norm transformer encoder over the window's months; the last position.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 17,345 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=32, depth=1, dropout=0.375, heads=2, learning_rate=0.000213, lookback=6, optimizer=adamw, weight_decay=0.00335, width=128.  
+Input 6×4, output 1; 133,505 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.embed` | Linear | 12×32 | 160 |
-| `encoder.body.layers.0.norm1` | LayerNorm | 12×32 | 64 |
-| `encoder.body.layers.0.self_attn` | MultiheadAttention | 12×32 | 3168 |
-| `encoder.body.layers.0.dropout1` | Dropout | 12×32 | 0 |
-| `encoder.body.layers.0.norm2` | LayerNorm | 12×32 | 64 |
-| `encoder.body.layers.0.linear1` | Linear | 12×64 | 2112 |
-| `encoder.body.layers.0.dropout` | Dropout | 12×64 | 0 |
-| `encoder.body.layers.0.linear2` | Linear | 12×32 | 2080 |
-| `encoder.body.layers.0.dropout2` | Dropout | 12×32 | 0 |
-| `encoder.body.layers.1.norm1` | LayerNorm | 12×32 | 64 |
-| `encoder.body.layers.1.self_attn` | MultiheadAttention | 12×32 | 3168 |
-| `encoder.body.layers.1.dropout1` | Dropout | 12×32 | 0 |
-| `encoder.body.layers.1.norm2` | LayerNorm | 12×32 | 64 |
-| `encoder.body.layers.1.linear1` | Linear | 12×64 | 2112 |
-| `encoder.body.layers.1.dropout` | Dropout | 12×64 | 0 |
-| `encoder.body.layers.1.linear2` | Linear | 12×32 | 2080 |
-| `encoder.body.layers.1.dropout2` | Dropout | 12×32 | 0 |
-| `encoder.body.norm` | LayerNorm | 12×32 | 64 |
-| `head` | Linear | 1 | 33 |
+| `encoder.embed` | Linear | 6×128 | 640 |
+| `encoder.body.layers.0.norm1` | LayerNorm | 6×128 | 256 |
+| `encoder.body.layers.0.self_attn` | MultiheadAttention | 6×128 | 49536 |
+| `encoder.body.layers.0.dropout1` | Dropout | 6×128 | 0 |
+| `encoder.body.layers.0.norm2` | LayerNorm | 6×128 | 256 |
+| `encoder.body.layers.0.linear1` | Linear | 6×256 | 33024 |
+| `encoder.body.layers.0.dropout` | Dropout | 6×256 | 0 |
+| `encoder.body.layers.0.linear2` | Linear | 6×128 | 32896 |
+| `encoder.body.layers.0.dropout2` | Dropout | 6×128 | 0 |
+| `encoder.body.norm` | LayerNorm | 6×128 | 256 |
+| `head` | Linear | 1 | 129 |
 
 ### `s4d`
 
 Diagonal state-space layers (the S4D idea), from the repository's model zoo.
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 1,985 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=32, depth=3, dropout=0.169, learning_rate=0.00508, lookback=24, optimizer=adam, weight_decay=2.78e-07, width=64.  
+Input 24×4, output 1; 5,761 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.embed` | Linear | 12×32 | 160 |
-| `encoder.blocks.0.norm` | LayerNorm | 12×32 | 64 |
-| `encoder.blocks.1.norm` | LayerNorm | 12×32 | 64 |
-| `head` | Linear | 1 | 33 |
+| `encoder.embed` | Linear | 24×64 | 320 |
+| `encoder.blocks.0.norm` | LayerNorm | 24×64 | 128 |
+| `encoder.blocks.1.norm` | LayerNorm | 24×64 | 128 |
+| `encoder.blocks.2.norm` | LayerNorm | 24×64 | 128 |
+| `head` | Linear | 1 | 65 |
 
 ### `ssm_selective`
 
 The same, input-dependent step (the idea behind Mamba, not its kernel).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 4,033 trainable parameters.
+Setting (as chosen for N2 (track B)): batch=256, depth=3, dropout=0.331, learning_rate=0.00136, lookback=6, optimizer=adamw, weight_decay=5.73e-05, width=16.  
+Input 6×4, output 1; 2,209 trainable parameters.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.embed` | Linear | 12×32 | 160 |
-| `encoder.blocks.0.dt_proj` | Linear | 12×32 | 1056 |
-| `encoder.blocks.0.norm` | LayerNorm | 12×32 | 64 |
-| `encoder.blocks.1.dt_proj` | Linear | 12×32 | 1056 |
-| `encoder.blocks.1.norm` | LayerNorm | 12×32 | 64 |
-| `head` | Linear | 1 | 33 |
+| `encoder.embed` | Linear | 6×16 | 80 |
+| `encoder.blocks.0.dt_proj` | Linear | 6×16 | 272 |
+| `encoder.blocks.0.norm` | LayerNorm | 6×16 | 32 |
+| `encoder.blocks.1.dt_proj` | Linear | 6×16 | 272 |
+| `encoder.blocks.1.norm` | LayerNorm | 6×16 | 32 |
+| `encoder.blocks.2.dt_proj` | Linear | 6×16 | 272 |
+| `encoder.blocks.2.norm` | LayerNorm | 6×16 | 32 |
+| `head` | Linear | 1 | 17 |
 
 ### `hybrid_mlp`
 
 Encoder, projection, variational circuit, linear head (above).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 2,849 trainable parameters; circuit: 4 qubits × 2 layers = 24 angles.
+Setting (as chosen for N2 (track B)): activation=relu, batch=32, depth=2, dropout=0.276, entanglement=linear, learning_rate=0.000231, lookback=6, n_qubits=2, optimizer=adamw, q_layers=2, reupload=True, weight_decay=8.04e-06, width=16.  
+Input 6×4, output 1; 753 trainable parameters; circuit: 2 qubits × 2 layers = 12 angles.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.body.0` | Linear | 32 | 1568 |
-| `encoder.body.1` | GELU | 32 | 0 |
-| `encoder.body.2` | Dropout | 32 | 0 |
-| `encoder.body.3` | Linear | 32 | 1056 |
-| `encoder.body.4` | GELU | 32 | 0 |
-| `encoder.body.5` | Dropout | 32 | 0 |
-| `norm` | LayerNorm | 32 | 64 |
-| `bottleneck` | Linear | 4 | 132 |
-| `head` | Linear | 1 | 5 |
+| `encoder.body.0` | Linear | 16 | 400 |
+| `encoder.body.1` | ReLU | 16 | 0 |
+| `encoder.body.2` | Dropout | 16 | 0 |
+| `encoder.body.3` | Linear | 16 | 272 |
+| `encoder.body.4` | ReLU | 16 | 0 |
+| `encoder.body.5` | Dropout | 16 | 0 |
+| `norm` | LayerNorm | 16 | 32 |
+| `bottleneck` | Linear | 2 | 34 |
+| `head` | Linear | 1 | 3 |
 
 ### `hybrid_gru`
 
 Encoder, projection, variational circuit, linear head (above).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 3,873 trainable parameters; circuit: 4 qubits × 2 layers = 24 angles.
+Setting (as chosen for N2 (track B)): batch=64, dropout=0.17, entanglement=ring, learning_rate=0.000272, lookback=6, n_qubits=8, optimizer=adamw, q_layers=4, reupload=True, weight_decay=2.49e-07, width=16.  
+Input 6×4, output 1; 1,329 trainable parameters; circuit: 8 qubits × 4 layers = 96 angles.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.rnn` | GRU | 12×32 | 3648 |
-| `encoder.drop` | Dropout | 32 | 0 |
-| `norm` | LayerNorm | 32 | 64 |
-| `bottleneck` | Linear | 4 | 132 |
-| `head` | Linear | 1 | 5 |
+| `encoder.rnn` | GRU | 6×16 | 1056 |
+| `encoder.drop` | Dropout | 16 | 0 |
+| `norm` | LayerNorm | 16 | 32 |
+| `bottleneck` | Linear | 8 | 136 |
+| `head` | Linear | 1 | 9 |
 
 ### `hybrid_lstm`
 
 Encoder, projection, variational circuit, linear head (above).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 5,089 trainable parameters; circuit: 4 qubits × 2 layers = 24 angles.
+Setting (as chosen for N2 (track B)): batch=32, dropout=0.0167, entanglement=full, learning_rate=0.00157, lookback=12, n_qubits=6, optimizer=adam, q_layers=4, reupload=True, weight_decay=8.4e-07, width=16.  
+Input 12×4, output 1; 1,621 trainable parameters; circuit: 6 qubits × 4 layers = 72 angles.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.rnn` | LSTM | 12×32 | 4864 |
-| `encoder.drop` | Dropout | 32 | 0 |
-| `norm` | LayerNorm | 32 | 64 |
-| `bottleneck` | Linear | 4 | 132 |
-| `head` | Linear | 1 | 5 |
+| `encoder.rnn` | LSTM | 12×16 | 1408 |
+| `encoder.drop` | Dropout | 16 | 0 |
+| `norm` | LayerNorm | 16 | 32 |
+| `bottleneck` | Linear | 6 | 102 |
+| `head` | Linear | 1 | 7 |
 
 ### `hybrid_cnn`
 
 Encoder, projection, variational circuit, linear head (above).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 3,937 trainable parameters; circuit: 4 qubits × 2 layers = 24 angles.
+Setting (as chosen for N2 (track B)): batch=32, depth=2, dropout=0.346, entanglement=ring, kernel=5, learning_rate=0.00937, lookback=6, n_qubits=4, optimizer=adamw, q_layers=4, reupload=True, weight_decay=5.24e-06, width=32.  
+Input 6×4, output 1; 6,265 trainable parameters; circuit: 4 qubits × 4 layers = 48 angles.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.body.0` | Conv1d | 32×12 | 416 |
-| `encoder.body.1` | ReLU | 32×12 | 0 |
-| `encoder.body.2` | Dropout | 32×12 | 0 |
-| `encoder.body.3` | Conv1d | 32×12 | 3104 |
-| `encoder.body.4` | ReLU | 32×12 | 0 |
-| `encoder.body.5` | Dropout | 32×12 | 0 |
+| `encoder.body.0` | Conv1d | 32×6 | 672 |
+| `encoder.body.1` | ReLU | 32×6 | 0 |
+| `encoder.body.2` | Dropout | 32×6 | 0 |
+| `encoder.body.3` | Conv1d | 32×6 | 5152 |
+| `encoder.body.4` | ReLU | 32×6 | 0 |
+| `encoder.body.5` | Dropout | 32×6 | 0 |
 | `norm` | LayerNorm | 64 | 128 |
 | `bottleneck` | Linear | 4 | 260 |
 | `head` | Linear | 1 | 5 |
@@ -547,57 +556,64 @@ Input 12×4, output 1; 3,937 trainable parameters; circuit: 4 qubits × 2 layers
 
 Encoder, projection, variational circuit, linear head (above).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 10,113 trainable parameters; circuit: 4 qubits × 2 layers = 24 angles.
+Setting (as chosen for N2 (track B)): batch=32, depth=3, dropout=0.379, entanglement=linear, kernel=3, learning_rate=6.11e-05, lookback=6, n_qubits=8, optimizer=adamw, q_layers=1, reupload=True, weight_decay=0.000548, width=128.  
+Input 6×4, output 1; 250,025 trainable parameters; circuit: 8 qubits × 1 layers = 24 angles.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.body.0.body.0.conv` | Conv1d | 32×12 | 416 |
-| `encoder.body.0.body.1` | ReLU | 32×12 | 0 |
-| `encoder.body.0.body.2` | Dropout | 32×12 | 0 |
-| `encoder.body.0.body.3.conv` | Conv1d | 32×12 | 3104 |
-| `encoder.body.0.body.4` | ReLU | 32×12 | 0 |
-| `encoder.body.0.body.5` | Dropout | 32×12 | 0 |
-| `encoder.body.0.match` | Conv1d | 32×12 | 160 |
-| `encoder.body.1.body.0.conv` | Conv1d | 32×12 | 3104 |
-| `encoder.body.1.body.1` | ReLU | 32×12 | 0 |
-| `encoder.body.1.body.2` | Dropout | 32×12 | 0 |
-| `encoder.body.1.body.3.conv` | Conv1d | 32×12 | 3104 |
-| `encoder.body.1.body.4` | ReLU | 32×12 | 0 |
-| `encoder.body.1.body.5` | Dropout | 32×12 | 0 |
-| `encoder.body.1.match` | Identity | 32×12 | 0 |
-| `norm` | LayerNorm | 32 | 64 |
-| `bottleneck` | Linear | 4 | 132 |
-| `head` | Linear | 1 | 5 |
+| `encoder.body.0.body.0.conv` | Conv1d | 128×6 | 1664 |
+| `encoder.body.0.body.1` | ReLU | 128×6 | 0 |
+| `encoder.body.0.body.2` | Dropout | 128×6 | 0 |
+| `encoder.body.0.body.3.conv` | Conv1d | 128×6 | 49280 |
+| `encoder.body.0.body.4` | ReLU | 128×6 | 0 |
+| `encoder.body.0.body.5` | Dropout | 128×6 | 0 |
+| `encoder.body.0.match` | Conv1d | 128×6 | 640 |
+| `encoder.body.1.body.0.conv` | Conv1d | 128×6 | 49280 |
+| `encoder.body.1.body.1` | ReLU | 128×6 | 0 |
+| `encoder.body.1.body.2` | Dropout | 128×6 | 0 |
+| `encoder.body.1.body.3.conv` | Conv1d | 128×6 | 49280 |
+| `encoder.body.1.body.4` | ReLU | 128×6 | 0 |
+| `encoder.body.1.body.5` | Dropout | 128×6 | 0 |
+| `encoder.body.1.match` | Identity | 128×6 | 0 |
+| `encoder.body.2.body.0.conv` | Conv1d | 128×6 | 49280 |
+| `encoder.body.2.body.1` | ReLU | 128×6 | 0 |
+| `encoder.body.2.body.2` | Dropout | 128×6 | 0 |
+| `encoder.body.2.body.3.conv` | Conv1d | 128×6 | 49280 |
+| `encoder.body.2.body.4` | ReLU | 128×6 | 0 |
+| `encoder.body.2.body.5` | Dropout | 128×6 | 0 |
+| `encoder.body.2.match` | Identity | 128×6 | 0 |
+| `norm` | LayerNorm | 128 | 256 |
+| `bottleneck` | Linear | 8 | 1032 |
+| `head` | Linear | 1 | 9 |
 
 ### `hybrid_transformer`
 
 Encoder, projection, variational circuit, linear head (above).
 
-Setting (an example setting): activation=gelu, depth=2, dropout=0.1, entanglement=ring, heads=2, kernel=3, lookback=12, n_qubits=4, patch=3, q_layers=2, reupload=False, width=32.  
-Input 12×4, output 1; 17,537 trainable parameters; circuit: 4 qubits × 2 layers = 24 angles.
+Setting (as chosen for N2 (track B)): batch=256, depth=2, dropout=0.0846, entanglement=linear, heads=4, learning_rate=0.00245, lookback=6, n_qubits=4, optimizer=adamw, q_layers=4, reupload=False, weight_decay=0.00594, width=16.  
+Input 6×4, output 1; 4,713 trainable parameters; circuit: 4 qubits × 4 layers = 48 angles.
 
 | module | type | output | own parameters |
 | --- | --- | --- | --- |
-| `encoder.embed` | Linear | 12×32 | 160 |
-| `encoder.body.layers.0.norm1` | LayerNorm | 12×32 | 64 |
-| `encoder.body.layers.0.self_attn` | MultiheadAttention | 12×32 | 3168 |
-| `encoder.body.layers.0.dropout1` | Dropout | 12×32 | 0 |
-| `encoder.body.layers.0.norm2` | LayerNorm | 12×32 | 64 |
-| `encoder.body.layers.0.linear1` | Linear | 12×64 | 2112 |
-| `encoder.body.layers.0.dropout` | Dropout | 12×64 | 0 |
-| `encoder.body.layers.0.linear2` | Linear | 12×32 | 2080 |
-| `encoder.body.layers.0.dropout2` | Dropout | 12×32 | 0 |
-| `encoder.body.layers.1.norm1` | LayerNorm | 12×32 | 64 |
-| `encoder.body.layers.1.self_attn` | MultiheadAttention | 12×32 | 3168 |
-| `encoder.body.layers.1.dropout1` | Dropout | 12×32 | 0 |
-| `encoder.body.layers.1.norm2` | LayerNorm | 12×32 | 64 |
-| `encoder.body.layers.1.linear1` | Linear | 12×64 | 2112 |
-| `encoder.body.layers.1.dropout` | Dropout | 12×64 | 0 |
-| `encoder.body.layers.1.linear2` | Linear | 12×32 | 2080 |
-| `encoder.body.layers.1.dropout2` | Dropout | 12×32 | 0 |
-| `encoder.body.norm` | LayerNorm | 12×32 | 64 |
-| `norm` | LayerNorm | 32 | 64 |
-| `bottleneck` | Linear | 4 | 132 |
+| `encoder.embed` | Linear | 6×16 | 80 |
+| `encoder.body.layers.0.norm1` | LayerNorm | 6×16 | 32 |
+| `encoder.body.layers.0.self_attn` | MultiheadAttention | 6×16 | 816 |
+| `encoder.body.layers.0.dropout1` | Dropout | 6×16 | 0 |
+| `encoder.body.layers.0.norm2` | LayerNorm | 6×16 | 32 |
+| `encoder.body.layers.0.linear1` | Linear | 6×32 | 544 |
+| `encoder.body.layers.0.dropout` | Dropout | 6×32 | 0 |
+| `encoder.body.layers.0.linear2` | Linear | 6×16 | 528 |
+| `encoder.body.layers.0.dropout2` | Dropout | 6×16 | 0 |
+| `encoder.body.layers.1.norm1` | LayerNorm | 6×16 | 32 |
+| `encoder.body.layers.1.self_attn` | MultiheadAttention | 6×16 | 816 |
+| `encoder.body.layers.1.dropout1` | Dropout | 6×16 | 0 |
+| `encoder.body.layers.1.norm2` | LayerNorm | 6×16 | 32 |
+| `encoder.body.layers.1.linear1` | Linear | 6×32 | 544 |
+| `encoder.body.layers.1.dropout` | Dropout | 6×32 | 0 |
+| `encoder.body.layers.1.linear2` | Linear | 6×16 | 528 |
+| `encoder.body.layers.1.dropout2` | Dropout | 6×16 | 0 |
+| `encoder.body.norm` | LayerNorm | 6×16 | 32 |
+| `norm` | LayerNorm | 16 | 32 |
+| `bottleneck` | Linear | 4 | 68 |
 | `head` | Linear | 1 | 5 |
 

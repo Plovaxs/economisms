@@ -1,0 +1,122 @@
+{
+ "n1_inflation": {
+  "D_against_C": {
+   "diebold_mariano_p": 0.07693956884798313,
+   "difference": 0.03212796169628252,
+   "interval90_high": 0.061606087441545734,
+   "interval90_low": 0.0013690623533235957,
+   "interval95_high": 0.06851084646317233,
+   "interval95_low": -0.003610960449843364,
+   "margin": 0.009576565793284924,
+   "minimum_detectable_relative_difference": 0.1071749584890237,
+   "p_value": 0.08054597270136493,
+   "relative_difference": 0.06709704165309574,
+   "standard_error": 0.018317630224613246
+  },
+  "H_against_K": {
+   "diebold_mariano_p": 0.27230533986242234,
+   "difference": 0.02361642261716552,
+   "interval90_high": 0.06212753611716923,
+   "interval90_low": -0.007244531291959279,
+   "interval95_high": 0.0703507890158217,
+   "interval95_low": -0.012343766174666735,
+   "margin": 0.010887882174541327,
+   "minimum_detectable_relative_difference": 0.10957392548669112,
+   "p_value": 0.26038698065096744,
+   "relative_difference": 0.04338111349585835,
+   "standard_error": 0.021292016790848113
+  },
+  "models": {
+   "C": "sarima",
+   "D": "dilated_cnn",
+   "H": "hybrid_tcn",
+   "K": "hybrid_tcn:classical"
+  },
+  "test_loss": {
+   "C": 0.4788282896642462,
+   "D": 0.5109562513605286,
+   "H": 0.568010531344232,
+   "K": 0.5443941087270664
+  }
+ },
+ "n2_volatility": {
+  "D_against_C": {
+   "diebold_mariano_p": 0.5179788343442816,
+   "difference": -0.010526016857234397,
+   "interval90_high": 0.014765147145029139,
+   "interval90_low": -0.038254722179108434,
+   "interval95_high": 0.0187851050304357,
+   "interval95_low": -0.044623343304998446,
+   "margin": 0.009412013807076815,
+   "minimum_detectable_relative_difference": 0.097050608748568,
+   "p_value": 0.5244737763111844,
+   "relative_difference": -0.02236719382906126,
+   "standard_error": 0.016302228888507422
+  },
+  "H_against_K": {
+   "diebold_mariano_p": 0.7567966257335516,
+   "difference": 0.00249774382152672,
+   "interval90_high": 0.017953262693300106,
+   "interval90_low": -0.008448016867159128,
+   "interval95_high": 0.021156998778169515,
+   "interval95_low": -0.01011835343463728,
+   "margin": 0.009201982144522195,
+   "minimum_detectable_relative_difference": 0.04947839863258283,
+   "p_value": 0.76061196940153,
+   "relative_difference": 0.0054287082550221865,
+   "standard_error": 0.008125744985605853
+  },
+  "models": {
+   "C": "xgboost",
+   "D": "gru",
+   "H": "hybrid_lstm",
+   "K": "hybrid_lstm:classical"
+  },
+  "test_loss": {
+   "C": 0.4706006903538408,
+   "D": 0.46007467349660636,
+   "H": 0.46259685104763637,
+   "K": 0.46009910722610975
+  }
+ },
+ "n3_return": {
+  "D_against_C": {
+   "diebold_mariano_p": 0.45321994272860255,
+   "difference": -0.006149318914336918,
+   "interval90_high": 0.004985066723214492,
+   "interval90_low": -0.021761400082542796,
+   "interval95_high": 0.007023844959697447,
+   "interval95_low": -0.0249564992526128,
+   "margin": 0.015434644192447807,
+   "minimum_detectable_relative_difference": 0.029630083630682827,
+   "p_value": 0.4462276886155692,
+   "relative_difference": -0.007968203008328224,
+   "standard_error": 0.00816198263888792
+  },
+  "H_against_K": {
+   "diebold_mariano_p": 0.7953964615548915,
+   "difference": -0.0021889176276680745,
+   "interval90_high": 0.011133210078263822,
+   "interval90_low": -0.016926956399229073,
+   "interval95_high": 0.014086609247157917,
+   "interval95_low": -0.01947658880818041,
+   "margin": 0.01541825417699665,
+   "minimum_detectable_relative_difference": 0.030954263230035386,
+   "p_value": 0.7927603619819009,
+   "relative_difference": -0.002839384540610107,
+   "standard_error": 0.008517690185840749
+  },
+  "models": {
+   "C": "arima",
+   "D": "ssm_selective",
+   "H": "hybrid_transformer",
+   "K": "hybrid_transformer:classical"
+  },
+  "test_loss": {
+   "C": 0.7717322096223903,
+   "D": 0.7655828907080532,
+   "H": 0.7687237912221644,
+   "K": 0.7709127088498324
+  }
+ }
+}

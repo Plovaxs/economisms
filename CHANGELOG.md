@@ -16,6 +16,18 @@ semantic-version history that never happened before `0.2.0`. Newest first.
 
 ## [Unreleased]
 
+- **Second model arena, written for the supervisor's feedback (PR-245).** The question was why deep-learning and hybrid
+  quantum-classical models did not beat classical ones. A second arena was pre-registered and run (`docs/arena_v2/`):
+  22 deep networks, 6 hybrids with 4 controls each, 2 quantum-only, 12 econometric and 11 machine-learning models on
+  three new panels. **No deep model was measurably better than the best classical model**; the circuit made the
+  inflation hybrid clearly worse and made no difference in the other two panels. A much larger search (Track L) is
+  still running and is not part of this result. Available as `econosim arena2`, in the Model Arena page and as
+  Finding 36.
+- **Coverage gate repaired (PR-246).** CI on `main` had been red for nine commits, on coverage only (89% against 94%),
+  because the second arena's code had almost no tests. 118 tests were added; the floor was not lowered. Local full
+  suite: 5,803 passed, 94.42% total. Whether CI is green on the pushed commit is recorded in
+  `docs/arena_v2/TEST_EXECUTION_REPORT.md` once the run has finished.
+
 ## [0.6.1] -- 2026-12-16 -- a desktop crash fix on Python 3.11, updated dependencies, and the model arena
 
 **If you run the desktop app on Python 3.11, upgrade:** releases 0.5.0 to 0.6.0 can abort while drawing.

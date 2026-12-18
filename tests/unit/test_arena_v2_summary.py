@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -60,3 +61,24 @@ def test_the_summary_module_does_not_pull_in_the_numerical_libraries() -> None:
         "sys.exit(1 if heavy & set(sys.modules) else 0)"
     )
     assert subprocess.run([sys.executable, "-I", "-c", code], check=False).returncode == 0
+
+
+def test_the_command_rebuilds_the_summary_from_the_results(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    target = tmp_path / "data" / "arena-v2.json"
+    monkeypatch.setattr(summary, "SUMMARY", target)
+    monkeypatch.setitem(summary.TITLES, "e_nothing", "a problem with no result")
+    assert summary.main(["--write"]) == 0
+    assert "written" in capsys.readouterr().out
+    assert json.loads(target.read_text(encoding="utf-8")) == json.loads(json.dumps(summary.build()))
+    assert summary.main(["--top", "2"]) == 0
+    assert "Recorded results" in capsys.readouterr().out
+
+
+def test_the_command_says_so_when_the_recorded_summary_is_not_there(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(summary, "SUMMARY", tmp_path / "missing.json")
+    assert summary.main([]) == 2
+    assert "source checkout" in capsys.readouterr().err

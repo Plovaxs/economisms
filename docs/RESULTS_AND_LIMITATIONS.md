@@ -1614,6 +1614,28 @@ had been seen, so it tests the result and does not replace the rule.
 - *The quantum part.* The one case where it helped (market return, MLP hybrid) holds with ten seeds and not under yearly
   refit. The variational circuit on volatility is worse than its control with three seeds, ten seeds and yearly refit.
 
+## Finding 36 (PR-245): the second model arena, pre-registered, with stronger baselines and tuned networks: still no deep, quantum or hybrid model measurably better than the best classical one, and the circuit made one hybrid clearly worse
+
+The supervisor's question was why deep-learning and hybrid models did not beat classical ones, and whether they had been implemented and tuned properly. The first arena (Finding 35) was left untouched and a second one was written, with its protocol and its expectations committed before any new model was fitted
+([docs/arena_v2/PROTOCOL.md](./arena_v2/PROTOCOL.md)). It has 22 deep networks, 6 hybrid quantum-classical models (each with 4 controls), 2 quantum-only models, 12 econometric and 11 machine-learning models, and three panels the repository had not read: inflation in 18 countries, realised volatility of 15 daily series and excess return of 15 series. There were 339 searches of 30 draws each and 362 final evaluations (networks refitted with 5 seeds), with no failed job. Champions were fixed from validation losses and committed before any test prediction.
+
+| Pre-specified comparison | Difference in loss | Decision |
+| --- | --- | --- |
+| H1 inflation: best deep (`dilated_cnn`) against best classical (`sarima`) | +4.4% | inconclusive |
+| H2 volatility: `gru` against `xgboost` | -1.3% | inconclusive |
+| H3 excess return: `ssm_selective` against `arima` | -0.6% | inconclusive |
+| H4 inflation: hybrid TCN against the same network with a classical layer in place of the circuit | +13.2% (Holm p 0.0003) | **worse** |
+| H5 volatility: hybrid LSTM against its control | -0.3% | equivalent |
+| H6 excess return: hybrid transformer against its control | +0.3% | equivalent |
+
+**No deep model was measurably better than the best classical model, and the circuit did not help.** The one significant result goes against the quantum part. It does not show that deep learning is worse: in two of the three panels the difference is inside the noise, and the panels could detect differences of only 11%, 5% and 2%. Across the 18 trained-circuit-against-classical-layer comparisons, 10 were equivalent, 5 inconclusive, 3 worse and none better.
+
+**What was checked in the implementation** (details in [IMPLEMENTATION_AUDIT.md](./arena_v2/IMPLEMENTATION_AUDIT.md)): every network passes gradient checks and can memorise a handful of targets; the circuit agrees with PennyLane and obeys the parameter-shift rule; no test-period value reaches development; positive controls are found. The audit also found three defects in this study's own code before any test prediction was made, and one training choice in the first arena, all of which are written down.
+
+**Added afterwards:** a walk-forward re-evaluation and a training-set-size experiment (in the inflation panel the dilated CNN improves with more countries, loss 0.598 to 0.500, and closes most of its gap to the SVR but does not overtake it; one run per size), and a robustness track (Track L) that gives every searched model up to 300 draws and the classical machine-learning models up to 3,000, with its own protocol section written before its first draw. **Track L has not finished and its test results have not been read; nothing here depends on it.**
+
+**Not shown.** The synthetic tests and the real-data panels cannot say deep learning never wins; they say that, on these panels and this budget, it did not. The circuits are classically simulated without noise, so nothing is said about quantum hardware. Real-time data vintages (FRED/ALFRED) were not reachable, so the data are latest revisions. Fidelity to the original published architectures is not verified. Report: [RESULTS_AND_LIMITATIONS.md](./arena_v2/RESULTS_AND_LIMITATIONS.md); matrix of the supervisor's requests with status: [SUPERVISOR_FEEDBACK_RESPONSE.md](./arena_v2/SUPERVISOR_FEEDBACK_RESPONSE.md).
+
 ## Known limitations that are not findings, just open scope
 
 
