@@ -112,8 +112,52 @@ Nothing in this protocol is fitted while the Track L search runs. Data download 
 run before. Searches run after Track L ends, panel by panel, with the same worker limits. If compute runs out, the
 panels already finished are reported and the rest are listed as not run.
 
+## 8. Economic structure as inputs (added before any panel was built)
+
+The owner asked that the models learn from economic theory, across branches of economics, for every task. That is
+done in three ways, each one measured rather than assumed to help (Findings 12 and 14 of this repository found
+that more inputs often hurt).
+
+**8.1 Theory-derived inputs (E-features).** Each panel gets, beside its raw lags (R-features), inputs that a
+branch of economics says should carry information. Every one is computed only from values published by the
+forecast date, and only from training-part statistics where a statistic is needed (for example a filter's
+trend is one-sided).
+
+| Panel | Branch | E-features |
+|---|---|---|
+| T01 PPI | price theory, input-output | the all-commodities index's own momentum and its gap to a 12-month mean; upstream groups (farm, fuels, metals) leading downstream ones; commodity prices from T06 lagged one month |
+| T02 unemployment | labour economics | Okun's law (lagged GDP growth from T03 where the country has it); unemployment gap to a one-sided HP trend; Sahm-rule indicator; seasonal terms |
+| T03 GDP | macroeconomics, business cycles | lagged growth, its four-quarter mean, the unemployment change from T02, the term spread where the country has one in the sources, a one-sided output-gap estimate |
+| T04, T05 FX | international finance | uncovered interest parity and carry (where short rates are in the sources), purchasing power parity deviation from relative CPI where available, 1-, 3- and 12-month momentum, the dollar's broad move (cross-sectional mean); HAR terms (daily, weekly, monthly volatility) for T05 |
+| T06 commodities | resource economics | futures-free carry proxy (own momentum), cross-commodity group means, the dollar's move from T04, 12-month mean reversion |
+| T07 rates | term-structure theory, monetary economics | level, slope and curvature (Nelson-Siegel-style principal components of the curve), a Taylor-rule gap from inflation and unemployment where available, the expectations-hypothesis forward spread |
+| T08 policy | monetary economics | Taylor-rule gap, inflation and unemployment changes since the last meeting, the term spread, the previous decision |
+| T09 crisis | financial economics, macro-finance | credit growth and the credit-to-GDP gap (Schularick-Taylor), house-price growth, current account, public debt, real interest rate, global credit boom (cross-country mean) |
+| T10 sovereign | public finance | debt dynamics: interest rate minus growth (r − g) times debt plus the primary balance where available; inflation; banking crisis indicator |
+| T11 credit | microeconomics of credit, behavioural finance | utilisation ratio, payment-to-bill ratios, repayment-delay persistence, months in arrears trend |
+| T12 liquidity | market microstructure | lagged liquidity, market return and volatility from N2 and N3's sources, its own HAR-style terms |
+| T13 systemic | banking theory | lagged failure counts, the term spread, recession indicator, credit growth where available |
+| T14 consumer | consumption theory | permanent-income proxy (12-month mean growth), seasonal terms, unemployment change (US, T02), the policy rate change (T07) |
+| T15 sentiment | economic language | lexicon counts from the Loughran-McDonald finance word classes if the list can be obtained under its licence; otherwise none (text models read the words directly) |
+| T16 VaR | financial econometrics | GARCH and HAR volatility forecasts as inputs, leverage term (negative returns), realised semivariance |
+| T17 allocation | portfolio theory | each model's own return and risk forecasts; the decision layer is mean-variance |
+| T18 regime | business-cycle theory | yield-curve inversion, Sahm rule, credit spread, a Markov-switching filtered probability (one-sided) as an input |
+
+Inputs that need a source not in the manifest (for example short interest rates for UIP) are downloaded under the same
+rules and added to the manifest; if a source cannot be had, the input is left out and the panel's manifest says so.
+
+**8.2 Theory models as competitors.** Each panel's econometric family is widened with the theory's own model where
+one exists: Phillips-curve regression (T01), Okun regression (T02), random walk and UIP regression (T04, the
+Meese-Rogoff benchmark), Taylor rule (T07, T08), Schularick-Taylor credit logit (T09), debt-dynamics identity (T10),
+Markov-switching model (T18), GARCH and HAR (T05, T16). They go through the same selection as every other model.
+
+**8.3 The ablation that tests it.** Searches use R + E inputs. After champions are fixed, the best model of every
+family is refitted with **R-features only**, with its chosen settings and the same five seeds, and the two are
+compared on the test window (hypothesis **TE**: E-features lower the loss). Holm's correction runs over all TE
+comparisons. A panel where E-features do not help is reported as such.
+
 ## Amendments
 
 | Date | Change | Why | Results seen before the change |
 |---|---|---|---|
-| | | | |
+| 2026-12-19 | Section 8 added: theory-derived inputs, theory models and the TE ablation | the owner asked that models learn from economic theory | the raw files had been downloaded and their structure checked (column names, zip contents, row counts per BLS series); no values had been read and no panel built |
