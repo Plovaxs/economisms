@@ -89,7 +89,7 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] Protocol written before any download (2ac1a1a); economic theory as inputs, theory models and the TE ablation (50e667d)
 - [x] Raw data downloaded and checksummed: 10 files, 32 MB (aad1863)
 - [x] Laeven-Valencia Systemic Banking Crises Database 1970-2025: supplied by the owner, checksummed, Table A1 extracted to CSV (164 episodes) by `tools/extract_laeven_valencia.py`
-- [ ] Download the remaining sources: Census retail trade (T14), IMF balance of payments (T19), short interest rates and CPI for the FX theory inputs (T04, T05), Loughran-McDonald word list if its licence allows (T15)
+- [x] Remaining sources downloaded 2026-12-19: OECD CPI and 3-month rates to 2020-12 (T04, T05), Census retail trade workbook (T14), IMF balance of payments, quarterly GDP and exchange rates (T19; data check passed, 64 countries with 15 years), Loughran-McDonald dictionary (T15, academic licence)
 - [ ] Panel builder: theory inputs computed one-sided, gap and look-ahead checks, split dates written to each panel's manifest **before** any model is fitted
 - [ ] New model code the protocol needs: text models (T15), count models (T13), quantile models (T16), the allocation layer (T17), theory models (Phillips, Okun, UIP, Taylor, Schularick-Taylor logit, Markov switching)
 - [ ] Searches for 19 panels, **after** Track L ends

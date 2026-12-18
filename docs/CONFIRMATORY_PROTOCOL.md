@@ -319,3 +319,4 @@ than the baseline in all three events (estimation only). No rule was changed aft
 | Date | What changed | Why | Effect on the result |
 | --- | --- | --- | --- |
 | none | | | |
+| 2026-12-19 | Nothing changed; disclosure only. While checking that the OECD price dataflow answers (for track T's exchange-rate inputs), the assistant asked for the last observation and saw one US CPI value for 2026-11 (OECD `DF_PRICES_ALL`, not seasonally adjusted, 2015 = 100) | a reachability check printed its answer; it should have printed labels only | none on E2: its extension scores the BLS seasonally adjusted series and 2026-11 is not a usable month (the first is 2026-12, see E2). No value after 2026-11 was seen. Track T asks for CPI only up to 2020-12, so it holds no month of the extension |

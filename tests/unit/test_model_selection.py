@@ -519,6 +519,18 @@ def test_downloads_are_recorded_once_and_the_token_never_reaches_the_command_lin
     assert fetch.main([], directory=tmp_path / "data", manifest=manifest, run=fake) == 0
     assert len(calls) == before  # nothing fetched twice
     assert "files recorded" in capsys.readouterr().out
+    imf = [stdin for argv, stdin in calls if "api.imf.org" in argv[-1]]
+    assert len(imf) == 3 and all(stdin and stdin.startswith(b"Accept: ") for stdin in imf)
+
+
+def test_cpi_and_rate_inputs_stop_before_the_confirmatory_prospective_windows() -> None:
+    """CPI after 2026-10 is reserved by docs/CONFIRMATORY_PROTOCOL.md; track T never holds it."""
+    from prometheus.selection import fetch
+
+    capped = [s for s in fetch.SOURCES if "PRICES" in s.url or "FINMARK" in s.url]
+    assert len(capped) == 2
+    assert all("endPeriod=2020-12" in s.url for s in capped)
+    assert not any("PRICES" in s.url for s in fetch.SOURCES if s not in capped)
 
 
 def test_a_failed_download_leaves_no_file_and_is_reported(

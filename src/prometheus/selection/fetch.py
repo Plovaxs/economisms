@@ -30,6 +30,13 @@ MANIFEST = ROOT / "docs" / "model_selection" / "manifests" / "track_t_data.json"
 AGENT = "Mozilla/5.0 (research data client)"
 OECD = "https://sdmx.oecd.org/public/rest/data/"
 BLS = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+IMF = "https://api.imf.org/external/sdmx/2.1/data/"
+IMF_CSV = "Accept: application/vnd.sdmx.data+csv;version=1.0.0"
+OECD_TERMS = "OECD terms and conditions (free reuse with attribution)"
+IMF_TERMS = "(c) IMF, terms at imf.org/external/terms.htm (use with attribution, not redistributed)"
+# CPI and short rates feed only the exchange-rate inputs (T04, T05), whose data end in 2019. They
+# stop at 2020-12 so no file here holds a month of the confirmatory protocol's prospective windows.
+INPUTS_END = "2020-12"
 PPI_SERIES = ("WPU00000000", *(f"WPU{n:02d}" for n in range(1, 16)))
 PPI_YEARS = (1913, 2026)
 
@@ -41,6 +48,7 @@ class Source:
     url: str
     licence: str
     kaggle: bool = False
+    accept: str | None = None
 
 
 SOURCES: tuple[Source, ...] = (
@@ -49,14 +57,65 @@ SOURCES: tuple[Source, ...] = (
         ("T02",),
         OECD + "OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.N+Y._T.Y_GE15._Z.M"
         "?dimensionAtObservation=AllDimensions&format=csvfile",
-        "OECD terms and conditions (free reuse with attribution)",
+        OECD_TERMS,
     ),
     Source(
         "oecd_qna_real_growth.csv",
         ("T03",),
         OECD + "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,1.1/all"
         "?dimensionAtObservation=AllDimensions&format=csvfile",
-        "OECD terms and conditions (free reuse with attribution)",
+        OECD_TERMS,
+    ),
+    Source(
+        "oecd_cpi_monthly_to_2020.csv",
+        ("T04", "T05"),
+        OECD + "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/.M.N.CPI.IX._T.N._Z"
+        f"?endPeriod={INPUTS_END}&dimensionAtObservation=AllDimensions&format=csvfile",
+        OECD_TERMS,
+    ),
+    Source(
+        "oecd_short_rates_monthly_to_2020.csv",
+        ("T04", "T05"),
+        OECD + "OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/.M.IR3TIB.PA....."
+        f"?endPeriod={INPUTS_END}&dimensionAtObservation=AllDimensions&format=csvfile",
+        OECD_TERMS,
+    ),
+    Source(
+        "census_mrts_1992_present.xlsx",
+        ("T14",),
+        "https://www.census.gov/retail/mrts/www/mrtssales92-present.xlsx",
+        "US government work, public domain",
+    ),
+    Source(
+        "imf_bop_direct_portfolio_quarterly.csv",
+        ("T19",),
+        IMF + "IMF.STA,BOP,21.0.0/.NNAFANIL_T.D_F+P_F.USD.Q?detail=dataonly",
+        IMF_TERMS,
+        accept=IMF_CSV,
+    ),
+    # The USD series of QNEA carry no observations; GDP comes in domestic currency and is turned
+    # into dollars with the period-average rate when the panel is built.
+    Source(
+        "imf_qnea_gdp_domestic_quarterly.csv",
+        ("T19",),
+        IMF + "IMF.STA,QNEA,7.0.0/.B1GQ.V.NSA.XDC.Q?detail=dataonly",
+        IMF_TERMS,
+        accept=IMF_CSV,
+    ),
+    Source(
+        "imf_er_per_dollar_quarterly.csv",
+        ("T19",),
+        IMF + "IMF.STA,ER,4.0.1/.XDC_USD.PA_RT.Q?detail=dataonly",
+        IMF_TERMS,
+        accept=IMF_CSV,
+    ),
+    Source(
+        "loughran_mcdonald_master_dictionary_1993_2025.csv",
+        ("T15",),
+        "https://drive.usercontent.google.com/download?id=1iq2RUf8qGFEAk1g8wQntP3habOnR3fXF"
+        "&export=download&confirm=t",
+        "Loughran-McDonald (sraf.nd.edu): free for academic research; "
+        "commercial use needs a licence",
     ),
     Source(
         "jst_macrohistory_r6.dta",
@@ -147,6 +206,8 @@ def fetch_source(source: Source, directory: Path, run: Runner = _run) -> Path:
             raise RuntimeError("KAGGLE_API_TOKEN is not set")
         url = f"https://www.kaggle.com/api/v1/datasets/download/{source.url}"
         _curl(url, partial, run, header=f"Authorization: Bearer {token}\n")
+    elif source.accept is not None:
+        _curl(source.url, partial, run, header=source.accept + "\n")
     else:
         _curl(source.url, partial, run)
     partial.replace(target)

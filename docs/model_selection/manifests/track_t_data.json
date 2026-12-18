@@ -10,6 +10,46 @@
    "sha256": "074484056176c15c670499c9fa9a0a6e7949b82debd28b387dbcf4bd84113832",
    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/ (POST, series WPU00000000, WPU01, WPU02, WPU03, WPU04, WPU05, WPU06, WPU07, WPU08, WPU09, WPU10, WPU11, WPU12, WPU13, WPU14, WPU15)"
   },
+  "census_mrts_1992_present.xlsx": {
+   "bytes": 444223,
+   "fetched": "2026-12-18T19:29:23+00:00",
+   "licence": "US government work, public domain",
+   "panels": [
+    "T14"
+   ],
+   "sha256": "325ff767ef29f2d80ef830bd3c33658150e633541ea7a44813a818dd04a040f4",
+   "url": "https://www.census.gov/retail/mrts/www/mrtssales92-present.xlsx"
+  },
+  "imf_bop_direct_portfolio_quarterly.csv": {
+   "bytes": 4291062,
+   "fetched": "2026-12-18T19:29:31+00:00",
+   "licence": "(c) IMF, terms at imf.org/external/terms.htm (use with attribution, not redistributed)",
+   "panels": [
+    "T19"
+   ],
+   "sha256": "d5796b608638860e08b102b0a6716a8d5a57f878706b4949a16c03368a79f8d0",
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,BOP,21.0.0/.NNAFANIL_T.D_F+P_F.USD.Q?detail=dataonly"
+  },
+  "imf_er_per_dollar_quarterly.csv": {
+   "bytes": 4985659,
+   "fetched": "2026-12-18T19:30:45+00:00",
+   "licence": "(c) IMF, terms at imf.org/external/terms.htm (use with attribution, not redistributed)",
+   "panels": [
+    "T19"
+   ],
+   "sha256": "9df83f1ed959996c4f40371c718d99bcfdcba4c9210c34269305bacff618847d",
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER,4.0.1/.XDC_USD.PA_RT.Q?detail=dataonly"
+  },
+  "imf_qnea_gdp_domestic_quarterly.csv": {
+   "bytes": 1255113,
+   "fetched": "2026-12-18T19:30:36+00:00",
+   "licence": "(c) IMF, terms at imf.org/external/terms.htm (use with attribution, not redistributed)",
+   "panels": [
+    "T19"
+   ],
+   "sha256": "faf7f13b6999cc5c693fba87e8e5cba3088b3a37226e66e08c2bc12ff0a53992",
+   "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,QNEA,7.0.0/.B1GQ.V.NSA.XDC.Q?detail=dataonly"
+  },
   "jst_macrohistory_r6.dta": {
    "bytes": 1098335,
    "fetched": "2026-12-18T19:04:21+00:00",
@@ -102,6 +142,27 @@
    "sha256": "266074fede721a5254b60b2c2800e68c996cf11305fcb42e8ed005845b1bebb1",
    "url": "https://www.imf.org/en/publications/wp/issues/2026/05/14/systemic-banking-crises-database-1970-2025-576036 (paper PDF, downloaded by the owner in a browser)"
   },
+  "loughran_mcdonald_master_dictionary_1993_2025.csv": {
+   "bytes": 9093460,
+   "fetched": "2026-12-18T19:29:36+00:00",
+   "licence": "Loughran-McDonald (sraf.nd.edu): free for academic research; commercial use needs a licence",
+   "panels": [
+    "T15"
+   ],
+   "sha256": "e2d1328682bab7d2187684fb9f5420bb730401c9eefc00daf835edd203f4859d",
+   "url": "https://drive.usercontent.google.com/download?id=1iq2RUf8qGFEAk1g8wQntP3habOnR3fXF&export=download&confirm=t"
+  },
+  "oecd_cpi_monthly_to_2020.csv": {
+   "bytes": 2963619,
+   "fetched": "2026-12-18T19:29:19+00:00",
+   "licence": "OECD terms and conditions (free reuse with attribution)",
+   "panels": [
+    "T04",
+    "T05"
+   ],
+   "sha256": "867a4cc3f34d5743f25d9c3dff8f00b08bc441dd39ddc7ebf85b577a2f7c7f8f",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/.M.N.CPI.IX._T.N._Z?endPeriod=2020-12&dimensionAtObservation=AllDimensions&format=csvfile"
+  },
   "oecd_qna_real_growth.csv": {
    "bytes": 22286333,
    "fetched": "2026-12-18T19:04:18+00:00",
@@ -111,6 +172,17 @@
    ],
    "sha256": "64ac4d7f33d2d17cb79778c8ee3afab87e0d2dbe67dc366b0b4c018f74d7ebe2",
    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,1.1/all?dimensionAtObservation=AllDimensions&format=csvfile"
+  },
+  "oecd_short_rates_monthly_to_2020.csv": {
+   "bytes": 1654899,
+   "fetched": "2026-12-18T19:29:21+00:00",
+   "licence": "OECD terms and conditions (free reuse with attribution)",
+   "panels": [
+    "T04",
+    "T05"
+   ],
+   "sha256": "748c46a5230f507d956e6398cf4ba8dfa6214339205e6c9ab2dcb97aef7cffae",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/.M.IR3TIB.PA.....?endPeriod=2020-12&dimensionAtObservation=AllDimensions&format=csvfile"
   },
   "oecd_unemployment_monthly.csv": {
    "bytes": 3962603,
