@@ -77,3 +77,25 @@ disk. The second arena's whole working directory, after 339 searches and 362 eva
 recorded results 29 MB. Fifteen more panels of that kind would add well under 10 GB. The machine has **573 GB
 free** of 915 GB. An external drive is not needed for the data; it is worth having as a second copy of the
 backups.
+
+## Beyond Kaggle: sources found on the open web, 2026-12-19
+
+Found by web search and checked by requesting each address (status shown); nothing was opened or used. These fill
+the tasks that Kaggle covers thinly.
+
+| Task | Source | What it adds | Access on 2026-12-19 |
+|---|---|---|---|
+| Financial crisis | Laeven and Valencia, Systemic Banking Crises Database, 1970-2025 (IMF WP 2026/094) | 164 dated systemic banking crises, many countries; the standard crisis labels | IMF file refused automated download (403); a person can fetch it |
+| Sovereign debt | Bank of Canada / Bank of England Sovereign Default Database (2024 edition, annual) | value of sovereign debt in default by country, 1960s on | refused automated download (403); a person can fetch it |
+| Liquidity risk | Pástor-Stambaugh aggregate liquidity, monthly 1962-2025 (Wharton text file) | a recognised market-liquidity measure, replacing the weak Amihud proxy | answered (200) |
+| Monetary policy | Romer-Romer shocks updated by Wieland and Yang (openICPSR 135741) | identified policy shocks to 2007 | openICPSR asks for a login (403) |
+| Sentiment, uncertainty | Economic Policy Uncertainty indices (policyuncertainty.com, CC BY 4.0) | monthly text-based uncertainty for the US and about 20 countries | answered (200) |
+| Consumer behaviour | Census Bureau monthly retail trade API (`eits/mrts`) | official monthly US retail sales by category | answered (200) |
+| Stochastic forecasting | Survey of Professional Forecasters probability forecasts (Philadelphia Fed) | professional density forecasts to score models against | answered (200) |
+| Scenario analysis | Federal Reserve stress-test scenarios with their historical variables (DFAST archive) | scenario paths; still no observed outcome to score a model on | answered (200) |
+| Exchange rates, credit gaps | BIS data portal bulk downloads (exchange rates, credit to the non-financial sector) | long, consistent cross-country series | answered (200) |
+| Capital flows, PPI, GDP | IMF SDMX API (balance of payments, prices, national accounts) | quarterly flows by country | answered (200) |
+| GDP growth | Penn World Table (Groningen) | annual real GDP for 180+ countries since 1950 | answered (200) |
+
+Not usable: FRED and ALFRED stay unreachable from this machine; V-Lab SRISK and Freddie Mac loan-level data need
+an account and restrict reuse; econdb asks for a key.
