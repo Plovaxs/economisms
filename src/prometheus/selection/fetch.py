@@ -1,0 +1,244 @@
+"""Download the raw files of the track T panels once and record what was downloaded.
+
+Protocol: docs/model_selection/PROTOCOL_PANELS.md, section 4. Each file is saved as served into
+`track_t_data/` (not committed: some licences do not allow redistribution), and its address,
+licence, size, SHA-256 and download time go into `docs/model_selection/manifests/track_t_data.json`,
+which is committed. A file already listed with the same checksum is not fetched again. Nothing here
+parses or looks at the values; building the panels is a separate step.
+
+Kaggle needs a token in the environment variable `KAGGLE_API_TOKEN`; it is passed to curl on stdin,
+never on the command line, and never written anywhere.
+Run with `python -m prometheus.selection.fetch`.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[3]
+DATA = ROOT / "track_t_data"
+MANIFEST = ROOT / "docs" / "model_selection" / "manifests" / "track_t_data.json"
+AGENT = "Mozilla/5.0 (research data client)"
+OECD = "https://sdmx.oecd.org/public/rest/data/"
+BLS = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+PPI_SERIES = ("WPU00000000", *(f"WPU{n:02d}" for n in range(1, 16)))
+PPI_YEARS = (1913, 2026)
+
+
+@dataclass(frozen=True)
+class Source:
+    name: str
+    panels: tuple[str, ...]
+    url: str
+    licence: str
+    kaggle: bool = False
+
+
+SOURCES: tuple[Source, ...] = (
+    Source(
+        "oecd_unemployment_monthly.csv",
+        ("T02",),
+        OECD + "OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.N+Y._T.Y_GE15._Z.M"
+        "?dimensionAtObservation=AllDimensions&format=csvfile",
+        "OECD terms and conditions (free reuse with attribution)",
+    ),
+    Source(
+        "oecd_qna_real_growth.csv",
+        ("T03",),
+        OECD + "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,1.1/all"
+        "?dimensionAtObservation=AllDimensions&format=csvfile",
+        "OECD terms and conditions (free reuse with attribution)",
+    ),
+    Source(
+        "jst_macrohistory_r6.dta",
+        ("T09", "T10"),
+        "https://www.macrohistory.net/app/download/9834512469/JSTdatasetR6.dta",
+        "JST Macrohistory licence: free for non-commercial use, with citation",
+    ),
+    Source(
+        "pastor_stambaugh_liquidity.txt",
+        ("T12",),
+        "https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/liq_data_1962_2025.txt",
+        "published by the authors for research use, with citation",
+    ),
+    Source(
+        "kaggle_fx_per_dollar_2000_2019.zip",
+        ("T04", "T05"),
+        "brunotly/foreign-exchange-rates-per-dollar-20002019",
+        "CC0: Public Domain",
+        kaggle=True,
+    ),
+    Source(
+        "kaggle_pink_sheet_monthly.zip",
+        ("T06",),
+        "danielaijdkx/world-commodity-prices-monthly-pink-sheet",
+        "CC BY 4.0 (World Bank Pink Sheet)",
+        kaggle=True,
+    ),
+    Source(
+        "kaggle_credit_card_default.zip",
+        ("T11",),
+        "uciml/default-of-credit-card-clients-dataset",
+        "CC0: Public Domain",
+        kaggle=True,
+    ),
+    Source(
+        "kaggle_fdic_bank_failures.zip",
+        ("T13",),
+        "fdic/bank-failures",
+        "CC0: Public Domain",
+        kaggle=True,
+    ),
+    Source(
+        "kaggle_financial_sentiment.zip",
+        ("T15",),
+        "sbhatti/financial-sentiment-analysis",
+        "CC0: Public Domain",
+        kaggle=True,
+    ),
+)
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+Runner = Callable[[Sequence[str], bytes | None], int]
+
+
+def _run(command: Sequence[str], stdin: bytes | None) -> int:
+    # fixed curl argv, no shell; the variables are addresses from SOURCES and paths under DATA
+    return subprocess.run(list(command), input=stdin, check=False).returncode  # noqa: S603
+
+
+def _curl(
+    url: str, target: Path, run: Runner, *, header: str | None = None, data: str | None = None
+) -> None:
+    command = ["curl", "-sS", "-f", "-L", "--max-time", "600", "-A", AGENT, "-o", str(target)]
+    if header is not None:
+        command += ["-H", "@-"]
+    if data is not None:
+        command += ["-H", "Content-Type: application/json", "--data", data]
+    code = run([*command, url], header.encode() if header is not None else None)
+    if code != 0 or not target.is_file() or target.stat().st_size == 0:
+        target.unlink(missing_ok=True)
+        raise RuntimeError(f"download failed ({code}): {url}")
+
+
+def fetch_source(source: Source, directory: Path, run: Runner = _run) -> Path:
+    target = directory / source.name
+    partial = target.with_suffix(target.suffix + ".partial")
+    if source.kaggle:
+        token = os.environ.get("KAGGLE_API_TOKEN")
+        if not token:
+            raise RuntimeError("KAGGLE_API_TOKEN is not set")
+        url = f"https://www.kaggle.com/api/v1/datasets/download/{source.url}"
+        _curl(url, partial, run, header=f"Authorization: Bearer {token}\n")
+    else:
+        _curl(source.url, partial, run)
+    partial.replace(target)
+    return target
+
+
+def fetch_ppi(directory: Path, run: Runner = _run, years: tuple[int, int] = PPI_YEARS) -> Path:
+    """BLS allows ten years per request without a key; the answers are kept together, unparsed."""
+    parts = []
+    for start in range(years[0], years[1] + 1, 10):
+        end = min(start + 9, years[1])
+        partial = directory / f"bls_ppi_{start}.json.partial"
+        body = json.dumps(
+            {"seriesid": list(PPI_SERIES), "startyear": str(start), "endyear": str(end)}
+        )
+        _curl(BLS, partial, run, data=body)
+        parts.append(json.loads(partial.read_text(encoding="utf-8")))
+        partial.unlink()
+    target = directory / "bls_ppi_groups.json"
+    target.write_text(json.dumps(parts, indent=1) + "\n", encoding="utf-8")
+    return target
+
+
+def _now() -> str:
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def record(entries: dict[str, Any], name: str, path: Path, **fields: Any) -> None:
+    entries[name] = {
+        "bytes": path.stat().st_size,
+        "sha256": sha256(path),
+        "fetched": _now(),
+    } | fields
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    directory: Path = DATA,
+    manifest: Path = MANIFEST,
+    run: Runner = _run,
+) -> int:
+    wanted = set(argv if argv is not None else sys.argv[1:])
+    directory.mkdir(parents=True, exist_ok=True)
+    book: dict[str, Any] = (
+        json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else {"files": {}}
+    )
+    files: dict[str, Any] = book["files"]
+    failures = []
+    for source in SOURCES:
+        if wanted and source.name not in wanted:
+            continue
+        here = directory / source.name
+        if source.name in files and here.is_file() and sha256(here) == files[source.name]["sha256"]:
+            continue
+        try:
+            path = fetch_source(source, directory, run)
+        except RuntimeError as error:
+            failures.append(str(error))
+            continue
+        source_url = f"kaggle:{source.url}" if source.kaggle else source.url
+        record(
+            files,
+            source.name,
+            path,
+            url=source_url,
+            licence=source.licence,
+            panels=list(source.panels),
+        )
+    if not wanted or "bls_ppi_groups.json" in wanted:
+        if "bls_ppi_groups.json" not in files or not (directory / "bls_ppi_groups.json").is_file():
+            try:
+                path = fetch_ppi(directory, run)
+                record(
+                    files,
+                    "bls_ppi_groups.json",
+                    path,
+                    url=BLS + " (POST, series " + ", ".join(PPI_SERIES) + ")",
+                    licence="US government work, public domain",
+                    panels=["T01"],
+                )
+            except RuntimeError as error:
+                failures.append(str(error))
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    temporary = manifest.with_suffix(".tmp")
+    temporary.write_text(json.dumps(book, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    temporary.replace(manifest)
+    for failure in failures:
+        print(failure, file=sys.stderr)
+    print(f"{len(files)} files recorded, {len(failures)} failed")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())

@@ -484,3 +484,59 @@ def test_the_assign_command_adds_a_version(
     assert "n2_volatility    provisional" in capsys.readouterr().out
     assert (tmp_path / "out" / "assignments.json").is_file()
     assert not (RECORDED / "results" / "assignment_v2.json").exists()
+
+
+# ---------------------------------------------------------------- downloads (no network)
+
+
+def test_downloads_are_recorded_once_and_the_token_never_reaches_the_command_line(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from prometheus.selection import fetch
+
+    calls: list[tuple[list[str], bytes | None]] = []
+
+    def fake(command: object, stdin: bytes | None) -> int:
+        argv = list(command)  # type: ignore[call-overload]
+        calls.append((argv, stdin))
+        target = Path(argv[argv.index("-o") + 1])
+        payload = (
+            {"status": "REQUEST_SUCCEEDED"} if "api.bls.gov" in argv[-1] else {"x": len(calls)}
+        )
+        target.write_text(json.dumps(payload), encoding="utf-8")
+        return 0
+
+    monkeypatch.setenv("KAGGLE_API_TOKEN", "KGAT_test_secret")
+    manifest = tmp_path / "manifest.json"
+    assert fetch.main([], directory=tmp_path / "data", manifest=manifest, run=fake) == 0
+    files = json.loads(manifest.read_text())["files"]
+    assert len(files) == len(fetch.SOURCES) + 1
+    assert all(len(v["sha256"]) == 64 and v["licence"] for v in files.values())
+    assert not any("KGAT_test_secret" in " ".join(argv) for argv, _ in calls)
+    assert any(stdin and b"KGAT_test_secret" in stdin for _, stdin in calls)
+    assert "KGAT" not in manifest.read_text()
+    before = len(calls)
+    assert fetch.main([], directory=tmp_path / "data", manifest=manifest, run=fake) == 0
+    assert len(calls) == before  # nothing fetched twice
+    assert "files recorded" in capsys.readouterr().out
+
+
+def test_a_failed_download_leaves_no_file_and_is_reported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from prometheus.selection import fetch
+
+    monkeypatch.delenv("KAGGLE_API_TOKEN", raising=False)
+    manifest = tmp_path / "manifest.json"
+    code = fetch.main(
+        ["pastor_stambaugh_liquidity.txt", "kaggle_fdic_bank_failures.zip"],
+        directory=tmp_path,
+        manifest=manifest,
+        run=lambda command, stdin: 22,
+    )
+    assert code == 1
+    assert json.loads(manifest.read_text())["files"] == {}
+    assert (
+        not list(tmp_path.glob("*.partial"))
+        and not (tmp_path / "pastor_stambaugh_liquidity.txt").exists()
+    )

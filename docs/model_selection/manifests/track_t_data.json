@@ -1,0 +1,106 @@
+{
+ "files": {
+  "bls_ppi_groups.json": {
+   "bytes": 2742391,
+   "fetched": "2026-12-18T19:04:47+00:00",
+   "licence": "US government work, public domain",
+   "panels": [
+    "T01"
+   ],
+   "sha256": "074484056176c15c670499c9fa9a0a6e7949b82debd28b387dbcf4bd84113832",
+   "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/ (POST, series WPU00000000, WPU01, WPU02, WPU03, WPU04, WPU05, WPU06, WPU07, WPU08, WPU09, WPU10, WPU11, WPU12, WPU13, WPU14, WPU15)"
+  },
+  "jst_macrohistory_r6.dta": {
+   "bytes": 1098335,
+   "fetched": "2026-12-18T19:04:21+00:00",
+   "licence": "JST Macrohistory licence: free for non-commercial use, with citation",
+   "panels": [
+    "T09",
+    "T10"
+   ],
+   "sha256": "b0ebb74a8d1b5b1bc9033fc46a6dcc578736afff8ce1e1086b7840f2649e79b3",
+   "url": "https://www.macrohistory.net/app/download/9834512469/JSTdatasetR6.dta"
+  },
+  "kaggle_credit_card_default.zip": {
+   "bytes": 1025318,
+   "fetched": "2026-12-18T19:04:29+00:00",
+   "licence": "CC0: Public Domain",
+   "panels": [
+    "T11"
+   ],
+   "sha256": "841af51be5c1e60383a4d8e8ef03b90f619fda362af871455d1c1d326b8e7a2d",
+   "url": "kaggle:uciml/default-of-credit-card-clients-dataset"
+  },
+  "kaggle_fdic_bank_failures.zip": {
+   "bytes": 111299,
+   "fetched": "2026-12-18T19:04:31+00:00",
+   "licence": "CC0: Public Domain",
+   "panels": [
+    "T13"
+   ],
+   "sha256": "08a41b0b37d35ce8b67b2a34e0d8856a28c41892b9c2a8a51bd4ca605e1490b0",
+   "url": "kaggle:fdic/bank-failures"
+  },
+  "kaggle_financial_sentiment.zip": {
+   "bytes": 282375,
+   "fetched": "2026-12-18T19:04:32+00:00",
+   "licence": "CC0: Public Domain",
+   "panels": [
+    "T15"
+   ],
+   "sha256": "51ad14ce0b58f642f475e4aae7f04595125431fd16b2b5de7db8161ffe368b3f",
+   "url": "kaggle:sbhatti/financial-sentiment-analysis"
+  },
+  "kaggle_fx_per_dollar_2000_2019.zip": {
+   "bytes": 1271833,
+   "fetched": "2026-12-18T19:04:23+00:00",
+   "licence": "CC0: Public Domain",
+   "panels": [
+    "T04",
+    "T05"
+   ],
+   "sha256": "ad54528a8a0cc47b4e1445807a44af617c397bf2447dd0dec513bc2d272b5b19",
+   "url": "kaggle:brunotly/foreign-exchange-rates-per-dollar-20002019"
+  },
+  "kaggle_pink_sheet_monthly.zip": {
+   "bytes": 536131,
+   "fetched": "2026-12-18T19:04:26+00:00",
+   "licence": "CC BY 4.0 (World Bank Pink Sheet)",
+   "panels": [
+    "T06"
+   ],
+   "sha256": "0b3d19bc9012f188fc78e91bd3c61999eafddf3a59d2b0295e29af8b45b4b626",
+   "url": "kaggle:danielaijdkx/world-commodity-prices-monthly-pink-sheet"
+  },
+  "oecd_qna_real_growth.csv": {
+   "bytes": 22286333,
+   "fetched": "2026-12-18T19:04:18+00:00",
+   "licence": "OECD terms and conditions (free reuse with attribution)",
+   "panels": [
+    "T03"
+   ],
+   "sha256": "64ac4d7f33d2d17cb79778c8ee3afab87e0d2dbe67dc366b0b4c018f74d7ebe2",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD,1.1/all?dimensionAtObservation=AllDimensions&format=csvfile"
+  },
+  "oecd_unemployment_monthly.csv": {
+   "bytes": 3962603,
+   "fetched": "2026-12-18T19:04:05+00:00",
+   "licence": "OECD terms and conditions (free reuse with attribution)",
+   "panels": [
+    "T02"
+   ],
+   "sha256": "5e9aff226dacaf27d7478e0d65ae35c0af8a5de5630d4bc75ad6c8f38598a84c",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.N+Y._T.Y_GE15._Z.M?dimensionAtObservation=AllDimensions&format=csvfile"
+  },
+  "pastor_stambaugh_liquidity.txt": {
+   "bytes": 36696,
+   "fetched": "2026-12-18T19:04:21+00:00",
+   "licence": "published by the authors for research use, with citation",
+   "panels": [
+    "T12"
+   ],
+   "sha256": "e9bafb48139aa6e588e032e35a90dce6edc5daf3fdcfe09c452f61caf6e04fbe",
+   "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/liq_data_1962_2025.txt"
+  }
+ }
+}

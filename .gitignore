@@ -18,3 +18,7 @@ build/
 
 # Intermediate files of the second model arena (`python -m prometheus.arena.v2`).
 arena_v2_work/
+
+# Raw files of the track T panels (`python -m prometheus.selection.fetch`); checksums are in
+# docs/model_selection/manifests/track_t_data.json.
+track_t_data/
