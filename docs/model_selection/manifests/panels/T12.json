@@ -1,0 +1,105 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_12",
+  "persistence"
+ ],
+ "channels": [
+  {
+   "definition": "aggregate liquidity level this month (the target's own past)",
+   "group": "R",
+   "name": "liquidity",
+   "scaled": true
+  },
+  {
+   "definition": "mean liquidity over the last 3 months (HAR term)",
+   "group": "E",
+   "name": "mean_3",
+   "scaled": true
+  },
+  {
+   "definition": "mean liquidity over the last 12 months (HAR term)",
+   "group": "E",
+   "name": "mean_12",
+   "scaled": true
+  },
+  {
+   "definition": "US equal-weight industry excess return this month, percent",
+   "group": "E",
+   "name": "market_excess",
+   "scaled": true
+  },
+  {
+   "definition": "log realised volatility of that return this month",
+   "group": "E",
+   "name": "market_log_rv",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the market month exists",
+   "group": "E",
+   "name": "market_known",
+   "scaled": false
+  }
+ ],
+ "excluded": {},
+ "fingerprint_sha256": "b35db1c4d46e7f7a2781894f88f7572b2ecb56c46c76ef989716bda7faaa908e",
+ "frequency": "M",
+ "horizon_periods": 1,
+ "lookahead_check": {
+  "cuts": [
+   "1984-04",
+   "2002-01",
+   "2013-12"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "missing_target_periods": {},
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {
+  "N2/N3 market series": "the arena's daily file has no US market column; the equal-weight mean of the 12 US industry portfolios stands in for it"
+ },
+ "panel": "T12",
+ "problem": "t12_liquidity",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 142,
+  "train": 428,
+  "validation": 142
+ },
+ "series": [
+  "US"
+ ],
+ "sources": {
+  "pastor_stambaugh_liquidity.txt": "e9bafb48139aa6e588e032e35a90dce6edc5daf3fdcfe09c452f61caf6e04fbe"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 714,
+  "test": [
+   "2014-03",
+   "2025-12"
+  ],
+  "train": [
+   "1966-07",
+   "2002-02"
+  ],
+  "validation": [
+   "2002-04",
+   "2014-01"
+  ]
+ },
+ "target_channel": 0,
+ "timing": [
+  "the series is a research update published once a year; the forecast is made as if month t were known at its end (a stated limit)"
+ ],
+ "title": "Aggregate stock market liquidity (Pastor-Stambaugh), next month",
+ "window_periods": 36
+}

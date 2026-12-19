@@ -1,0 +1,163 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_12",
+  "persistence",
+  "zero"
+ ],
+ "channels": [
+  {
+   "definition": "change in the unemployment rate this month (the target's own past)",
+   "group": "R",
+   "name": "change",
+   "scaled": true
+  },
+  {
+   "definition": "the unemployment rate, seasonally adjusted, percent of labour force",
+   "group": "R",
+   "name": "rate",
+   "scaled": true
+  },
+  {
+   "definition": "rate minus its one-sided HP trend (smoothing 129600)",
+   "group": "E",
+   "name": "hp_gap",
+   "scaled": true
+  },
+  {
+   "definition": "Sahm rule: 3-month mean minus its minimum over the previous 12 months",
+   "group": "E",
+   "name": "sahm",
+   "scaled": true
+  },
+  {
+   "definition": "sine of the calendar month (seasonal term)",
+   "group": "E",
+   "name": "month_sin",
+   "scaled": false
+  },
+  {
+   "definition": "cosine of the calendar month (seasonal term)",
+   "group": "E",
+   "name": "month_cos",
+   "scaled": false
+  },
+  {
+   "definition": "latest published real GDP growth, quarter on quarter (Okun)",
+   "group": "E",
+   "name": "okun_growth",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the country has published GDP growth",
+   "group": "E",
+   "name": "okun_known",
+   "scaled": false
+  }
+ ],
+ "excluded": {
+  "AUT": "fewer than 3 years of training targets under the split",
+  "BGR": "fewer than 3 years of training targets under the split",
+  "COL": "fewer than 20 years of months",
+  "CRI": "fewer than 20 years of months",
+  "CZE": "fewer than 3 years of training targets under the split",
+  "EA": "an aggregate, not a country",
+  "EST": "fewer than 3 years of training targets under the split",
+  "EU": "an aggregate, not a country",
+  "G7": "an aggregate, not a country",
+  "GRC": "fewer than 3 years of training targets under the split",
+  "HRV": "fewer than 3 years of training targets under the split",
+  "HUN": "fewer than 3 years of training targets under the split",
+  "ISL": "fewer than 3 years of training targets under the split",
+  "ISR": "fewer than 20 years of months",
+  "LTU": "fewer than 3 years of training targets under the split",
+  "LVA": "fewer than 3 years of training targets under the split",
+  "OECD": "an aggregate, not a country",
+  "POL": "fewer than 3 years of training targets under the split",
+  "ROU": "fewer than 3 years of training targets under the split",
+  "SVK": "fewer than 3 years of training targets under the split",
+  "SVN": "fewer than 3 years of training targets under the split",
+  "TUR": "fewer than 3 years of training targets under the split"
+ },
+ "fingerprint_sha256": "abfe860a3f7c54135bf67446d6cb7159f126176bb3a536cd4efe95c8fd3a6354",
+ "frequency": "M",
+ "horizon_periods": 1,
+ "lookahead_check": {
+  "cuts": [
+   "1979-06",
+   "1999-09",
+   "2013-04"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "missing_target_periods": {
+  "USA": 2
+ },
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {},
+ "panel": "T02",
+ "problem": "t02_unemployment",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 3345,
+  "train": 3824,
+  "validation": 3402
+ },
+ "series": [
+  "AUS",
+  "BEL",
+  "CAN",
+  "CHL",
+  "DEU",
+  "DNK",
+  "ESP",
+  "FIN",
+  "FRA",
+  "GBR",
+  "IRL",
+  "ITA",
+  "JPN",
+  "KOR",
+  "LUX",
+  "MEX",
+  "NLD",
+  "NOR",
+  "PRT",
+  "SWE",
+  "USA"
+ ],
+ "sources": {
+  "oecd_qna_real_growth.csv": "64ac4d7f33d2d17cb79778c8ee3afab87e0d2dbe67dc366b0b4c018f74d7ebe2",
+  "oecd_unemployment_monthly.csv": "5e9aff226dacaf27d7478e0d65ae35c0af8a5de5630d4bc75ad6c8f38598a84c"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 813,
+  "test": [
+   "2013-07",
+   "2026-11"
+  ],
+  "train": [
+   "1959-03",
+   "1999-10"
+  ],
+  "validation": [
+   "1999-12",
+   "2013-05"
+  ]
+ },
+ "target_channel": 0,
+ "timing": [
+  "the forecast for month t+1 is made when month t's rate is published",
+  "a quarter's GDP growth is used from 3 months after the quarter ends"
+ ],
+ "title": "Unemployment, next month's change in the rate, OECD countries with 20 years",
+ "window_periods": 36
+}

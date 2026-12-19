@@ -1,0 +1,177 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_12",
+  "persistence",
+  "seasonal_naive",
+  "zero"
+ ],
+ "channels": [
+  {
+   "definition": "100 x log change of the index this month (the target's own past)",
+   "group": "R",
+   "name": "dlog",
+   "scaled": true
+  },
+  {
+   "definition": "sine of the calendar month (the indices are not adjusted)",
+   "group": "R",
+   "name": "month_sin",
+   "scaled": false
+  },
+  {
+   "definition": "cosine of the calendar month",
+   "group": "R",
+   "name": "month_cos",
+   "scaled": false
+  },
+  {
+   "definition": "100 x log change over 3 months (momentum)",
+   "group": "E",
+   "name": "dlog_3",
+   "scaled": true
+  },
+  {
+   "definition": "100 x log change over 12 months (momentum)",
+   "group": "E",
+   "name": "dlog_12",
+   "scaled": true
+  },
+  {
+   "definition": "100 x log of the index over its 12-month mean (mean reversion)",
+   "group": "E",
+   "name": "gap_12",
+   "scaled": true
+  },
+  {
+   "definition": "all-commodities index, 100 x log change this month",
+   "group": "E",
+   "name": "all_dlog",
+   "scaled": true
+  },
+  {
+   "definition": "all-commodities index, gap to its 12-month mean",
+   "group": "E",
+   "name": "all_gap_12",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the all-commodities index exists",
+   "group": "E",
+   "name": "all_known",
+   "scaled": false
+  },
+  {
+   "definition": "upstream group WPU01 (farm), log change",
+   "group": "E",
+   "name": "farm_dlog",
+   "scaled": true
+  },
+  {
+   "definition": "1 where WPU01 exists",
+   "group": "E",
+   "name": "farm_known",
+   "scaled": false
+  },
+  {
+   "definition": "upstream group WPU05 (fuels), log change",
+   "group": "E",
+   "name": "fuels_dlog",
+   "scaled": true
+  },
+  {
+   "definition": "1 where WPU05 exists",
+   "group": "E",
+   "name": "fuels_known",
+   "scaled": false
+  },
+  {
+   "definition": "upstream group WPU10 (metals), log change",
+   "group": "E",
+   "name": "metals_dlog",
+   "scaled": true
+  },
+  {
+   "definition": "1 where WPU10 exists",
+   "group": "E",
+   "name": "metals_known",
+   "scaled": false
+  }
+ ],
+ "excluded": {
+  "WPU04": "the BLS API returned no observations for this series"
+ },
+ "fingerprint_sha256": "a852ddc05252487abf205cfe7b4314cf95dda1f60bf94abd7ba661928de40d07",
+ "frequency": "M",
+ "horizon_periods": 1,
+ "lookahead_check": {
+  "cuts": [
+   "1949-11",
+   "1982-10",
+   "2004-10"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "missing_target_periods": {},
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {
+  "commodity prices from T06 lagged one month": "added when T06 is built; samples and split dates do not depend on it (an input from another source never trims samples)"
+ },
+ "panel": "T01",
+ "problem": "t01_ppi",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 3945,
+  "train": 8073,
+  "validation": 3945
+ },
+ "series": [
+  "WPU00000000",
+  "WPU01",
+  "WPU02",
+  "WPU03",
+  "WPU05",
+  "WPU06",
+  "WPU07",
+  "WPU08",
+  "WPU09",
+  "WPU10",
+  "WPU11",
+  "WPU12",
+  "WPU13",
+  "WPU14",
+  "WPU15"
+ ],
+ "sources": {
+  "bls_ppi_groups.json": "074484056176c15c670499c9fa9a0a6e7949b82debd28b387dbcf4bd84113832"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 1319,
+  "test": [
+   "2005-01",
+   "2026-11"
+  ],
+  "train": [
+   "1917-01",
+   "1982-11"
+  ],
+  "validation": [
+   "1983-01",
+   "2004-11"
+  ]
+ },
+ "target_channel": 0,
+ "timing": [
+  "all PPI series of a month come out in the same release; the forecast for month t+1 is made when month t is published"
+ ],
+ "title": "PPI, next month's log change, all commodities and major groups (BLS)",
+ "window_periods": 36
+}

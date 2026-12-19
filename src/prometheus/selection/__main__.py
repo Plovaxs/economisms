@@ -6,6 +6,8 @@ assign     compute the task-to-model assignments and add a version to the manife
 status     progress of the Track L search, read from its files (an estimate, not a promise)
 route      which model for a task: `route inflation --problem n1_inflation`
 matrix     print the active assignment matrix
+panels     build the track T panels, check them for look-ahead and write their manifests
+           (split dates, counts, channels; no data values): `panels T01 T02` or all built ones
 """
 
 from __future__ import annotations
@@ -91,6 +93,22 @@ def _matrix() -> int:
     return 0
 
 
+def _panels(ids: Sequence[str], write: bool) -> int:
+    from prometheus.selection import panels
+
+    for panel_id in ids or sorted(panels.BUILDERS):
+        panel, raw = panels.build(panel_id)
+        panels.check_and_record(panel, raw, write=write)
+        split, problem = panel.split, panel.problem
+        print(
+            f"{panel.id} {problem.name:<18} series {len(problem.series_names):>3}  "
+            f"train {split.train[0]}..{split.train[1]} ({len(problem.train)})  "
+            f"validation {split.validation[0]}..{split.validation[1]} "
+            f"({len(problem.validation)})  test from {split.test[0]} ({len(problem.test)})"
+        )
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m prometheus.selection")
     sub = parser.add_subparsers(dest="stage", required=True)
@@ -104,6 +122,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     rou.add_argument("--problem")
     rou.add_argument("--allow-experimental", action="store_true")
     sub.add_parser("matrix")
+    pan = sub.add_parser("panels")
+    pan.add_argument("ids", nargs="*")
+    pan.add_argument("--dry-run", action="store_true", help="check, do not write manifests")
     args = parser.parse_args(argv)
     if args.stage == "registry":
         return _registry(args.backup)
@@ -113,6 +134,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _status(args.workers)
     if args.stage == "route":
         return _route(args.task, args.problem, args.allow_experimental)
+    if args.stage == "panels":
+        return _panels(args.ids, not args.dry_run)
     return _matrix()
 
 

@@ -90,7 +90,11 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] Raw data downloaded and checksummed: 10 files, 32 MB (aad1863)
 - [x] Laeven-Valencia Systemic Banking Crises Database 1970-2025: supplied by the owner, checksummed, Table A1 extracted to CSV (164 episodes) by `tools/extract_laeven_valencia.py`
 - [x] Remaining sources downloaded 2026-12-19: OECD CPI and 3-month rates to 2020-12 (T04, T05), Census retail trade workbook (T14), IMF balance of payments, quarterly GDP and exchange rates (T19; data check passed, 64 countries with 15 years), Loughran-McDonald dictionary (T15, academic licence)
-- [ ] Panel builder: theory inputs computed one-sided, gap and look-ahead checks, split dates written to each panel's manifest **before** any model is fitted
+- [x] Panel builder (`prometheus.selection.panels`, `python -m prometheus.selection panels`): theory inputs computed one-sided, missing periods kept as gaps, look-ahead check by rebuilding from data as published at three cut dates, split dates, counts, channels and a fingerprint written to [manifests/panels/](manifests/panels/) **before** any model is fitted
+- [x] First group built 2026-12-19: T01 PPI (15 series), T02 unemployment (21 countries), T03 GDP growth (25 countries), T12 liquidity
+- [ ] Second group: T04/T05 exchange rates and their volatility, T06 commodities (then T01 gets its T06 input), T14 retail sales, T19 capital flows (euro-area conversion)
+- [ ] Third group: T07 rates, T08 policy, T13 bank failures, T18 recessions; fourth: T09 crises (JST R6 + Laeven-Valencia), T10 sovereign debt, T11 credit default; fifth: T15 text, T16 VaR, T17 allocation
+- [ ] Track T adapter for the econometric models: `Problem.values` may hold missing periods (US unemployment, October 2025), which the arena's AR/ARIMA code was not written for
 - [ ] New model code the protocol needs: text models (T15), count models (T13), quantile models (T16), the allocation layer (T17), theory models (Phillips, Okun, UIP, Taylor, Schularick-Taylor logit, Markov switching)
 - [ ] Searches for 19 panels, **after** Track L ends
 - [ ] Champions committed, evaluation, TD/TH/TE hypotheses with Holm, assignments version 3 covering the new tasks
