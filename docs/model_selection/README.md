@@ -97,6 +97,10 @@ Done items keep their commit. Order matters where a step says "before".
 - [ ] Track T adapter for the econometric models: `Problem.values` may hold missing periods (US unemployment, October 2025), which the arena's AR/ARIMA code was not written for
 - [ ] New model code the protocol needs: text models (T15), count models (T13), quantile models (T16), the allocation layer (T17), theory models (Phillips, Okun, UIP, Taylor, Schularick-Taylor logit, Markov switching)
 - [ ] Searches for 19 panels, **after** Track L ends
+- [x] Atlas protocol written before any Track L or track T test prediction ([PROTOCOL_ATLAS.md](PROTOCOL_ATLAS.md)): entry format with tiers (champion, equivalent alternatives, worse, inconclusive), measured and interpretive reasons, task descriptors, cross-task hypotheses HX1-HX5, leave-one-task-out, forecast combination, regimes, a second horizon
+- [ ] Task descriptors computed from training parts and written to each panel manifest, before its test predictions
+- [ ] Atlas entries, HX1-HX5, leave-one-task-out and the regime split, after every primary panel is evaluated
+- [ ] Horizon 12 (stage B: N1, T01, T02, T03, T07; then stage C), **after** all horizon-1 evaluations and a cooling break of at least three days
 - [ ] Champions committed, evaluation, TD/TH/TE hypotheses with Holm, assignments version 3 covering the new tasks
 
 **Note on the roadmap.** [docs/ROADMAP.md](../ROADMAP.md) declares a feature freeze before 1.0 (no new model or
