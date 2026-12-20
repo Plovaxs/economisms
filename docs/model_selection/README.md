@@ -103,6 +103,11 @@ Done items keep their commit. Order matters where a step says "before".
 - [ ] Horizon 12 (stage B: N1, T01, T02, T03, T07; then stage C), **after** all horizon-1 evaluations and a cooling break of at least three days
 - [ ] Champions committed, evaluation, TD/TH/TE hypotheses with Holm, assignments version 3 covering the new tasks
 
+**Schedule agreed with the owner (2026-12-20).** December: Track L finishes and is evaluated; the remaining track T
+panels, task descriptors and new model code are built (light work, no searches). The machine then rests. Track T
+computation (horizon-1 searches and evaluations) starts in early January 2027; horizon 12 follows after its
+cooling break (PROTOCOL_ATLAS.md section 8). Dates are a plan, not a rule: the order of the protocols decides.
+
 **Note on the roadmap.** [docs/ROADMAP.md](../ROADMAP.md) declares a feature freeze before 1.0 (no new model or
 dataset unless it serves the confirmatory protocol or closes an integrity gap). Track T is new research for the thesis,
 outside that freeze; it does not touch the confirmatory data, the frozen findings or the NO-GO status.
