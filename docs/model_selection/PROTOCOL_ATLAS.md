@@ -155,7 +155,119 @@ About fifty models, no pretrained language model, data mostly from the United St
 real-time data vintages, one machine. The atlas describes these models on these tasks with these data; it is not
 a ranking of all of machine learning in economics.
 
+## 10. Tails, regimes and one graft (added 2026-12-22, before any track T model was fitted)
+
+This section turns the question of section 1 towards stress: does the answer to "when does complexity pay"
+change in crises and in the tails, and can one measured design property be transplanted? It adds analyses
+(10.1, 10.2, 10.4, 10.7), candidate models (10.3, 10.6, 10.8) and one transplant (10.5); conditional extensions
+are in 10.9. Nothing here replaces a champion chosen by section 3, except that the models of 10.3, 10.6 and 10.8
+are ordinary candidates and may themselves be champions.
+
+### 10.1 A crisis atlas (extends section 7)
+
+Within the stress part and the normal part of each test window (section 7's labels), **every** model gets a tier
+against the champion by the rules of section 3, with Holm's correction over the models of the task within that
+part. A **stress champion** is also named: the lowest validation loss computed over the validation window's stress
+periods only, committed with the champion. It is named only if those periods number at least 12 (monthly), 4
+(quarterly) or 3 (annual); otherwise the entry says "too few stress periods". The stress champion is reported
+beside the champion and replaces nothing. The question answered per task: is the model to use in a crisis the
+same as the model to use on average?
+
+### 10.2 Tail scores
+
+Two scores per model and task, on the test window, compared with the champion by the paired bootstrap of section
+3, Holm over the models of the task within each score. Descriptive: they change no champion, status or tier.
+
+- **Shock-period loss**: the mean loss over the test periods whose realised target, standardised by its series'
+  training standard deviation, is in the top 5% by absolute value. The periods are the same for every model.
+- **Tail loss (ES5)**: the mean of the model's own largest 5% of losses.
+
+Classification tasks use the shock-period loss on the periods where the event occurs; T13 uses the quarters with
+the most failures (top 5%, at least two quarters); T11 and T15 have no tail score.
+
+### 10.3 Markov-switching models
+
+A Markov-switching autoregression with two regimes is added to the econometric family of every single-target
+regression panel at horizon 1 and 12: regime-dependent mean and variance, common autoregressive coefficients,
+order by BIC up to one year of lags (at most 4), estimated by maximum likelihood with the Hamilton filter, fitted
+per series on the training part. The forecast weights each regime's forecast by the filtered (not smoothed)
+probability, so it uses no future data. Code is new: `stochastica.regime_switching` only simulates. Tests must
+show recovery of known parameters on simulated paths and that the filter at period t ignores data after t.
+
+### 10.4 Which design property wins
+
+Before any track T test prediction, each model in the registry is given these **traits** (yes or no), recorded in
+`docs/model_selection/atlas_traits.json` with a one-line reason each: `linear_path` (the model is linear or has a
+linear map from inputs to output in parallel with its other parts), `multiscale` (it reads the input at more than
+one resolution or in patches), `state_space`, `recurrent`, `attention`, `convolution`, `tree_ensemble`,
+`regime_gate`, `kernel`. Per task and trait: the relative test-loss difference between the best model with the
+trait and the best without it. Across tasks: a sign test per trait, Holm over the traits; and the Spearman
+correlation of that difference with `log_n`, one-sided in the written direction. Written expectations:
+`linear_path` helps most in tasks with few samples (negative difference, rising with `log_n`); the others show no
+evidence. This analysis states associations, not causes; 10.5 is the one causal check.
+
+### 10.5 One transplant: a linear skip path
+
+The single transplant of this protocol. In every regression panel at horizon 1, after the search: the two deep
+models with the lowest validation loss are refitted with a linear skip path. A ridge regression on the flattened
+window (penalty by validation loss from a grid of 13 values, 1e-4 to 1e2, log spaced) is fitted on the training
+part, and the deep model, **with its searched settings unchanged**, is fitted on the ridge's training residuals;
+the forecast is their sum. Three seeds, mean prediction, as for the search. Comparisons, Holm over tasks and the
+two models: grafted against the same model without the graft (TG), and grafted against the ridge alone. The
+grafted models were built from validation results, so like the combination of section 5 they are reported in
+every entry and can never be champion. Written expectation: the graft helps in tasks with few samples and in no
+task makes the deep model worse by more than the 2% band.
+
+### 10.6 Extreme-value tails
+
+For T16, a GARCH(1,1)-EVT model (McNeil and Frey, 2000) joins the econometric family: GARCH(1,1) with Student-t
+innovations by maximum likelihood on the training part, then a generalised Pareto distribution fitted to the
+standardised residuals beyond a threshold quantile chosen on validation from {0.90, 0.95}. It is an ordinary
+candidate, judged by T16's quantile loss and its coverage tests.
+
+### 10.7 Named crisis episodes
+
+Each test window is also cut at named episodes where it covers them: the global financial crisis (2007-12 to
+2009-06), the COVID shock (2020-02 to 2020-06), the 2021-06 to 2022-12 inflation surge (price, rate and FX tasks
+only) and, for country panels, the country's Laeven-Valencia crisis years. Per episode: losses of the champion,
+the stress champion, the best model of each category and the best basic rule, with bootstrap intervals over the
+episode's periods (block of one quarter). Descriptive only; episodes with fewer than 4 periods are listed, not
+scored. No synthetic shocks are applied to inputs: they say nothing about how models behave in real crises.
+
+### 10.8 Regime-gated models
+
+Two candidates join every regression panel at horizon 1, in the classical machine-learning family: a
+**regime-gated ridge** and a **regime-gated gradient boosting model**. The gate is the filtered stress probability
+p_t from the model of 10.3 fitted to the panel's target (pooled series: the cross-series mean of the target). Two
+experts are fitted with sample weights p_t and 1 - p_t; the forecast is p_t times the stress expert plus
+(1 - p_t) times the normal expert. Searched like other classical models (the experts' settings and the ridge
+penalty; at most 300 draws). Ordinary candidates.
+
+### 10.9 Conditional extensions
+
+Each runs only if its condition holds by its deadline. If not, the entry says "not run" and why; nothing is
+silently dropped. All are secondary: no result here changes a primary result, tier or hypothesis of sections 3 to
+8.
+
+| | Extension | Condition and deadline | What is measured |
+|---|---|---|---|
+| C1a | accounting-constrained neural drift, on simulated banks | none (simulated data from `worldsim`) | the drift projected onto {x : Cx = 0} against the same network unprojected: violation of the balance-sheet identities and share of insolvent banks over 40 simulated quarters, against the simulator's truth |
+| C1b | the same on FDIC bank data | a window of at least 8 quarters not used in the work of Finding 29, available by 2027-02-28 | forecast loss of the bank block's variables, projected against unprojected |
+| C2 | contagion network on real data | bilateral cross-border banking claims (BIS locational statistics) obtainable and passing a data check written before download, by 2027-01-31 | the existing contagion GNN against a ridge on the same node inputs, for next quarter's change in claims; otherwise the GNN is reported on simulated networks only |
+| C3 | tail dependence across assets | T16 built | next day's 1% and 5% value at risk of the equal-weight portfolio of T16's 15 series: GARCH margins with a Student-t copula against historical simulation and against the best direct quantile model of T16 |
+| C4 | horizon 12, stage C | section 8 | as section 8 |
+
+**If compute or time runs short**, the order of dropping is C3, then C2, then C1b, then stage C of section 8;
+10.1 to 10.8 run with the primary panels and are not dropped.
+
+### 10.10 Left for later
+
+Not in this protocol: joint micro to global coupling, a regime-switching graph SDE, a router over all tasks,
+iterative transplants with knockouts, and symplectic or Hamiltonian layers. Each needs the atlas's results first
+and test data that this protocol has not already used.
+
 ## Amendments
 
 | Date | Change | Why | Results seen before the change |
 |---|---|---|---|
+| 2026-12-22 | Section 10 added (crisis atlas, tail scores, Markov-switching models, design traits, one linear-skip transplant, GARCH-EVT, named episodes, regime-gated models, conditional extensions C1 to C4) | to ask whether the atlas's answers hold in crises and in the tails, and to test one transplantable design property, before any result could steer it | Track L search running (about 83% of planned work), no Track L champion named, no Track L test prediction; track T: panels T01, T02, T03, T12 built (dates and counts only), no model fitted; no horizon-12 panel |
