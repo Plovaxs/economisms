@@ -102,7 +102,8 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] Design traits of 86 models (`atlas_traits.json`, read from each model's code; checked by `prometheus.selection.traits`), committed before any track T model was fitted
 - [x] Markov-switching AR (`prometheus.selection.regimes`): EM with Hamilton filter and Kim smoother, BIC order on one sample, filtered stress probabilities and forecasts that use data up to t only, gaps not filled; tests recover known parameters and the true order
 - [x] Regime-gated ridge and gradient boosting (`prometheus.selection.gated`): gate fitted on training periods only, causal, panel target pooled on its period grid with gaps kept; search ranges as the arena's ridge and gradient boosting
-- [ ] Section 10 code, written in December: GARCH(1,1)-EVT for T16, the linear-skip transplant, tail scores
+- [x] Tail scores (`prometheus.selection.tails`): shock-period loss, ES5, paired moving-block comparison
+- [ ] Section 10 code, written in December: GARCH(1,1)-EVT for T16, the linear-skip transplant
 - [ ] Section 10 extensions: C1a accounting-constrained neural drift on simulated banks; C1b on FDIC data (if a new 8-quarter window exists by 2027-02-28); C2 BIS cross-border network (data check written before download, by 2027-01-31); C3 copula VaR once T16 is built
 - [ ] Task descriptors computed from training parts and written to each panel manifest, before its test predictions
 - [ ] Atlas entries, HX1-HX5, leave-one-task-out and the regime split, after every primary panel is evaluated
