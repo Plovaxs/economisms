@@ -118,6 +118,17 @@ the end of the Track L evaluation. Track T
 computation (horizon-1 searches and evaluations) starts in early January 2027; horizon 12 follows after its
 cooling break (PROTOCOL_ATLAS.md section 8). Dates are a plan, not a rule: the order of the protocols decides.
 
+**Between the end of the Track L search and the machine's rest (owner's choice, 2026-12-22).** In this order, all
+light (one core, minutes; no searches):
+
+1. Track L champions committed from validation, then the Track L evaluation (L1 to L9), assignments version 2,
+   `selection_large/` committed, the new Track L figures.
+2. Panel group 2 built with the panel builder and its look-ahead check: T04 exchange rates, T05 their volatility,
+   T06 commodities (then T01's manifest rebuilt with its T06 input), T14 retail sales, T19 capital flows.
+3. The linear-skip transplant of PROTOCOL_ATLAS.md section 10.5 written and unit-tested at normal load.
+
+The seven days of rest start when these are done. Anything not finished moves to after the rest, never into it.
+
 **Note on the roadmap.** [docs/ROADMAP.md](../ROADMAP.md) declares a feature freeze before 1.0 (no new model or
 dataset unless it serves the confirmatory protocol or closes an integrity gap). Track T is new research for the thesis,
 outside that freeze; it does not touch the confirmatory data, the frozen findings or the NO-GO status.
