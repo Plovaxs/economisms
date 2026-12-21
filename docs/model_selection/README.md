@@ -107,7 +107,9 @@ Done items keep their commit. Order matters where a step says "before".
 - [ ] Champions committed, evaluation, TD/TH/TE hypotheses with Holm, assignments version 3 covering the new tasks
 
 **Schedule agreed with the owner (2026-12-20).** December: Track L finishes and is evaluated; the remaining track T
-panels, task descriptors and new model code are built (light work, no searches). The machine then rests. Track T
+panels, task descriptors and new model code are built (light work, no searches). The machine then rests for at
+least seven days with no heavy computation (only unit tests and editing; the full suite runs in CI), counted from
+the end of the Track L evaluation. Track T
 computation (horizon-1 searches and evaluations) starts in early January 2027; horizon 12 follows after its
 cooling break (PROTOCOL_ATLAS.md section 8). Dates are a plan, not a rule: the order of the protocols decides.
 
