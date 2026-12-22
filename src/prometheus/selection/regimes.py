@@ -78,7 +78,7 @@ def _lags(y: np.ndarray, order: int) -> np.ndarray:
 
 
 def _usable(y: np.ndarray, x: np.ndarray, start: int) -> np.ndarray:
-    ok = np.isfinite(y) & np.all(np.isfinite(x), axis=1)
+    ok: np.ndarray = np.isfinite(y) & np.all(np.isfinite(x), axis=1)
     ok[:start] = False
     return ok
 
