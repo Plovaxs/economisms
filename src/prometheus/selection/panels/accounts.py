@@ -159,7 +159,7 @@ def read_xlsx(payload: bytes) -> dict[str, list[dict[str, str | float]]]:
 
 def _month_columns(rows: list[dict[str, str | float]]) -> dict[str, np.datetime64]:
     for cells in rows:
-        found = {}
+        found: dict[str, np.datetime64] = {}
         for letters, text in cells.items():
             if isinstance(text, str) and (match := _MONTH_LABEL.match(text.strip())):
                 name, year = match.groups()
