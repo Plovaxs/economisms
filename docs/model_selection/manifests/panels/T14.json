@@ -1,0 +1,133 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_12",
+  "persistence",
+  "seasonal_naive",
+  "zero"
+ ],
+ "channels": [
+  {
+   "definition": "100 x log change of sales this month, not adjusted (the target's past)",
+   "group": "R",
+   "name": "dlog",
+   "scaled": true
+  },
+  {
+   "definition": "mean monthly log growth over 12 months (permanent-income proxy)",
+   "group": "E",
+   "name": "perm_12",
+   "scaled": true
+  },
+  {
+   "definition": "mean monthly log growth over 36 months (permanent-income proxy)",
+   "group": "E",
+   "name": "perm_36",
+   "scaled": true
+  },
+  {
+   "definition": "sine of the calendar month (seasonal term)",
+   "group": "E",
+   "name": "month_sin",
+   "scaled": false
+  },
+  {
+   "definition": "cosine of the calendar month (seasonal term)",
+   "group": "E",
+   "name": "month_cos",
+   "scaled": false
+  },
+  {
+   "definition": "100 x log change of total retail and food services sales",
+   "group": "E",
+   "name": "total_dlog",
+   "scaled": true
+  },
+  {
+   "definition": "change in the US unemployment rate this month (T02)",
+   "group": "E",
+   "name": "unemployment_change",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the US rate of this and the last month exist",
+   "group": "E",
+   "name": "unemployment_known",
+   "scaled": false
+  }
+ ],
+ "excluded": {},
+ "fingerprint_sha256": "7a98a2961507e2d83a128d6f97ec781b2f9a674d5182003531c65aee685e7a20",
+ "frequency": "M",
+ "horizon_periods": 1,
+ "lookahead_check": {
+  "cuts": [
+   "2006-08",
+   "2015-03",
+   "2020-12"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "missing_target_periods": {},
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {
+  "the policy rate change (T07)": "T07's source is not built; the input is added when it is if its dates cover T14's validation and test parts (it never changes samples)"
+ },
+ "panel": "T14",
+ "problem": "t14_retail",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 884,
+  "train": 2704,
+  "validation": 884
+ },
+ "series": [
+  "naics_441",
+  "naics_442",
+  "naics_443",
+  "naics_444",
+  "naics_445",
+  "naics_446",
+  "naics_447",
+  "naics_448",
+  "naics_451",
+  "naics_452",
+  "naics_453",
+  "naics_454",
+  "naics_722"
+ ],
+ "sources": {
+  "census_mrts_1992_present.xlsx": "325ff767ef29f2d80ef830bd3c33658150e633541ea7a44813a818dd04a040f4",
+  "oecd_unemployment_monthly.csv": "5e9aff226dacaf27d7478e0d65ae35c0af8a5de5630d4bc75ad6c8f38598a84c"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 346,
+  "test": [
+   "2021-03",
+   "2026-10"
+  ],
+  "train": [
+   "1998-01",
+   "2015-04"
+  ],
+  "validation": [
+   "2015-06",
+   "2021-01"
+  ]
+ },
+ "target_channel": 0,
+ "timing": [
+  "every kind of business of a month comes out in the same release, about two weeks after the month; the forecast for month t+1 is made then, when month t's US unemployment rate is already out",
+  "the workbook holds the latest revision of every month; real-time vintages are not available (a stated limit)"
+ ],
+ "title": "US retail sales by kind of business, next month's log change (Census MRTS, not adjusted)",
+ "window_periods": 36
+}

@@ -19,8 +19,9 @@ import pytest
 from prometheus.arena.v2 import problems, sources
 from prometheus.selection import __main__ as entry
 from prometheus.selection import panels
-from prometheus.selection.panels import core, macro, theory
+from prometheus.selection.panels import core, macro, markets, theory
 from prometheus.selection.panels.core import Channel, Raw, Series, Timing
+from tests.unit import track_t_synthetic
 
 RNG = np.random.default_rng(0)
 
@@ -423,6 +424,7 @@ def raw_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         macro.UNEMPLOYMENT_FILE: _unemployment({"AAA": 45, "BBB": 40, "EA": 40, "CCC": 5}),
         macro.GDP_FILE: _gdp({"AAA": 50, "BBB": 45, "OECD": 50, "DDD": 10}),
         macro.LIQUIDITY_FILE: _liquidity(),
+        markets.PINK_FILE: track_t_synthetic.pink_zip(),
     }
     return _write_data(tmp_path, files, monkeypatch)
 

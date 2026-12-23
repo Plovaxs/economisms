@@ -8,6 +8,9 @@ as a Kalman filter, so its value at t is what the filter knew at t.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+from typing import Literal
+
 import numpy as np
 
 from prometheus.selection.panels.core import STEP, Timing
@@ -106,6 +109,40 @@ def available_at(
     known = position >= 0
     value = np.where(known, ordered_values[np.clip(position, 0, None)], 0.0)
     return value, known.astype(float)
+
+
+def cross_section(
+    parts: Mapping[str, tuple[np.ndarray, np.ndarray]], how: Literal["mean", "median"] = "mean"
+) -> tuple[np.ndarray, np.ndarray]:
+    """Per period, the mean (or median) of the entities' finite values in that period.
+
+    The value for a period reads only that period's values, so it is known when they are."""
+    table: dict[int, list[float]] = {}
+    for periods, values in parts.values():
+        keys = periods.astype("datetime64[M]").astype(np.int64).tolist()
+        for key, value in zip(keys, values.tolist(), strict=True):
+            if np.isfinite(value):
+                table.setdefault(key, []).append(value)
+    ordered_keys = sorted(table)
+    statistic = np.mean if how == "mean" else np.median
+    return (
+        np.array(ordered_keys, dtype="datetime64[M]"),
+        np.array([float(statistic(table[k])) for k in ordered_keys], dtype=float),
+    )
+
+
+def same_period(source: tuple[np.ndarray, np.ndarray], periods: np.ndarray) -> np.ndarray:
+    """The source's value of the same period (same release), NaN where it has none."""
+    keys = source[0].astype("datetime64[M]").astype(np.int64).tolist()
+    lookup = dict(zip(keys, source[1].tolist(), strict=True))
+    wanted = periods.astype("datetime64[M]").astype(np.int64).tolist()
+    return np.array([lookup.get(q, np.nan) for q in wanted], dtype=float)
+
+
+def with_flag(values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """An input from another source: zero where it is missing, with a 0/1 availability channel."""
+    known = np.isfinite(values)
+    return np.where(known, values, 0.0), known.astype(float)
 
 
 def calendar(periods: np.ndarray, frequency: str) -> tuple[np.ndarray, np.ndarray]:

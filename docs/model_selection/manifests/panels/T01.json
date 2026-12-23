@@ -96,12 +96,36 @@
    "group": "E",
    "name": "metals_known",
    "scaled": false
+  },
+  {
+   "definition": "mean log price change of the Pink Sheet food commodities (T06), last month",
+   "group": "E",
+   "name": "commodity_food",
+   "scaled": true
+  },
+  {
+   "definition": "mean log price change of the Pink Sheet energy commodities (T06), last month",
+   "group": "E",
+   "name": "commodity_energy",
+   "scaled": true
+  },
+  {
+   "definition": "mean log price change of the Pink Sheet metals commodities (T06), last month",
+   "group": "E",
+   "name": "commodity_metals",
+   "scaled": true
+  },
+  {
+   "definition": "1 where last month's commodity prices exist",
+   "group": "E",
+   "name": "commodity_known",
+   "scaled": false
   }
  ],
  "excluded": {
   "WPU04": "the BLS API returned no observations for this series"
  },
- "fingerprint_sha256": "a852ddc05252487abf205cfe7b4314cf95dda1f60bf94abd7ba661928de40d07",
+ "fingerprint_sha256": "75d0ba200004495d847a5ba8dd34e45836675b4978776b590ec0f6f7cd4e34b9",
  "frequency": "M",
  "horizon_periods": 1,
  "lookahead_check": {
@@ -120,9 +144,7 @@
  ],
  "missing_target_periods": {},
  "note": "Written before any model was fitted on this panel. Research evidence only.",
- "omitted_inputs": {
-  "commodity prices from T06 lagged one month": "added when T06 is built; samples and split dates do not depend on it (an input from another source never trims samples)"
- },
+ "omitted_inputs": {},
  "panel": "T01",
  "problem": "t01_ppi",
  "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
@@ -149,7 +171,8 @@
   "WPU15"
  ],
  "sources": {
-  "bls_ppi_groups.json": "074484056176c15c670499c9fa9a0a6e7949b82debd28b387dbcf4bd84113832"
+  "bls_ppi_groups.json": "074484056176c15c670499c9fa9a0a6e7949b82debd28b387dbcf4bd84113832",
+  "kaggle_pink_sheet_monthly.zip": "0b3d19bc9012f188fc78e91bd3c61999eafddf3a59d2b0295e29af8b45b4b626"
  },
  "split": {
   "gap_periods": 1,
@@ -170,7 +193,8 @@
  },
  "target_channel": 0,
  "timing": [
-  "all PPI series of a month come out in the same release; the forecast for month t+1 is made when month t is published"
+  "all PPI series of a month come out in the same release; the forecast for month t+1 is made when month t is published",
+  "commodity prices (T06's commodities) enter lagged one month: at month t the inputs are month t-1's mean log price changes"
  ],
  "title": "PPI, next month's log change, all commodities and major groups (BLS)",
  "window_periods": 36

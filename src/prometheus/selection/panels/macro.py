@@ -119,7 +119,8 @@ def read_pastor_stambaugh(payload: bytes) -> tuple[np.ndarray, np.ndarray]:
 
 # ---------------------------------------------------------------- T01 PPI
 
-T01_TIMING = {"ppi": Timing("M")}
+T01_TIMING = {"ppi": Timing("M"), "commodity": Timing("M", 1)}
+"""Commodity prices from T06 enter lagged one month (protocol section 8.1)."""
 T01_CHANNELS = (
     Channel("dlog", "R", "100 x log change of the index this month (the target's own past)"),
     Channel("month_sin", "R", "sine of the calendar month (the indices are not adjusted)", False),
@@ -138,11 +139,25 @@ T01_CHANNELS = (
             Channel(f"{group}_known", "E", f"1 where {sid} exists", False),
         )
     ),
+    *(
+        Channel(
+            f"commodity_{group}",
+            "E",
+            f"mean log price change of the Pink Sheet {group} commodities (T06), last month",
+        )
+        for group in ("food", "energy", "metals")
+    ),
+    Channel("commodity_known", "E", "1 where last month's commodity prices exist", False),
 )
 
 
 def raw_t01(data_dir: Path = DATA) -> Raw:
-    return {"ppi": read_bls(checked_bytes(PPI_FILE, data_dir))}
+    from prometheus.selection.panels import markets
+
+    return {
+        "ppi": read_bls(checked_bytes(PPI_FILE, data_dir)),
+        "commodity": markets.commodity_group_moves(markets.pink_prices(data_dir)),
+    }
 
 
 def _ppi_parts(periods: np.ndarray, levels: np.ndarray) -> dict[str, np.ndarray]:
@@ -181,6 +196,17 @@ def series_t01(raw: Raw) -> list[Series]:
             known = np.all([np.isfinite(g) for g in got], axis=0)
             columns.extend(np.where(known, g, 0.0) for g in got)
             columns.append(known.astype(float))
+        commodity = []
+        for group in ("food", "energy", "metals"):
+            source = raw["commodity"].get(group)
+            if source is None:
+                commodity.append(np.full(len(periods), np.nan))
+                continue
+            value, flag = theory.available_at(*source, T01_TIMING["commodity"], periods)
+            commodity.append(np.where(flag > 0, value, np.nan))
+        known = np.all([np.isfinite(c) for c in commodity], axis=0)
+        columns.extend(np.where(known, c, 0.0) for c in commodity)
+        columns.append(known.astype(float))
         out.append(Series(sid, periods, np.column_stack(columns), own["dlog"]))
     return out
 
@@ -198,17 +224,15 @@ def build_t01(data_dir: Path = DATA) -> tuple[Panel, Raw]:
         series=series_t01(raw),
         channels=T01_CHANNELS,
         target_channel=0,
-        sources=(PPI_FILE,),
+        sources=(PPI_FILE, "kaggle_pink_sheet_monthly.zip"),
         seasonal=True,
         zero=True,
         excluded={s: "the BLS API returned no observations for this series" for s in empty},
-        omitted_inputs={
-            "commodity prices from T06 lagged one month": "added when T06 is built; samples and "
-            "split dates do not depend on it (an input from another source never trims samples)",
-        },
         timing=(
             "all PPI series of a month come out in the same release; the forecast for month "
             "t+1 is made when month t is published",
+            "commodity prices (T06's commodities) enter lagged one month: at month t the "
+            "inputs are month t-1's mean log price changes",
         ),
     )
     return panel, raw

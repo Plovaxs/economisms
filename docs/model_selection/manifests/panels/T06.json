@@ -1,0 +1,165 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_12",
+  "persistence",
+  "seasonal_naive",
+  "zero"
+ ],
+ "channels": [
+  {
+   "definition": "100 x log change of the monthly average price (the target's past)",
+   "group": "R",
+   "name": "dlog",
+   "scaled": true
+  },
+  {
+   "definition": "sine of the calendar month (prices are not adjusted)",
+   "group": "R",
+   "name": "month_sin",
+   "scaled": false
+  },
+  {
+   "definition": "cosine of the calendar month",
+   "group": "R",
+   "name": "month_cos",
+   "scaled": false
+  },
+  {
+   "definition": "100 x log change over 3 months (own momentum, a carry proxy)",
+   "group": "E",
+   "name": "dlog_3",
+   "scaled": true
+  },
+  {
+   "definition": "100 x log change over 12 months (own momentum)",
+   "group": "E",
+   "name": "dlog_12",
+   "scaled": true
+  },
+  {
+   "definition": "100 x log price over its 12-month mean (mean reversion)",
+   "group": "E",
+   "name": "gap_12",
+   "scaled": true
+  },
+  {
+   "definition": "mean log change of the commodity's Pink Sheet group this month",
+   "group": "E",
+   "name": "group_dlog",
+   "scaled": true
+  },
+  {
+   "definition": "mean log change of all the panel's commodities this month",
+   "group": "E",
+   "name": "all_dlog",
+   "scaled": true
+  }
+ ],
+ "excluded": {},
+ "fingerprint_sha256": "b9ff4a9ab64b906f063b3d61b0464bab1146275c36e9d4fa899fbefb695e8ed2",
+ "frequency": "M",
+ "horizon_periods": 1,
+ "lookahead_check": {
+  "cuts": [
+   "1982-10",
+   "2001-08",
+   "2014-03"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "missing_target_periods": {},
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {
+  "the dollar's move from T04": "the H.10 rates cover 2000-2019 only, so the input would be missing from the whole training part; there is no longer dollar index in the sources"
+ },
+ "panel": "T06",
+ "problem": "t06_commodities",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 6900,
+  "train": 20838,
+  "validation": 6900
+ },
+ "series": [
+  "aluminum",
+  "banana_us",
+  "beef",
+  "chicken",
+  "cocoa",
+  "coconut_oil",
+  "coffee_arabica",
+  "coffee_robusta",
+  "copper",
+  "cotton_a_index",
+  "crude_oil_average",
+  "crude_oil_brent",
+  "crude_oil_dubai",
+  "gold",
+  "groundnut_oil",
+  "iron_ore_cfr_spot",
+  "lead",
+  "logs_malaysian",
+  "maize",
+  "natural_gas_europe",
+  "natural_gas_us",
+  "nickel",
+  "orange",
+  "palm_oil",
+  "phosphate_rock",
+  "platinum",
+  "potassium_chloride",
+  "rice_thai_5pct",
+  "rubber_rss3",
+  "sawnwood_malaysian",
+  "silver",
+  "soybean_meal",
+  "soybean_oil",
+  "soybeans",
+  "sugar_eu",
+  "sugar_us",
+  "sugar_world",
+  "tea_avg_3_auctions",
+  "tea_colombo",
+  "tea_kolkata",
+  "tea_mombasa",
+  "tin",
+  "tsp",
+  "urea",
+  "wheat_us_hrw",
+  "zinc"
+ ],
+ "sources": {
+  "kaggle_pink_sheet_monthly.zip": "0b3d19bc9012f188fc78e91bd3c61999eafddf3a59d2b0295e29af8b45b4b626"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 755,
+  "test": [
+   "2014-06",
+   "2026-11"
+  ],
+  "train": [
+   "1964-01",
+   "2001-09"
+  ],
+  "validation": [
+   "2001-11",
+   "2014-04"
+  ]
+ },
+ "target_channel": 0,
+ "timing": [
+  "every Pink Sheet price of a month comes out in the same release (early in the next month); the forecast for month t+1 is made when month t is published",
+  "commodities kept: a positive price in every month of the file (a survivorship choice fixed by the protocol's 'full monthly history')"
+ ],
+ "title": "Commodities, next month's log change of the average price (World Bank Pink Sheet)",
+ "window_periods": 36
+}

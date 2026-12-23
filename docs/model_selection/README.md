@@ -92,7 +92,7 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] Remaining sources downloaded 2026-12-19: OECD CPI and 3-month rates to 2020-12 (T04, T05), Census retail trade workbook (T14), IMF balance of payments, quarterly GDP and exchange rates (T19; data check passed, 64 countries with 15 years), Loughran-McDonald dictionary (T15, academic licence)
 - [x] Panel builder (`prometheus.selection.panels`, `python -m prometheus.selection panels`): theory inputs computed one-sided, missing periods kept as gaps, look-ahead check by rebuilding from data as published at three cut dates, split dates, counts, channels and a fingerprint written to [manifests/panels/](manifests/panels/) **before** any model is fitted
 - [x] First group built 2026-12-19: T01 PPI (15 series), T02 unemployment (21 countries), T03 GDP growth (25 countries), T12 liquidity
-- [ ] Second group: T04/T05 exchange rates and their volatility, T06 commodities (then T01 gets its T06 input), T14 retail sales, T19 capital flows (euro-area conversion)
+- [x] Second group built 2026-12-23, while the last two Track L jobs ran (one core, seconds): T04 exchange rates and T05 their volatility (21 currencies, Hong Kong dollar left out as a hard peg), T06 commodities (46 with every month 1960-2026), T14 retail sales (13 kinds, not adjusted), T19 capital flows (74 countries from 1995, net direct and portfolio, euro-area conversion); T01 rebuilt with its T06 commodity inputs (samples and split unchanged). Decisions in the protocol's amendment table
 - [ ] Third group: T07 rates, T08 policy, T13 bank failures, T18 recessions; fourth: T09 crises (JST R6 + Laeven-Valencia), T10 sovereign debt, T11 credit default; fifth: T15 text, T16 VaR, T17 allocation
 - [ ] Track T adapter for the econometric models: `Problem.values` may hold missing periods (US unemployment, October 2025), which the arena's AR/ARIMA code was not written for
 - [ ] New model code the protocol needs: text models (T15), count models (T13), quantile models (T16), the allocation layer (T17), theory models (Phillips, Okun, UIP, Taylor, Schularick-Taylor logit, Markov switching)
@@ -123,8 +123,7 @@ light (one core, minutes; no searches):
 
 1. Track L champions committed from validation, then the Track L evaluation (L1 to L9), assignments version 2,
    `selection_large/` committed, the new Track L figures.
-2. Panel group 2 built with the panel builder and its look-ahead check: T04 exchange rates, T05 their volatility,
-   T06 commodities (then T01's manifest rebuilt with its T06 input), T14 retail sales, T19 capital flows.
+2. ~~Panel group 2~~: done early, on 2026-12-23, while the last two Track L jobs were running.
 3. The linear-skip transplant of PROTOCOL_ATLAS.md section 10.5 written and unit-tested at normal load.
 
 The seven days of rest start when these are done. Anything not finished moves to after the rest, never into it.

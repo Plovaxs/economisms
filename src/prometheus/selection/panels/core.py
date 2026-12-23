@@ -15,8 +15,10 @@ the same with and without the theory inputs, and the TE ablation (`r_only`) only
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import math
+import zipfile
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -62,6 +64,21 @@ def checked_bytes(name: str, data_dir: Path = DATA, manifest: Path | None = None
     if hashlib.sha256(payload).hexdigest() != files[name]["sha256"]:
         raise DataError(f"{name}: does not match {manifest.name}")
     return payload
+
+
+MAX_MEMBER_BYTES = 200_000_000
+
+
+def zip_member(payload: bytes, name: str) -> bytes:
+    """One file of a checked zip archive, refusing a member larger than `MAX_MEMBER_BYTES`."""
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        try:
+            info = archive.getinfo(name)
+        except KeyError as error:
+            raise DataError(f"{name}: not in the archive") from error
+        if info.file_size > MAX_MEMBER_BYTES:
+            raise DataError(f"{name}: larger than {MAX_MEMBER_BYTES} bytes")
+        return archive.read(info)
 
 
 def source_digests(names: Sequence[str], manifest: Path | None = None) -> dict[str, str]:

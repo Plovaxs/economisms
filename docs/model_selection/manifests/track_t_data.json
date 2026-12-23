@@ -107,7 +107,8 @@
    "fetched": "2026-12-18T19:04:26+00:00",
    "licence": "CC BY 4.0 (World Bank Pink Sheet)",
    "panels": [
-    "T06"
+    "T06",
+    "T01"
    ],
    "sha256": "0b3d19bc9012f188fc78e91bd3c61999eafddf3a59d2b0295e29af8b45b4b626",
    "url": "kaggle:danielaijdkx/world-commodity-prices-monthly-pink-sheet"
@@ -189,7 +190,9 @@
    "fetched": "2026-12-18T19:04:05+00:00",
    "licence": "OECD terms and conditions (free reuse with attribution)",
    "panels": [
-    "T02"
+    "T02",
+    "T03",
+    "T14"
    ],
    "sha256": "5e9aff226dacaf27d7478e0d65ae35c0af8a5de5630d4bc75ad6c8f38598a84c",
    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.N+Y._T.Y_GE15._Z.M?dimensionAtObservation=AllDimensions&format=csvfile"

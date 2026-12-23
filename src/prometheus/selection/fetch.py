@@ -54,7 +54,7 @@ class Source:
 SOURCES: tuple[Source, ...] = (
     Source(
         "oecd_unemployment_monthly.csv",
-        ("T02",),
+        ("T02", "T03", "T14"),
         OECD + "OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/.UNE_LF_M.PT_LF_SUB._Z.N+Y._T.Y_GE15._Z.M"
         "?dimensionAtObservation=AllDimensions&format=csvfile",
         OECD_TERMS,
@@ -138,7 +138,7 @@ SOURCES: tuple[Source, ...] = (
     ),
     Source(
         "kaggle_pink_sheet_monthly.zip",
-        ("T06",),
+        ("T06", "T01"),
         "danielaijdkx/world-commodity-prices-monthly-pink-sheet",
         "CC BY 4.0 (World Bank Pink Sheet)",
         kaggle=True,

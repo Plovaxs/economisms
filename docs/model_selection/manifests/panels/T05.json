@@ -1,0 +1,142 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_12",
+  "persistence"
+ ],
+ "channels": [
+  {
+   "definition": "log realised volatility this month (the target's own past)",
+   "group": "R",
+   "name": "log_rv",
+   "scaled": true
+  },
+  {
+   "definition": "log volatility of the month's last 5 returns, monthly scale (HAR)",
+   "group": "E",
+   "name": "log_rv_week",
+   "scaled": true
+  },
+  {
+   "definition": "log of the month's last absolute return, monthly scale (HAR)",
+   "group": "E",
+   "name": "log_rv_day",
+   "scaled": true
+  },
+  {
+   "definition": "mean log realised volatility over 3 months (HAR)",
+   "group": "E",
+   "name": "rv_mean_3",
+   "scaled": true
+  },
+  {
+   "definition": "absolute 100 x log change of the rate this month",
+   "group": "E",
+   "name": "abs_dlog",
+   "scaled": true
+  },
+  {
+   "definition": "mean log realised volatility over the panel's currencies",
+   "group": "E",
+   "name": "dollar_rv",
+   "scaled": true
+  },
+  {
+   "definition": "3-month interbank rate minus the US rate, percent per month",
+   "group": "E",
+   "name": "carry",
+   "scaled": true
+  },
+  {
+   "definition": "1 where both rates exist",
+   "group": "E",
+   "name": "carry_known",
+   "scaled": false
+  }
+ ],
+ "excluded": {
+  "HKD": "a hard peg to the US dollar for the whole sample (Linked Exchange Rate System since 1983): the target is set by policy"
+ },
+ "fingerprint_sha256": "81b252bbe5cbb384d81d56a3428f8708854077a427eba0da3d2af98fb8d5df9d",
+ "frequency": "M",
+ "horizon_periods": 1,
+ "lookahead_check": {
+  "cuts": [
+   "2008-02",
+   "2013-02",
+   "2016-06"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "missing_target_periods": {},
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {
+  "carry for BRL, LKR, MYR, SGD, THB, TWD": "no 3-month interbank rate for the country in the OECD file; the input is zero with carry_known = 0"
+ },
+ "panel": "T05",
+ "problem": "t05_fx_volatility",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 829,
+  "train": 2360,
+  "validation": 793
+ },
+ "series": [
+  "AUD",
+  "BRL",
+  "CAD",
+  "CHF",
+  "CNY",
+  "DKK",
+  "EUR",
+  "GBP",
+  "INR",
+  "JPY",
+  "KRW",
+  "LKR",
+  "MXN",
+  "MYR",
+  "NOK",
+  "NZD",
+  "SEK",
+  "SGD",
+  "THB",
+  "TWD",
+  "ZAR"
+ ],
+ "sources": {
+  "kaggle_fx_per_dollar_2000_2019.zip": "ad54528a8a0cc47b4e1445807a44af617c397bf2447dd0dec513bc2d272b5b19",
+  "oecd_cpi_monthly_to_2020.csv": "867a4cc3f34d5743f25d9c3dff8f00b08bc441dd39ddc7ebf85b577a2f7c7f8f",
+  "oecd_short_rates_monthly_to_2020.csv": "748c46a5230f507d956e6398cf4ba8dfa6214339205e6c9ab2dcb97aef7cffae"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 202,
+  "test": [
+   "2016-09",
+   "2019-12"
+  ],
+  "train": [
+   "2003-03",
+   "2013-03"
+  ],
+  "validation": [
+   "2013-05",
+   "2016-07"
+  ]
+ },
+ "target_channel": 0,
+ "timing": [
+  "the forecast for month t+1 is made at the end of month t, when its daily rates are known",
+  "a month's realised volatility needs 15 daily returns"
+ ],
+ "title": "Exchange-rate volatility, next month's log realised volatility (H.10, daily)",
+ "window_periods": 36
+}

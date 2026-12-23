@@ -12,12 +12,12 @@ from pathlib import Path
 
 import numpy as np
 
-from prometheus.selection.panels import core, macro
+from prometheus.selection.panels import accounts, core, macro, markets
 from prometheus.selection.panels.core import Panel, Raw
 
-BUILDERS = dict(macro.BUILDERS)
-SERIES = dict(macro.SERIES)
-TIMINGS = dict(macro.TIMINGS)
+BUILDERS = {**macro.BUILDERS, **markets.BUILDERS, **accounts.BUILDERS}
+SERIES = {**macro.SERIES, **markets.SERIES, **accounts.SERIES}
+TIMINGS = {**macro.TIMINGS, **markets.TIMINGS, **accounts.TIMINGS}
 
 
 def build(panel_id: str, data_dir: Path = core.DATA) -> tuple[Panel, Raw]:
