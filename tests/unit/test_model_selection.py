@@ -10,6 +10,7 @@ import json
 import os
 import sqlite3
 import time
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -508,19 +509,24 @@ def test_downloads_are_recorded_once_and_the_token_never_reaches_the_command_lin
 
     monkeypatch.setenv("KAGGLE_API_TOKEN", "KGAT_test_secret")
     manifest = tmp_path / "manifest.json"
-    assert fetch.main([], directory=tmp_path / "data", manifest=manifest, run=fake) == 0
+    assert fetch.main([], directory=tmp_path / "data", manifest=manifest, run=fake, pause=0) == 0
     files = json.loads(manifest.read_text())["files"]
-    assert len(files) == len(fetch.SOURCES) + 1
+    assert len(files) == len(fetch.SOURCES) + 2  # BLS PPI and the bundled FOMC pages
     assert all(len(v["sha256"]) == 64 and v["licence"] for v in files.values())
     assert not any("KGAT_test_secret" in " ".join(argv) for argv, _ in calls)
     assert any(stdin and b"KGAT_test_secret" in stdin for _, stdin in calls)
     assert "KGAT" not in manifest.read_text()
     before = len(calls)
-    assert fetch.main([], directory=tmp_path / "data", manifest=manifest, run=fake) == 0
+    assert fetch.main([], directory=tmp_path / "data", manifest=manifest, run=fake, pause=0) == 0
     assert len(calls) == before  # nothing fetched twice
     assert "files recorded" in capsys.readouterr().out
     imf = [stdin for argv, stdin in calls if "api.imf.org" in argv[-1]]
     assert len(imf) == 3 and all(stdin and stdin.startswith(b"Accept: ") for stdin in imf)
+    fomc = [argv[-1] for argv, _ in calls if "fomchistorical" in argv[-1]]
+    assert len(fomc) == fetch.FOMC_YEARS[1] - fetch.FOMC_YEARS[0] + 1
+    with zipfile.ZipFile(tmp_path / "data" / "frb_fomc_historical_pages.zip") as bundle:
+        assert len(bundle.namelist()) == len(fomc)
+    assert not list((tmp_path / "data").glob("*.partial"))
 
 
 def test_cpi_and_rate_inputs_stop_before_the_confirmatory_prospective_windows() -> None:
@@ -541,14 +547,20 @@ def test_a_failed_download_leaves_no_file_and_is_reported(
     monkeypatch.delenv("KAGGLE_API_TOKEN", raising=False)
     manifest = tmp_path / "manifest.json"
     code = fetch.main(
-        ["pastor_stambaugh_liquidity.txt", "kaggle_fdic_bank_failures.zip"],
+        [
+            "pastor_stambaugh_liquidity.txt",
+            "kaggle_fdic_bank_failures.zip",
+            "frb_fomc_historical_pages.zip",
+        ],
         directory=tmp_path,
         manifest=manifest,
         run=lambda command, stdin: 22,
+        pause=0,
     )
     assert code == 1
     assert json.loads(manifest.read_text())["files"] == {}
     assert (
         not list(tmp_path.glob("*.partial"))
         and not (tmp_path / "pastor_stambaugh_liquidity.txt").exists()
+        and not (tmp_path / "fomc_pages.partial").exists()
     )

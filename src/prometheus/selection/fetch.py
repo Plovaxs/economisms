@@ -16,8 +16,11 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
+import time
+import zipfile
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -37,6 +40,10 @@ IMF_TERMS = "(c) IMF, terms at imf.org/external/terms.htm (use with attribution,
 # CPI and short rates feed only the exchange-rate inputs (T04, T05), whose data end in 2019. They
 # stop at 2020-12 so no file here holds a month of the confirmatory protocol's prospective windows.
 INPUTS_END = "2020-12"
+FRB = "https://www.federalreserve.gov/"
+FRB_TERMS = "Federal Reserve Board publication, public domain (citation requested)"
+FOMC_YEARS = (1936, 2020)
+FOMC_PAUSE = 1.5
 PPI_SERIES = ("WPU00000000", *(f"WPU{n:02d}" for n in range(1, 16)))
 PPI_YEARS = (1913, 2026)
 
@@ -128,6 +135,39 @@ SOURCES: tuple[Source, ...] = (
         ("T12",),
         "https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/liq_data_1962_2025.txt",
         "published by the authors for research use, with citation",
+    ),
+    # The whole H.15 release (daily constant-maturity Treasury yields from 1962, the effective
+    # federal funds rate from 1954) as one SDMX archive; preferred to home.treasury.gov's par
+    # curve, which holds the same yields from 1990 only.
+    Source(
+        "frb_h15_release.zip",
+        ("T07", "T08", "T14"),
+        FRB + "datadownload/Output.aspx?rel=H15&filetype=zip",
+        FRB_TERMS,
+    ),
+    Source(
+        "frb_gsw_zero_coupon_daily.csv",
+        ("T07",),
+        FRB + "data/yield-curve-tables/feds200628.csv",
+        FRB_TERMS + "; cite Gurkaynak, Sack and Wright (2007)",
+    ),
+    Source(
+        "frb_fomc_target_changes_2008_present.htm",
+        ("T08",),
+        FRB + "monetarypolicy/openmarket.htm",
+        FRB_TERMS,
+    ),
+    Source(
+        "frb_fomc_target_changes_1990_2007.htm",
+        ("T08",),
+        FRB + "monetarypolicy/openmarket_archive.htm",
+        FRB_TERMS,
+    ),
+    Source(
+        "frb_fomc_calendars_recent.htm",
+        ("T08",),
+        FRB + "monetarypolicy/fomccalendars.htm",
+        FRB_TERMS,
     ),
     Source(
         "kaggle_fx_per_dollar_2000_2019.zip",
@@ -231,6 +271,35 @@ def fetch_ppi(directory: Path, run: Runner = _run, years: tuple[int, int] = PPI_
     return target
 
 
+def fetch_fomc_history(
+    directory: Path,
+    run: Runner = _run,
+    years: tuple[int, int] = FOMC_YEARS,
+    pause: float = FOMC_PAUSE,
+) -> Path:
+    """One page per year of meetings and calls; the pages are kept together, unparsed, in a zip."""
+    target = directory / "frb_fomc_historical_pages.zip"
+    partial = target.with_suffix(".zip.partial")
+    pages = directory / "fomc_pages.partial"
+    pages.mkdir(exist_ok=True)
+    try:
+        for year in range(years[0], years[1] + 1):
+            name = f"fomchistorical{year}.htm"
+            _curl(FRB + "monetarypolicy/" + name, pages / name, run)
+            time.sleep(pause)
+        with zipfile.ZipFile(partial, "w", zipfile.ZIP_DEFLATED) as bundle:
+            for year in range(years[0], years[1] + 1):
+                name = f"fomchistorical{year}.htm"
+                info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                bundle.writestr(info, (pages / name).read_bytes())
+        partial.replace(target)
+    finally:
+        shutil.rmtree(pages, ignore_errors=True)
+        partial.unlink(missing_ok=True)
+    return target
+
+
 def _now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
@@ -249,6 +318,7 @@ def main(
     directory: Path = DATA,
     manifest: Path = MANIFEST,
     run: Runner = _run,
+    pause: float = FOMC_PAUSE,
 ) -> int:
     wanted = set(argv if argv is not None else sys.argv[1:])
     directory.mkdir(parents=True, exist_ok=True)
@@ -291,6 +361,21 @@ def main(
                 )
             except RuntimeError as error:
                 failures.append(str(error))
+    fomc = "frb_fomc_historical_pages.zip"
+    if (not wanted or fomc in wanted) and (fomc not in files or not (directory / fomc).is_file()):
+        try:
+            path = fetch_fomc_history(directory, run, pause=pause)
+            record(
+                files,
+                fomc,
+                path,
+                url=FRB + "monetarypolicy/fomchistorical{year}.htm for "
+                f"{FOMC_YEARS[0]}-{FOMC_YEARS[1]}",
+                licence=FRB_TERMS,
+                panels=["T08"],
+            )
+        except RuntimeError as error:
+            failures.append(str(error))
     manifest.parent.mkdir(parents=True, exist_ok=True)
     temporary = manifest.with_suffix(".tmp")
     temporary.write_text(json.dumps(book, indent=1, sort_keys=True) + "\n", encoding="utf-8")

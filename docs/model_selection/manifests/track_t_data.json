@@ -20,6 +20,68 @@
    "sha256": "325ff767ef29f2d80ef830bd3c33658150e633541ea7a44813a818dd04a040f4",
    "url": "https://www.census.gov/retail/mrts/www/mrtssales92-present.xlsx"
   },
+  "frb_fomc_calendars_recent.htm": {
+   "bytes": 167170,
+   "fetched": "2026-12-23T17:04:15+00:00",
+   "licence": "Federal Reserve Board publication, public domain (citation requested)",
+   "panels": [
+    "T08"
+   ],
+   "sha256": "00884dbf252cfba1725ed2a7ad2143f2a6d6abf624016eb4914298b9b6090397",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  "frb_fomc_historical_pages.zip": {
+   "bytes": 1081853,
+   "fetched": "2026-12-23T17:07:05+00:00",
+   "licence": "Federal Reserve Board publication, public domain (citation requested)",
+   "panels": [
+    "T08"
+   ],
+   "sha256": "6d6369578b2949bcda854a3ae70386f44b89d4f456faf59c27907c055b650dc9",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical{year}.htm for 1936-2020"
+  },
+  "frb_fomc_target_changes_1990_2007.htm": {
+   "bytes": 96478,
+   "fetched": "2026-12-23T17:04:15+00:00",
+   "licence": "Federal Reserve Board publication, public domain (citation requested)",
+   "panels": [
+    "T08"
+   ],
+   "sha256": "1eb0640712b7e47c6dee22b9f32dfeea884023235e0add4950d38c2d4d87a9ec",
+   "url": "https://www.federalreserve.gov/monetarypolicy/openmarket_archive.htm"
+  },
+  "frb_fomc_target_changes_2008_present.htm": {
+   "bytes": 106624,
+   "fetched": "2026-12-23T17:04:15+00:00",
+   "licence": "Federal Reserve Board publication, public domain (citation requested)",
+   "panels": [
+    "T08"
+   ],
+   "sha256": "b6ae533a48b64ff1056530aefe0af01ecc5526b40e49666ac18b604b4fad7acb",
+   "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+  },
+  "frb_gsw_zero_coupon_daily.csv": {
+   "bytes": 16694173,
+   "fetched": "2026-12-23T17:04:14+00:00",
+   "licence": "Federal Reserve Board publication, public domain (citation requested); cite Gurkaynak, Sack and Wright (2007)",
+   "panels": [
+    "T07"
+   ],
+   "sha256": "0f99ff4155d398351baed2413037ef511bd54991757fe27657d446f39d7d3614",
+   "url": "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv"
+  },
+  "frb_h15_release.zip": {
+   "bytes": 4256305,
+   "fetched": "2026-12-23T17:04:08+00:00",
+   "licence": "Federal Reserve Board publication, public domain (citation requested)",
+   "panels": [
+    "T07",
+    "T08",
+    "T14"
+   ],
+   "sha256": "51ec253e4ce5336e6e039f7df962202faa34336ecc0b9627f267ba47070bde81",
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip"
+  },
   "imf_bop_direct_portfolio_quarterly.csv": {
    "bytes": 4291062,
    "fetched": "2026-12-18T19:29:31+00:00",
