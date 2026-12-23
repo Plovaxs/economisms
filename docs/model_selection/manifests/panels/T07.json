@@ -1,0 +1,149 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_12",
+  "persistence",
+  "zero"
+ ],
+ "channels": [
+  {
+   "definition": "change of the month-end yield this month, basis points (the target's past)",
+   "group": "R",
+   "name": "change",
+   "scaled": true
+  },
+  {
+   "definition": "month-end yield, percent",
+   "group": "R",
+   "name": "level",
+   "scaled": true
+  },
+  {
+   "definition": "Nelson-Siegel-Svensson level (GSW beta0, month end)",
+   "group": "E",
+   "name": "nss_level",
+   "scaled": true
+  },
+  {
+   "definition": "Nelson-Siegel-Svensson slope (GSW beta1, month end)",
+   "group": "E",
+   "name": "nss_slope",
+   "scaled": true
+  },
+  {
+   "definition": "Nelson-Siegel-Svensson curvature (GSW beta2, month end)",
+   "group": "E",
+   "name": "nss_curvature",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the GSW curve of the month exists",
+   "group": "E",
+   "name": "nss_known",
+   "scaled": false
+  },
+  {
+   "definition": "GSW instantaneous forward rate minus zero-coupon yield at the yield's own maturity in whole years (at least 1): the expectations-hypothesis predictor of the yield's change",
+   "group": "E",
+   "name": "forward_spread",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the GSW curve reaches that maturity",
+   "group": "E",
+   "name": "forward_known",
+   "scaled": false
+  },
+  {
+   "definition": "average effective federal funds rate this month minus a Taylor (1993) rule: 2 + inflation + 0.5 x (inflation - 2) + 0.5 x output gap, the gap being -2 x (unemployment - its trailing 10-year mean, at least 9 years known) (Okun); inflation is the 12-month log change of US CPI-U and both it and unemployment are last month's (published in this month)",
+   "group": "E",
+   "name": "taylor_gap",
+   "scaled": true
+  },
+  {
+   "definition": "1 where inflation and unemployment are both known",
+   "group": "E",
+   "name": "taylor_known",
+   "scaled": false
+  }
+ ],
+ "excluded": {
+  "1m": "fewer than 3 years of training targets under the split"
+ },
+ "fingerprint_sha256": "5c185bcd653a4092ec40e41782731d3e6eef5a140d8aee7e34918abcb15517cc",
+ "frequency": "M",
+ "horizon_periods": 1,
+ "lookahead_check": {
+  "cuts": [
+   "1983-07",
+   "2002-01",
+   "2014-05"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "missing_target_periods": {
+  "20y": 82,
+  "30y": 49
+ },
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {},
+ "panel": "T07",
+ "problem": "t07_rates",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 1480,
+  "train": 3415,
+  "validation": 1387
+ },
+ "series": [
+  "3m",
+  "6m",
+  "1y",
+  "2y",
+  "3y",
+  "5y",
+  "7y",
+  "10y",
+  "20y",
+  "30y"
+ ],
+ "sources": {
+  "bls_cpi_u_nsa_1913_2025.json": "4e7995937103ea01a67e70417a9e545332b74914a1c86f4a53b9850df056d5fb",
+  "frb_gsw_zero_coupon_daily.csv": "0f99ff4155d398351baed2413037ef511bd54991757fe27657d446f39d7d3614",
+  "frb_h15_release.zip": "51ec253e4ce5336e6e039f7df962202faa34336ecc0b9627f267ba47070bde81",
+  "oecd_unemployment_monthly.csv": "5e9aff226dacaf27d7478e0d65ae35c0af8a5de5630d4bc75ad6c8f38598a84c"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 742,
+  "test": [
+   "2014-08",
+   "2026-11"
+  ],
+  "train": [
+   "1965-02",
+   "2002-02"
+  ],
+  "validation": [
+   "2002-04",
+   "2014-06"
+  ]
+ },
+ "target_channel": 0,
+ "timing": [
+  "yields, the funds rate and the GSW curve of a month are known at its end, when the forecast for the next month is made",
+  "CPI and unemployment of a month are published in the next month: the forecast made at the end of month t reads month t-1's",
+  "CPI is held to December 2025 (whole years, so no month of the confirmatory protocol's prospective CPI window is fetched); later months have taylor_known = 0",
+  "every source stops at the last whole month before its download",
+  "the 30-year yield is missing from 2002-02 to 2006-01, when Treasury computed no 30-year constant maturity (the archive's values there are estimates)"
+ ],
+ "title": "US Treasury constant-maturity yields, next month's change of the month-end yield (Federal Reserve H.15)",
+ "window_periods": 36
+}

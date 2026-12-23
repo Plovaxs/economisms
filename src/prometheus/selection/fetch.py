@@ -46,6 +46,12 @@ FOMC_YEARS = (1936, 2020)
 FOMC_PAUSE = 1.5
 PPI_SERIES = ("WPU00000000", *(f"WPU{n:02d}" for n in range(1, 16)))
 PPI_YEARS = (1913, 2026)
+# US consumer prices feed the Taylor-rule inputs of T07 and T08. Whole years only (the API takes
+# years), ending in 2025: no month of the confirmatory protocol's prospective CPI window (after
+# 2026-10) is ever fetched, and 2026 is left out with it.
+CPI_SERIES = ("CUUR0000SA0",)
+CPI_YEARS = (1913, 2025)
+CPI_FILE = "bls_cpi_u_nsa_1913_2025.json"
 
 
 @dataclass(frozen=True)
@@ -152,13 +158,13 @@ SOURCES: tuple[Source, ...] = (
         FRB_TERMS + "; cite Gurkaynak, Sack and Wright (2007)",
     ),
     Source(
-        "frb_fomc_target_changes_2008_present.htm",
+        "frb_fomc_target_changes_recent.htm",
         ("T08",),
         FRB + "monetarypolicy/openmarket.htm",
         FRB_TERMS,
     ),
     Source(
-        "frb_fomc_target_changes_1990_2007.htm",
+        "frb_fomc_target_changes_archive.htm",
         ("T08",),
         FRB + "monetarypolicy/openmarket_archive.htm",
         FRB_TERMS,
@@ -254,21 +260,29 @@ def fetch_source(source: Source, directory: Path, run: Runner = _run) -> Path:
     return target
 
 
-def fetch_ppi(directory: Path, run: Runner = _run, years: tuple[int, int] = PPI_YEARS) -> Path:
+def fetch_bls(
+    directory: Path,
+    run: Runner,
+    series: Sequence[str],
+    years: tuple[int, int],
+    name: str,
+) -> Path:
     """BLS allows ten years per request without a key; the answers are kept together, unparsed."""
     parts = []
     for start in range(years[0], years[1] + 1, 10):
         end = min(start + 9, years[1])
-        partial = directory / f"bls_ppi_{start}.json.partial"
-        body = json.dumps(
-            {"seriesid": list(PPI_SERIES), "startyear": str(start), "endyear": str(end)}
-        )
+        partial = directory / f"{Path(name).stem}_{start}.json.partial"
+        body = json.dumps({"seriesid": list(series), "startyear": str(start), "endyear": str(end)})
         _curl(BLS, partial, run, data=body)
         parts.append(json.loads(partial.read_text(encoding="utf-8")))
         partial.unlink()
-    target = directory / "bls_ppi_groups.json"
+    target = directory / name
     target.write_text(json.dumps(parts, indent=1) + "\n", encoding="utf-8")
     return target
+
+
+def fetch_ppi(directory: Path, run: Runner = _run, years: tuple[int, int] = PPI_YEARS) -> Path:
+    return fetch_bls(directory, run, PPI_SERIES, years, "bls_ppi_groups.json")
 
 
 def fetch_fomc_history(
@@ -361,6 +375,21 @@ def main(
                 )
             except RuntimeError as error:
                 failures.append(str(error))
+    if (not wanted or CPI_FILE in wanted) and (
+        CPI_FILE not in files or not (directory / CPI_FILE).is_file()
+    ):
+        try:
+            path = fetch_bls(directory, run, CPI_SERIES, CPI_YEARS, CPI_FILE)
+            record(
+                files,
+                CPI_FILE,
+                path,
+                url=BLS + f" (POST, series {CPI_SERIES[0]}, {CPI_YEARS[0]}-{CPI_YEARS[1]})",
+                licence="US government work, public domain",
+                panels=["T07", "T08"],
+            )
+        except RuntimeError as error:
+            failures.append(str(error))
     fomc = "frb_fomc_historical_pages.zip"
     if (not wanted or fomc in wanted) and (fomc not in files or not (directory / fomc).is_file()):
         try:

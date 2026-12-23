@@ -329,8 +329,9 @@ def assemble(
     frequency: Frequency,
     series: Sequence[Series],
     channels: Sequence[Channel],
-    target_channel: int,
+    target_channel: int | None,
     sources: Sequence[str],
+    kind: Literal["classification", "regression"] = "regression",
     seasonal: bool = False,
     zero: bool = False,
     excluded: Mapping[str, str] | None = None,
@@ -342,7 +343,18 @@ def assemble(
     A sample needs a complete window, a known target and every basic rule's forecast. Series
     with fewer than `MIN_TRAIN_YEARS` years of training targets are left out, and the split is
     recomputed until no more are left out.
+
+    A classification panel's target series holds 0 and 1; its basic rules then read as the last
+    outcome, the expanding base rate, the recent base rate and (with `zero`) "never".
     """
+    classification = kind == "classification"
+    if classification:
+        if target_channel is not None:
+            raise DataError(f"{panel_id}: a classification has no target channel")
+        for own in series:
+            outcomes = own.target[np.isfinite(own.target)]
+            if not np.isin(outcomes, (0.0, 1.0)).all():
+                raise DataError(f"{panel_id}: {own.name} has a target other than 0 and 1")
     dropped = dict(excluded or {})
     kept: list[_Samples] = []
     for own in series:
@@ -373,7 +385,7 @@ def assemble(
         name=name,
         title=title,
         track="N",
-        kind="regression",
+        kind=kind,
         channel_names=tuple(c.name for c in channels),
         scaled_channels=tuple(c.scaled for c in channels),
         windows=np.concatenate([k.windows for k in kept]),
@@ -388,7 +400,9 @@ def assemble(
         test=rows[target_month >= test_start],
         basic={b: np.concatenate([k.basic[b] for k in kept]) for b in kept[0].basic},
         lookbacks=LOOKBACKS[frequency],
-        values={i: (k.series.periods, k.series.target) for i, k in enumerate(kept)},
+        values={}
+        if classification
+        else {i: (k.series.periods, k.series.target) for i, k in enumerate(kept)},
         target_channel=target_channel,
     )
     return Panel(
@@ -480,7 +494,11 @@ def manifest(
         "validation": len(problem.validation),
         "test": len(problem.test),
     }
-    return {
+    extra: dict[str, object] = {}
+    if problem.kind == "classification":
+        extra["kind"] = "classification"
+        extra["training_positives"] = int(problem.target[problem.train].sum())
+    return extra | {
         "panel": panel.id,
         "problem": problem.name,
         "title": problem.title,

@@ -1,0 +1,151 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_12",
+  "persistence",
+  "zero"
+ ],
+ "channels": [
+  {
+   "definition": "1 if the intended rate rose this month",
+   "group": "R",
+   "name": "hike",
+   "scaled": false
+  },
+  {
+   "definition": "1 if the intended rate fell this month",
+   "group": "R",
+   "name": "cut",
+   "scaled": false
+  },
+  {
+   "definition": "net change of the intended rate this month, basis points",
+   "group": "R",
+   "name": "change",
+   "scaled": true
+  },
+  {
+   "definition": "intended rate at month end, percent (upper end of a range)",
+   "group": "R",
+   "name": "level",
+   "scaled": true
+  },
+  {
+   "definition": "months since the last change (capped at 36)",
+   "group": "R",
+   "name": "months_since_change",
+   "scaled": true
+  },
+  {
+   "definition": "average effective federal funds rate this month minus a Taylor (1993) rule: 2 + inflation + 0.5 x (inflation - 2) + 0.5 x output gap, the gap being -2 x (unemployment - its trailing 10-year mean, at least 9 years known) (Okun); inflation is the 12-month log change of US CPI-U and both it and unemployment are last month's (published in this month)",
+   "group": "E",
+   "name": "taylor_gap",
+   "scaled": true
+  },
+  {
+   "definition": "change of 12-month CPI inflation over the last 3 known months",
+   "group": "E",
+   "name": "inflation_change",
+   "scaled": true
+  },
+  {
+   "definition": "change of the unemployment rate over the last 3 known months",
+   "group": "E",
+   "name": "unemployment_change",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the three inputs above are known",
+   "group": "E",
+   "name": "macro_known",
+   "scaled": false
+  },
+  {
+   "definition": "10-year minus 3-month month-end Treasury yield",
+   "group": "E",
+   "name": "term_spread",
+   "scaled": true
+  },
+  {
+   "definition": "1 where both yields exist",
+   "group": "E",
+   "name": "spread_known",
+   "scaled": false
+  },
+  {
+   "definition": "1 if a scheduled FOMC meeting decides in the next month (the schedule is published in advance)",
+   "group": "E",
+   "name": "meeting_next",
+   "scaled": false
+  }
+ ],
+ "excluded": {},
+ "fingerprint_sha256": "d146bd4a1ab4b5907bec5856e931167e60105fd2de6204968870a22ee280ed78",
+ "frequency": "M",
+ "horizon_periods": 1,
+ "kind": "classification",
+ "lookahead_check": {
+  "cuts": [
+   "2003-06",
+   "2013-06",
+   "2020-02"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "missing_target_periods": {},
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {},
+ "panel": "T08_cut",
+ "problem": "t08_cut",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 79,
+  "train": 241,
+  "validation": 79
+ },
+ "series": [
+  "US"
+ ],
+ "sources": {
+  "bls_cpi_u_nsa_1913_2025.json": "4e7995937103ea01a67e70417a9e545332b74914a1c86f4a53b9850df056d5fb",
+  "frb_fomc_calendars_recent.htm": "00884dbf252cfba1725ed2a7ad2143f2a6d6abf624016eb4914298b9b6090397",
+  "frb_fomc_historical_pages.zip": "6d6369578b2949bcda854a3ae70386f44b89d4f456faf59c27907c055b650dc9",
+  "frb_fomc_target_changes_archive.htm": "1eb0640712b7e47c6dee22b9f32dfeea884023235e0add4950d38c2d4d87a9ec",
+  "frb_fomc_target_changes_recent.htm": "b6ae533a48b64ff1056530aefe0af01ecc5526b40e49666ac18b604b4fad7acb",
+  "frb_h15_release.zip": "51ec253e4ce5336e6e039f7df962202faa34336ecc0b9627f267ba47070bde81",
+  "oecd_unemployment_monthly.csv": "5e9aff226dacaf27d7478e0d65ae35c0af8a5de5630d4bc75ad6c8f38598a84c"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 401,
+  "test": [
+   "2020-05",
+   "2026-11"
+  ],
+  "train": [
+   "1993-07",
+   "2013-07"
+  ],
+  "validation": [
+   "2013-09",
+   "2020-03"
+  ]
+ },
+ "target_channel": null,
+ "timing": [
+  "a change of the intended rate is known on its day; the forecast for month t+1 is made at the end of month t",
+  "the meeting schedule is taken as known one month ahead (the Committee publishes it for the year ahead); unscheduled meetings, calls and notation votes are not in it",
+  "CPI and unemployment of a month are read in the next month; CPI is held to December 2025, so later months have macro_known = 0",
+  "the intended rate is published from 1990: months before the first listed change are not used"
+ ],
+ "title": "US monetary policy: does the intended federal funds rate fall next month (Federal Reserve)",
+ "training_positives": 26,
+ "window_periods": 36
+}

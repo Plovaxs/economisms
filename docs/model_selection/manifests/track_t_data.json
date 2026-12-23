@@ -1,5 +1,16 @@
 {
  "files": {
+  "bls_cpi_u_nsa_1913_2025.json": {
+   "bytes": 221793,
+   "fetched": "2026-12-23T18:38:39+00:00",
+   "licence": "US government work, public domain",
+   "panels": [
+    "T07",
+    "T08"
+   ],
+   "sha256": "4e7995937103ea01a67e70417a9e545332b74914a1c86f4a53b9850df056d5fb",
+   "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/ (POST, series CUUR0000SA0, 1913-2025)"
+  },
   "bls_ppi_groups.json": {
    "bytes": 2742391,
    "fetched": "2026-12-18T19:04:47+00:00",
@@ -40,7 +51,7 @@
    "sha256": "6d6369578b2949bcda854a3ae70386f44b89d4f456faf59c27907c055b650dc9",
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical{year}.htm for 1936-2020"
   },
-  "frb_fomc_target_changes_1990_2007.htm": {
+  "frb_fomc_target_changes_archive.htm": {
    "bytes": 96478,
    "fetched": "2026-12-23T17:04:15+00:00",
    "licence": "Federal Reserve Board publication, public domain (citation requested)",
@@ -50,7 +61,7 @@
    "sha256": "1eb0640712b7e47c6dee22b9f32dfeea884023235e0add4950d38c2d4d87a9ec",
    "url": "https://www.federalreserve.gov/monetarypolicy/openmarket_archive.htm"
   },
-  "frb_fomc_target_changes_2008_present.htm": {
+  "frb_fomc_target_changes_recent.htm": {
    "bytes": 106624,
    "fetched": "2026-12-23T17:04:15+00:00",
    "licence": "Federal Reserve Board publication, public domain (citation requested)",

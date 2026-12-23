@@ -300,3 +300,168 @@ def imf_files() -> dict[str, bytes]:
         accounts.GDP_FILE: _csv(gdp),
         accounts.ER_FILE: _csv(er),
     }
+
+
+# ---------------------------------------------------------------- Federal Reserve, BLS (T07, T08)
+
+
+def _month_days(first: str, months: int, days: tuple[int, ...] = (5, 15, 27)) -> list[str]:
+    start = np.datetime64(first, "M")
+    return [f"{start + np.timedelta64(i, 'M')}-{d:02d}" for i in range(months) for d in days]
+
+
+def h15_zip(first: str = "1985-01", months: int = 374) -> bytes:
+    """A few observations a month per series in the H.15 SDMX layout; one 'ND' day per series,
+    the 1-month bill starting late, the 20-year yield missing for three years."""
+    from prometheus.selection.panels import rates
+
+    parts = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<message:MessageGroup xmlns:message="urn:m" xmlns:frb="urn:f" xmlns:kf="urn:k">',
+        "<frb:DataSet>",
+    ]
+    days = _month_days(first, months)
+    for name in (*rates.MATURITIES, rates.FED_FUNDS, "RIFSPBLP_N.B"):
+        parts.append(f'<kf:Series SERIES_NAME="{name}" FREQ="9" UNIT="Percent">')
+        level = 6.0 + RNG.normal(0, 0.5)
+        for i, day in enumerate(days):
+            level = max(0.05, level + RNG.normal(0, 0.08))
+            late = name == "RIFLGFCM01_N.B" and day < "2010-01"
+            hole = name == "RIFLGFCY20_N.B" and "1990-01" <= day < "1993-01"
+            if late or hole:
+                continue
+            if i == 40:
+                parts.append(f'<frb:Obs TIME_PERIOD="{day}" OBS_VALUE="-9999" OBS_STATUS="ND"/>')
+                continue
+            parts.append(f'<frb:Obs TIME_PERIOD="{day}" OBS_VALUE="{level:.3f}" OBS_STATUS="A"/>')
+        parts.append("</kf:Series>")
+    parts += ["</frb:DataSet>", "</message:MessageGroup>"]
+    return _zip({"H15_data.xml": "\n".join(parts).encode(), "H15_struct.xml": b"<x/>"})
+
+
+def gsw_csv(first: str = "1985-01", months: int = 374) -> bytes:
+    """Notes, then the GSW header; long maturities are 'NA' in the first years."""
+    from prometheus.selection.panels import rates
+
+    lines = ["Notes line one", "Notes, line two", "", "Date," + ",".join(rates.GSW_COLUMNS)]
+    for day in _month_days(first, months, (10, 26)):
+        row = [day]
+        for column in rates.GSW_COLUMNS:
+            n = int(column[-2:]) if column.startswith("SVEN") else 0
+            row.append("NA" if n > 10 and day < "1990-01" else f"{RNG.normal(4, 1):.4f}")
+        lines.append(",".join(row))
+    return ("\n".join(lines) + "\n").encode()
+
+
+def _target_table(year: int, rows: list[tuple[str, str, str, str]]) -> str:
+    body = "".join(
+        f'<tr><td class="stub bold" scope="row">{d}</td><td class="stub">{up}</td>'
+        f'<td class="stub">{down}</td><td class="stub">{level}</td></tr>'
+        for d, up, down, level in rows
+    )
+    return (
+        f"<h4>{year}</h4><div class='data-table'><table class='pubtables'><thead><tr>"
+        "<th>Date</th><th>Increase</th><th>Decrease</th><th>Level (%)</th></tr></thead>"
+        f"<tbody>{body}</tbody></table></div>"
+    )
+
+
+MONTH_NAMES = (
+    "January February March April May June July August September October November December"
+).split()
+
+
+def target_pages(first_year: int = 1992, last_year: int = 2016) -> tuple[bytes, bytes]:
+    """(archive to 2002, recent from 2003): random hikes and cuts, ranges from 2009, one
+    '75-100' cut, and one date listed on both pages."""
+    level = 5.0
+    tables: dict[int, list[tuple[str, str, str, str]]] = {}
+    for year in range(first_year, last_year + 1):
+        rows = []
+        for month in range(1, 13):
+            draw = RNG.random()
+            if year == first_year and month == 3:
+                draw = 0.0
+            if (year, month) == (2008, 12):
+                draw = 0.15  # the wide cut
+            if draw > 0.2:
+                continue
+            up = draw < 0.1
+            points = 75 if (year, month) == (2008, 12) else 25
+            level = max(0.25, level + (points if up else -points) / 100)
+            if year >= 2009:
+                shown = f"{level - 0.25:.2f}-{level:.2f}"
+                up_cell, down_cell = (str(points), "0") if up else ("0", str(points))
+            else:
+                shown = f"{level:.2f}"
+                up_cell, down_cell = (str(points), "...") if up else ("...", str(points))
+            if points == 75:
+                down_cell, shown = "75-100", f"0-{level:.2f}"
+            rows.append((f"{MONTH_NAMES[month - 1]} {12 + month % 10}", up_cell, down_cell, shown))
+        tables[year] = rows[::-1]
+    archive = "".join(
+        _target_table(y, tables[y]) for y in sorted(tables, reverse=True) if y <= 2002
+    )
+    recent = "".join(_target_table(y, tables[y]) for y in sorted(tables, reverse=True) if y > 2002)
+    shared = _target_table(2003, tables[2003][-1:]) if tables[2003] else ""
+    page = "<html><body>{}</body></html>"
+    return page.format(archive + shared).encode(), page.format(recent).encode()
+
+
+def fomc_history_zip(first_year: int = 1985, last_year: int = 2013) -> bytes:
+    """Yearly pages: eight scheduled meetings (one across two months), plus an unscheduled
+    meeting and a conference call that must be left out."""
+    members = {}
+    for year in range(first_year, last_year + 1):
+        headings = [
+            f"<h5>January 31-February 1 Meeting - {year}</h5>",
+            f"<h5>March 2 (unscheduled) Meeting - {year}</h5>",
+            f"<h5>April 4 Conference Call - {year}</h5>",
+            *(f"<h5>{MONTH_NAMES[m]} 20-21 Meeting - {year}</h5>" for m in (2, 4, 5, 6, 8, 9, 11)),
+        ]
+        members[f"fomchistorical{year}.htm"] = ("<html>" + "".join(headings) + "</html>").encode()
+    return _zip(members)
+
+
+def fomc_calendar(years: Iterable[int] = range(2014, 2018)) -> bytes:
+    parts = ["<html>"]
+    for year in years:
+        parts.append(
+            f'<div class="panel-heading"><h4><a id="x">{year} FOMC Meetings</a></h4></div>'
+        )
+        for month, date in (
+            ("Jan/Feb", "31-1"),
+            ("March", "17-18*"),
+            ("April", "28-29"),
+            ("June", "16-17*"),
+            ("July", "28-29"),
+            ("August", "24 (notation vote)"),
+            ("September", "16-17*"),
+            ("October", "27-28"),
+            ("December", "15-16*"),
+        ):
+            parts.append(
+                f'<div class="row fomc-meeting"><div class="fomc-meeting__month col-xs-5">'
+                f'<strong>{month}</strong></div><div class="fomc-meeting__date col-xs-4">'
+                f"{date}</div></div>"
+            )
+    parts.append("</html>")
+    return "".join(parts).encode()
+
+
+def bls_cpi(first_year: int = 1975, last_year: int = 2015) -> bytes:
+    import json
+
+    level = 50.0
+    data = []
+    for year in range(first_year, last_year + 1):
+        for month in range(1, 13):
+            level *= 1 + RNG.normal(0.003, 0.002)
+            value = "-" if (year, month) == (2005, 10) else f"{level:.3f}"
+            data.append({"year": str(year), "period": f"M{month:02d}", "value": value})
+        data.append({"year": str(year), "period": "M13", "value": "0"})
+    response = {
+        "status": "REQUEST_SUCCEEDED",
+        "Results": {"series": [{"seriesID": "CUUR0000SA0", "data": data[::-1]}]},
+    }
+    return json.dumps([response]).encode()

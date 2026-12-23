@@ -218,7 +218,7 @@ def read_mrts(payload: bytes) -> dict[str, dict[str, tuple[np.ndarray, np.ndarra
 # ---------------------------------------------------------------- T14
 
 
-T14_TIMING = {"sales": Timing("M"), "total": Timing("M"), "une": Timing("M")}
+T14_TIMING = {"sales": Timing("M"), "total": Timing("M"), "une": Timing("M"), "ffr": Timing("M")}
 T14_CHANNELS = (
     Channel("dlog", "R", "100 x log change of sales this month, not adjusted (the target's past)"),
     Channel("perm_12", "E", "mean monthly log growth over 12 months (permanent-income proxy)"),
@@ -230,16 +230,28 @@ T14_CHANNELS = (
     Channel(
         "unemployment_known", "E", "1 where the US rate of this and the last month exist", False
     ),
+    Channel(
+        "policy_rate_change",
+        "E",
+        "change of the average effective federal funds rate this month, percentage points (T07)",
+    ),
+    Channel("policy_known", "E", "1 where the funds rate of this and the last month exist", False),
 )
 
 
 def raw_t14(data_dir: Path = DATA) -> Raw:
     mrts = read_mrts(checked_bytes(MRTS_FILE, data_dir))
     une = read_oecd(checked_bytes(UNEMPLOYMENT_FILE, data_dir), {"ADJUSTMENT": "Y"})
+    from prometheus.selection.panels import rates
+
+    funds = rates.read_h15(checked_bytes(rates.H15_FILE, data_dir), {rates.FED_FUNDS: "mean"})
+    end = rates.last_whole_month(rates.H15_FILE)
+    periods, values = funds[rates.FED_FUNDS]
     return {
         "sales": mrts["sales"],
         "total": mrts["total"],
         "une": {k: v for k, v in une.items() if k == "USA"},
+        "ffr": {"US": (periods[periods <= end], values[periods <= end])},
     }
 
 
@@ -251,6 +263,11 @@ def series_t14(raw: Raw) -> list[Series]:
         unemployment = (periods_u, theory.change(rate, 1))
     else:
         unemployment = (np.array([], dtype="datetime64[M]"), np.array([]))
+    if raw.get("ffr", {}).get("US") is not None and len(raw["ffr"]["US"][0]):
+        periods_f, funds = on_grid(*raw["ffr"]["US"], 1)
+        policy = (periods_f, theory.change(funds, 1))
+    else:
+        policy = (np.array([], dtype="datetime64[M]"), np.array([]))
     out = []
     for kind, (p, v) in sorted(raw["sales"].items()):
         periods, sales = on_grid(p, v, 1)
@@ -259,6 +276,7 @@ def series_t14(raw: Raw) -> list[Series]:
         dlog = 100.0 * theory.change(np.log(sales), 1)
         sin, cos = theory.calendar(periods, "M")
         change, known = theory.with_flag(theory.same_period(unemployment, periods))
+        policy_change, policy_known = theory.with_flag(theory.same_period(policy, periods))
         columns = [
             dlog,
             theory.rolling_mean(dlog, 12),
@@ -268,6 +286,8 @@ def series_t14(raw: Raw) -> list[Series]:
             theory.same_period(total_dlog, periods),
             change,
             known,
+            policy_change,
+            policy_known,
         ]
         out.append(Series(kind, periods, np.column_stack(columns), dlog))
     return out
@@ -284,13 +304,9 @@ def build_t14(data_dir: Path = DATA) -> tuple[Panel, Raw]:
         series=series_t14(raw),
         channels=T14_CHANNELS,
         target_channel=0,
-        sources=(MRTS_FILE, UNEMPLOYMENT_FILE),
+        sources=(MRTS_FILE, UNEMPLOYMENT_FILE, "frb_h15_release.zip"),
         seasonal=True,
         zero=True,
-        omitted_inputs={
-            "the policy rate change (T07)": "T07's source is not built; the input is added when "
-            "it is if its dates cover T14's validation and test parts (it never changes samples)",
-        },
         timing=(
             "every kind of business of a month comes out in the same release, about two weeks "
             "after the month; the forecast for month t+1 is made then, when month t's US "

@@ -511,7 +511,7 @@ def test_downloads_are_recorded_once_and_the_token_never_reaches_the_command_lin
     manifest = tmp_path / "manifest.json"
     assert fetch.main([], directory=tmp_path / "data", manifest=manifest, run=fake, pause=0) == 0
     files = json.loads(manifest.read_text())["files"]
-    assert len(files) == len(fetch.SOURCES) + 2  # BLS PPI and the bundled FOMC pages
+    assert len(files) == len(fetch.SOURCES) + 3  # BLS PPI, BLS CPI and the bundled FOMC pages
     assert all(len(v["sha256"]) == 64 and v["licence"] for v in files.values())
     assert not any("KGAT_test_secret" in " ".join(argv) for argv, _ in calls)
     assert any(stdin and b"KGAT_test_secret" in stdin for _, stdin in calls)
@@ -532,6 +532,8 @@ def test_downloads_are_recorded_once_and_the_token_never_reaches_the_command_lin
 def test_cpi_and_rate_inputs_stop_before_the_confirmatory_prospective_windows() -> None:
     """CPI after 2026-10 is reserved by docs/CONFIRMATORY_PROTOCOL.md; track T never holds it."""
     from prometheus.selection import fetch
+
+    assert fetch.CPI_YEARS[1] <= 2025  # whole years: 2026 would reach into the reserved months
 
     capped = [s for s in fetch.SOURCES if "PRICES" in s.url or "FINMARK" in s.url]
     assert len(capped) == 2

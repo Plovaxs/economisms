@@ -54,10 +54,22 @@
    "group": "E",
    "name": "unemployment_known",
    "scaled": false
+  },
+  {
+   "definition": "change of the average effective federal funds rate this month, percentage points (T07)",
+   "group": "E",
+   "name": "policy_rate_change",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the funds rate of this and the last month exist",
+   "group": "E",
+   "name": "policy_known",
+   "scaled": false
   }
  ],
  "excluded": {},
- "fingerprint_sha256": "7a98a2961507e2d83a128d6f97ec781b2f9a674d5182003531c65aee685e7a20",
+ "fingerprint_sha256": "ec183fa259767b5e998ab48314bbed24975debf4c88668034f0539da16f2ce6f",
  "frequency": "M",
  "horizon_periods": 1,
  "lookahead_check": {
@@ -76,9 +88,7 @@
  ],
  "missing_target_periods": {},
  "note": "Written before any model was fitted on this panel. Research evidence only.",
- "omitted_inputs": {
-  "the policy rate change (T07)": "T07's source is not built; the input is added when it is if its dates cover T14's validation and test parts (it never changes samples)"
- },
+ "omitted_inputs": {},
  "panel": "T14",
  "problem": "t14_retail",
  "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
@@ -104,6 +114,7 @@
  ],
  "sources": {
   "census_mrts_1992_present.xlsx": "325ff767ef29f2d80ef830bd3c33658150e633541ea7a44813a818dd04a040f4",
+  "frb_h15_release.zip": "51ec253e4ce5336e6e039f7df962202faa34336ecc0b9627f267ba47070bde81",
   "oecd_unemployment_monthly.csv": "5e9aff226dacaf27d7478e0d65ae35c0af8a5de5630d4bc75ad6c8f38598a84c"
  },
  "split": {

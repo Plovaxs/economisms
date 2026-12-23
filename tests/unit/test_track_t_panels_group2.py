@@ -27,7 +27,10 @@ def _write(tmp_path: Path, files: dict[str, bytes], monkeypatch: pytest.MonkeyPa
     listing = {}
     for name, payload in files.items():
         (data / name).write_bytes(payload)
-        listing[name] = {"sha256": hashlib.sha256(payload).hexdigest()}
+        listing[name] = {
+            "sha256": hashlib.sha256(payload).hexdigest(),
+            "fetched": "2027-01-05T00:00:00+00:00",
+        }
     manifest = tmp_path / "track_t_data.json"
     manifest.write_text(json.dumps({"files": listing}), encoding="utf-8")
     monkeypatch.setattr(core, "DATA_MANIFEST", manifest)
@@ -43,6 +46,7 @@ def payloads() -> dict[str, bytes]:
         markets.PINK_FILE: synthetic.pink_zip(),
         accounts.MRTS_FILE: synthetic.mrts_xlsx(),
         macro.UNEMPLOYMENT_FILE: synthetic.unemployment(),
+        "frb_h15_release.zip": synthetic.h15_zip(),
         **synthetic.imf_files(),
     }
 
@@ -337,5 +341,6 @@ def test_capital_flow_panel_rules(data: Path) -> None:
 
 
 def test_registry_lists_every_built_panel() -> None:
-    assert {"T01", "T02", "T03", "T04", "T05", "T06", "T12", "T14", "T19"} == set(panels.BUILDERS)
+    built = {"T01", "T02", "T03", "T04", "T05", "T06", "T07", "T12", "T14", "T19"}
+    assert built | {"T08_hike", "T08_cut"} == set(panels.BUILDERS)
     assert set(panels.BUILDERS) == set(panels.SERIES) == set(panels.TIMINGS)
