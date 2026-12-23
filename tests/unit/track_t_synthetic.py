@@ -321,12 +321,15 @@ def h15_zip(first: str = "1985-01", months: int = 374) -> bytes:
         "<frb:DataSet>",
     ]
     days = _month_days(first, months)
-    for name in (*rates.MATURITIES, rates.FED_FUNDS, "RIFSPBLP_N.B"):
+    extra = ("RIFSGFSM03_N.B", "H0.RIFSPPFM03_N.B", "RIFSPPFAAD90_N.B", "RIFSPBLP_N.B")
+    for name in (*rates.MATURITIES, rates.FED_FUNDS, *extra):
         parts.append(f'<kf:Series SERIES_NAME="{name}" FREQ="9" UNIT="Percent">')
         level = 6.0 + RNG.normal(0, 0.5)
         for i, day in enumerate(days):
             level = max(0.05, level + RNG.normal(0, 0.08))
-            late = name == "RIFLGFCM01_N.B" and day < "2010-01"
+            late = (name == "RIFLGFCM01_N.B" and day < "2010-01") or (
+                name == "RIFSPPFAAD90_N.B" and day < "1997-01"
+            )
             hole = name == "RIFLGFCY20_N.B" and "1990-01" <= day < "1993-01"
             if late or hole:
                 continue
@@ -465,3 +468,17 @@ def bls_cpi(first_year: int = 1975, last_year: int = 2015) -> bytes:
         "Results": {"series": [{"seriesID": "CUUR0000SA0", "data": data[::-1]}]},
     }
     return json.dumps([response]).encode()
+
+
+def fdic_failures(first_year: int = 1960, last_year: int = 2016) -> bytes:
+    """BankFind's JSON layout: failures (more in two crisis spells) and assistance transactions."""
+    import json
+
+    rows = []
+    for year in range(first_year, last_year + 1):
+        crisis = 1986 <= year <= 1992 or 2009 <= year <= 2011
+        for _ in range(int(RNG.poisson(40 if crisis else 3))):
+            month, day = int(RNG.integers(1, 13)), int(RNG.integers(1, 29))
+            kind = "ASSISTANCE" if RNG.random() < 0.1 else "FAILURE"
+            rows.append({"data": {"FAILDATE": f"{month}/{day}/{year}", "RESTYPE": kind}})
+    return json.dumps({"meta": {"total": len(rows)}, "data": rows}).encode()

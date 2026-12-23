@@ -1,0 +1,147 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_12",
+  "persistence",
+  "zero"
+ ],
+ "channels": [
+  {
+   "definition": "last month's change of the unemployment rate",
+   "group": "R",
+   "name": "unemployment_change",
+   "scaled": true
+  },
+  {
+   "definition": "change of the average effective federal funds rate this month",
+   "group": "R",
+   "name": "funds_change",
+   "scaled": true
+  },
+  {
+   "definition": "change of the month-end 10-year yield this month",
+   "group": "R",
+   "name": "ten_year_change",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the unemployment change exists",
+   "group": "R",
+   "name": "unemployment_known",
+   "scaled": false
+  },
+  {
+   "definition": "1 where the three rates exist",
+   "group": "R",
+   "name": "rates_known",
+   "scaled": false
+  },
+  {
+   "definition": "10-year Treasury minus 3-month bill, month end",
+   "group": "E",
+   "name": "term_spread",
+   "scaled": true
+  },
+  {
+   "definition": "1 if the term spread is negative (yield-curve inversion)",
+   "group": "E",
+   "name": "inverted",
+   "scaled": false
+  },
+  {
+   "definition": "Sahm indicator from last month's unemployment rate",
+   "group": "E",
+   "name": "sahm",
+   "scaled": true
+  },
+  {
+   "definition": "3-month financial commercial paper minus 3-month bill, month end (paper placed directly to 1996, AA-rated from 1997)",
+   "group": "E",
+   "name": "credit_spread",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the commercial paper rate exists",
+   "group": "E",
+   "name": "credit_known",
+   "scaled": false
+  },
+  {
+   "definition": "filtered probability of the high-variance regime of a two-regime Markov-switching AR(1) on monthly unemployment changes, refitted each January on the data published by then (one-sided)",
+   "group": "E",
+   "name": "ms_stress",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the Markov-switching probability exists",
+   "group": "E",
+   "name": "ms_known",
+   "scaled": false
+  }
+ ],
+ "excluded": {},
+ "fingerprint_sha256": "7fcb048c8a3f5d860de44d555f1acc1c293d3072c85aea12e04b81b27cf450e0",
+ "frequency": "M",
+ "horizon_periods": 1,
+ "kind": "classification",
+ "lookahead_check": {
+  "cuts": [
+   "1983-03",
+   "2001-06",
+   "2013-08"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "missing_target_periods": {},
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {},
+ "panel": "T18",
+ "problem": "t18_recession",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 145,
+  "train": 439,
+  "validation": 145
+ },
+ "series": [
+  "US"
+ ],
+ "sources": {
+  "frb_h15_release.zip": "51ec253e4ce5336e6e039f7df962202faa34336ecc0b9627f267ba47070bde81",
+  "oecd_unemployment_monthly.csv": "5e9aff226dacaf27d7478e0d65ae35c0af8a5de5630d4bc75ad6c8f38598a84c"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 731,
+  "test": [
+   "2013-11",
+   "2025-11"
+  ],
+  "train": [
+   "1965-01",
+   "2001-07"
+  ],
+  "validation": [
+   "2001-09",
+   "2013-09"
+  ]
+ },
+ "target_channel": null,
+ "timing": [
+  "rates of a month are known at its end; unemployment is last month's",
+  "the basic rules read the NBER label of 24 months earlier: peaks have been announced up to 12 months, troughs up to 21 months after the fact",
+  "labels end 12 months before the data do: a month counts as expansion only once that long has passed without an announced peak",
+  "the Markov-switching probability is refitted each January on unemployment changes published by then, and filtered forward with those parameters",
+  "the panel starts in 1962-01, the first month of the 10-year yield"
+ ],
+ "title": "US recession next month (NBER business-cycle dates)",
+ "training_positives": 61,
+ "window_periods": 36
+}

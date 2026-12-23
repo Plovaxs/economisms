@@ -286,7 +286,13 @@ class _Samples:
 
 
 def _samples(
-    own: Series, n_channels: int, frequency: Frequency, *, seasonal: bool, zero: bool
+    own: Series,
+    n_channels: int,
+    frequency: Frequency,
+    *,
+    seasonal: bool,
+    zero: bool,
+    label_lag: int = 0,
 ) -> _Samples | None:
     window, step, year = WINDOW[frequency], STEP[frequency], YEAR[frequency]
     if own.channels.shape != (len(own.periods), n_channels):
@@ -306,7 +312,11 @@ def _samples(
     )
     if not len(candidates):
         return None
-    rules = basic_rules(own.target, candidates, year, seasonal=seasonal, zero=zero)
+    history = own.target
+    if label_lag:
+        history = np.full(len(own.target), np.nan)
+        history[label_lag:] = own.target[: len(own.target) - label_lag]
+    rules = basic_rules(history, candidates, year, seasonal=seasonal, zero=zero)
     ok = np.all([np.isfinite(r) for r in rules.values()], axis=0)
     t = candidates[ok]
     if not len(t):
@@ -332,6 +342,7 @@ def assemble(
     target_channel: int | None,
     sources: Sequence[str],
     kind: Literal["classification", "regression"] = "regression",
+    label_lag: int = 0,
     seasonal: bool = False,
     zero: bool = False,
     excluded: Mapping[str, str] | None = None,
@@ -346,6 +357,8 @@ def assemble(
 
     A classification panel's target series holds 0 and 1; its basic rules then read as the last
     outcome, the expanding base rate, the recent base rate and (with `zero`) "never".
+    `label_lag` makes the basic rules read the target series as it was `label_lag` periods
+    earlier, for a target that becomes known only that long after its period (NBER dates).
     """
     classification = kind == "classification"
     if classification:
@@ -358,7 +371,9 @@ def assemble(
     dropped = dict(excluded or {})
     kept: list[_Samples] = []
     for own in series:
-        found = _samples(own, len(channels), frequency, seasonal=seasonal, zero=zero)
+        found = _samples(
+            own, len(channels), frequency, seasonal=seasonal, zero=zero, label_lag=label_lag
+        )
         if found is None:
             dropped[own.name] = "no complete window"
         else:

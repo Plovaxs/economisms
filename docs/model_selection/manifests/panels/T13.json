@@ -1,0 +1,116 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_4",
+  "persistence"
+ ],
+ "channels": [
+  {
+   "definition": "bank failures this quarter (the target's past)",
+   "group": "R",
+   "name": "count",
+   "scaled": true
+  },
+  {
+   "definition": "log(1 + failures this quarter)",
+   "group": "R",
+   "name": "log_count",
+   "scaled": true
+  },
+  {
+   "definition": "mean failures over the last four quarters (lagged failure counts)",
+   "group": "E",
+   "name": "mean_4",
+   "scaled": true
+  },
+  {
+   "definition": "10-year Treasury minus 3-month bill, last month of the quarter",
+   "group": "E",
+   "name": "term_spread",
+   "scaled": true
+  },
+  {
+   "definition": "1 where both yields exist",
+   "group": "E",
+   "name": "spread_known",
+   "scaled": false
+  },
+  {
+   "definition": "Sahm indicator (3-month mean unemployment minus its 12-month low), from the last unemployment rate published in the quarter (recession indicator; NBER dates are known too late)",
+   "group": "E",
+   "name": "sahm",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the Sahm indicator exists",
+   "group": "E",
+   "name": "sahm_known",
+   "scaled": false
+  }
+ ],
+ "excluded": {},
+ "fingerprint_sha256": "c04ca6d0bc7598866841cab9d375f283c6ccbc31ed92318e741b8a44e8b13978",
+ "frequency": "Q",
+ "horizon_periods": 1,
+ "lookahead_check": {
+  "cuts": [
+   "1965-01",
+   "1991-04",
+   "2008-10"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  4,
+  8,
+  12,
+  16
+ ],
+ "missing_target_periods": {},
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {
+  "credit growth": "no quarterly US credit series in the sources (the JST annual series is read when T09 is built; it is added only if it never changes samples)"
+ },
+ "panel": "T13",
+ "problem": "t13_bank_failures",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 69,
+  "train": 211,
+  "validation": 69
+ },
+ "series": [
+  "US"
+ ],
+ "sources": {
+  "fdic_failures_1934_present.json": "0b3aa322de841ffcb098f3b48df41f0ecf625f7bdd6d9aaea4e06ea72f989713",
+  "frb_h15_release.zip": "51ec253e4ce5336e6e039f7df962202faa34336ecc0b9627f267ba47070bde81",
+  "oecd_unemployment_monthly.csv": "5e9aff226dacaf27d7478e0d65ae35c0af8a5de5630d4bc75ad6c8f38598a84c"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 351,
+  "test": [
+   "2009-07",
+   "2026-07"
+  ],
+  "train": [
+   "1939-01",
+   "1991-07"
+  ],
+  "validation": [
+   "1992-01",
+   "2009-01"
+  ]
+ },
+ "target_channel": 0,
+ "timing": [
+  "a quarter's failures are known at its end, when the next quarter is forecast",
+  "the term spread is the quarter's last month-end; the Sahm indicator is computed from unemployment published by the quarter's end (its second month)",
+  "the last quarter used is the last whole quarter before the download",
+  "a count: scored as a regression until the arena has a count kind (Poisson deviance then)"
+ ],
+ "title": "US bank failures, next quarter's count (FDIC BankFind, failures only)",
+ "window_periods": 16
+}

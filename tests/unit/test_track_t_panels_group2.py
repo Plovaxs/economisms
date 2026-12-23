@@ -341,6 +341,6 @@ def test_capital_flow_panel_rules(data: Path) -> None:
 
 
 def test_registry_lists_every_built_panel() -> None:
-    built = {"T01", "T02", "T03", "T04", "T05", "T06", "T07", "T12", "T14", "T19"}
+    built = {"T01", "T02", "T03", "T04", "T05", "T06", "T07", "T12", "T13", "T14", "T18", "T19"}
     assert built | {"T08_hike", "T08_cut"} == set(panels.BUILDERS)
     assert set(panels.BUILDERS) == set(panels.SERIES) == set(panels.TIMINGS)

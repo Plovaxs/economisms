@@ -175,6 +175,16 @@ SOURCES: tuple[Source, ...] = (
         FRB + "monetarypolicy/fomccalendars.htm",
         FRB_TERMS,
     ),
+    # Every FDIC failure and assistance transaction from 1934 (BankFind API); the Kaggle list
+    # (kaggle_fdic_bank_failures.zip) stops in January 2017 and lacks most FSLIC thrift failures.
+    Source(
+        "fdic_failures_1934_present.json",
+        ("T13",),
+        "https://api.fdic.gov/banks/failures?fields=CERT,NAME,FAILDATE,RESTYPE,RESTYPE1,SAVR,"
+        "CHCLASS1,FIN,QBFASSET,QBFDEP,COST,PSTALP&limit=10000&sort_by=FAILDATE&sort_order=ASC"
+        "&format=json",
+        "FDIC data, US government work, public domain",
+    ),
     Source(
         "kaggle_fx_per_dollar_2000_2019.zip",
         ("T04", "T05"),
