@@ -104,7 +104,7 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] Regime-gated ridge and gradient boosting (`prometheus.selection.gated`): gate fitted on training periods only, causal, panel target pooled on its period grid with gaps kept; search ranges as the arena's ridge and gradient boosting
 - [x] Tail scores (`prometheus.selection.tails`): shock-period loss, ES5, paired moving-block comparison
 - [x] GARCH(1,1)-EVT (`prometheus.selection.evt`): Student-t GARCH by maximum likelihood, GPD tail of the residual losses, threshold 0.90 or 0.95 chosen on validation pinball loss; tests recover parameters and coverage on new data
-- [ ] Section 10 code, written in December: the linear-skip transplant (needs the arena's fit code, so after Track L ends)
+- [x] Linear-skip transplant (`prometheus.selection.graft`, 2026-12-23): ridge on the flattened window with its penalty from 13 values chosen on validation, the deep model's searched settings refitted on the ridge residuals (arena code imported, not changed), three seeds, the ridge alone kept for the second comparison; donors are the two deep models with the lowest validation loss. Runs per panel after its search
 - [ ] Section 10 extensions: C1a accounting-constrained neural drift on simulated banks; C1b on FDIC data (if a new 8-quarter window exists by 2027-02-28); C2 BIS cross-border network (data check written before download, by 2027-01-31); C3 copula VaR once T16 is built
 - [ ] Task descriptors computed from training parts and written to each panel manifest, before its test predictions
 - [ ] Atlas entries, HX1-HX5, leave-one-task-out and the regime split, after every primary panel is evaluated
@@ -124,7 +124,7 @@ light (one core, minutes; no searches):
 1. Track L champions committed from validation, then the Track L evaluation (L1 to L9), assignments version 2,
    `selection_large/` committed, the new Track L figures.
 2. ~~Panel group 2~~: done early, on 2026-12-23, while the last two Track L jobs were running.
-3. The linear-skip transplant of PROTOCOL_ATLAS.md section 10.5 written and unit-tested at normal load.
+3. ~~The linear-skip transplant~~: written and unit-tested on 2026-12-23, also early.
 
 The seven days of rest start when these are done. Anything not finished moves to after the rest, never into it.
 
