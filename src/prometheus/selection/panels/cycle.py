@@ -82,7 +82,8 @@ def _lagged(source: tuple[np.ndarray, np.ndarray], periods: np.ndarray) -> np.nd
 
 def read_failures(payload: bytes) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     """The BankFind answer -> failures and assistance transactions per quarter (first month),
-    with zero for quarters without one, from the first to the last listed quarter."""
+    with zero for quarters without one, from the first to the last listed quarter (`raw_t13`
+    carries the zeros on to the last whole quarter)."""
     rows = [entry["data"] for entry in json.loads(payload)["data"]]
     if not rows:
         raise DataError("the FDIC answer lists no transaction")
@@ -101,6 +102,22 @@ def read_failures(payload: bytes) -> dict[str, tuple[np.ndarray, np.ndarray]]:
         chosen = quarters[np.array(kinds) == kind]
         counts = np.array([np.sum(chosen == q) for q in grid], dtype=float)
         out[name] = (grid, counts)
+    return out
+
+
+def _extend(
+    counts: dict[str, tuple[np.ndarray, np.ndarray]], through: np.datetime64
+) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """Quarterly counts carried to `through` with zeros (quiet quarters after the last listed
+    transaction; the answer lists everything up to the download)."""
+    step = np.timedelta64(3, "M")
+    out = {}
+    for name, (quarters, values) in counts.items():
+        extra = np.arange(quarters[-1] + step, through + step, step)
+        out[name] = (
+            np.concatenate([quarters, extra]),
+            np.concatenate([values, np.zeros(len(extra))]),
+        )
     return out
 
 
@@ -132,10 +149,11 @@ def raw_t13(data_dir: Path = DATA) -> Raw:
     quarter = end - np.timedelta64(position, "M")
     last_quarter = quarter if position == 2 else quarter - np.timedelta64(3, "M")
     failures = read_failures(checked_bytes(FDIC_FILE, data_dir))
-    keep = failures["failures"][0] <= last_quarter
+    keep = failures["failures"][0] <= last_quarter  # drops the unfinished quarter
+    failures = _extend({k: (p[keep], v[keep]) for k, (p, v) in failures.items()}, last_quarter)
     rates = _rates(data_dir, {TEN_YEAR: "last", BILL: "last"})
     return {
-        "fdic": {k: (p[keep], v[keep]) for k, (p, v) in failures.items()},
+        "fdic": failures,
         "rates": {"10y": rates[TEN_YEAR], "3m": rates[BILL]},
         "une": _unemployment(data_dir),
     }

@@ -83,6 +83,33 @@ def test_last_whole_quarter_when_the_download_month_ends_a_quarter(
     assert cycle.raw_t13(data)["fdic"]["failures"][0][-1] == np.datetime64("2015-10")
 
 
+def test_quiet_quarters_after_the_last_failure_count_as_zero(
+    data: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    rows = [
+        {"data": {"FAILDATE": "5/2/2014", "RESTYPE": "FAILURE"}},
+        {"data": {"FAILDATE": "1/20/2016", "RESTYPE": "FAILURE"}},  # unfinished quarter
+    ]
+    payload = json.dumps({"data": rows}).encode()
+    (data / cycle.FDIC_FILE).write_bytes(payload)
+    listing = json.loads(core.DATA_MANIFEST.read_text())
+    listing["files"][cycle.FDIC_FILE]["sha256"] = hashlib.sha256(payload).hexdigest()
+    manifest = tmp_path / "quiet.json"
+    manifest.write_text(json.dumps(listing))
+    monkeypatch.setattr(core, "DATA_MANIFEST", manifest)
+    quarters, counts = cycle.raw_t13(data)["fdic"]["failures"]
+    assert quarters.astype(str).tolist() == [
+        "2014-04",
+        "2014-07",
+        "2014-10",
+        "2015-01",
+        "2015-04",
+        "2015-07",
+        "2015-10",
+    ]
+    assert counts.tolist() == [1.0, 0, 0, 0, 0, 0, 0]
+
+
 def test_t18_reads_no_label_and_delays_the_basic_rules(data: Path) -> None:
     panel, raw = panels.build("T18", data)
     entry = panels.check_and_record(panel, raw, write=False)
