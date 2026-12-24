@@ -1,0 +1,54 @@
+{
+ "assets": [
+  "japan",
+  "europe",
+  "asia_pacific_ex_japan",
+  "nodur",
+  "durbl",
+  "manuf",
+  "enrgy",
+  "chems",
+  "buseq",
+  "telcm",
+  "utils",
+  "shops",
+  "hlth",
+  "money",
+  "other"
+ ],
+ "decision": {
+  "benchmarks": [
+   "equal weights (fully invested)",
+   "historical mean and 60-month volatility through the same allocation"
+  ],
+  "constraints": "long only, weights sum to at most 1, the rest risk-free",
+  "cost_per_unit_turnover": 0.001,
+  "covariance": "forecast volatilities times the 60-month trailing correlation of excess returns",
+  "reported": [
+   "sharpe_annualised",
+   "max_drawdown",
+   "mean_turnover"
+  ],
+  "risk_aversion": 5.0,
+  "turnover": "sum of absolute weight changes from last month's (undrifted) weights",
+  "utility": "mean of R - gamma/2 R^2, R the net monthly excess return (decimal)"
+ },
+ "kind": "decision evaluation of N3 (return) and N2 (volatility) forecasts",
+ "note": "Written before any forecast was allocated. Research evidence only.",
+ "panel": "T17",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 189,
+  "train": 90,
+  "validation": 96
+ },
+ "sources": {
+  "french_daily_total_returns.csv": "checked by arena.v2.sources.read_checked"
+ },
+ "split": {
+  "first_decision": "1995-06",
+  "rule": "N3's split, by target month",
+  "train_end": "2002-12",
+  "validation_end": "2010-12"
+ }
+}

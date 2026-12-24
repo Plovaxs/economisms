@@ -1,0 +1,99 @@
+{
+ "basic_rules": [
+  "class_frequencies",
+  "majority_class"
+ ],
+ "channels": [
+  {
+   "definition": "share of the sentence's words in the Loughran-McDonald Negative class",
+   "group": "E",
+   "name": "lm_negative",
+   "scaled": true
+  },
+  {
+   "definition": "share of the sentence's words in the Loughran-McDonald Positive class",
+   "group": "E",
+   "name": "lm_positive",
+   "scaled": true
+  },
+  {
+   "definition": "share of the sentence's words in the Loughran-McDonald Uncertainty class",
+   "group": "E",
+   "name": "lm_uncertainty",
+   "scaled": true
+  },
+  {
+   "definition": "share of the sentence's words in the Loughran-McDonald Litigious class",
+   "group": "E",
+   "name": "lm_litigious",
+   "scaled": true
+  },
+  {
+   "definition": "share of the sentence's words in the Loughran-McDonald Strong_Modal class",
+   "group": "E",
+   "name": "lm_strong_modal",
+   "scaled": true
+  },
+  {
+   "definition": "share of the sentence's words in the Loughran-McDonald Weak_Modal class",
+   "group": "E",
+   "name": "lm_weak_modal",
+   "scaled": true
+  },
+  {
+   "definition": "share of the sentence's words in the Loughran-McDonald Constraining class",
+   "group": "E",
+   "name": "lm_constraining",
+   "scaled": true
+  }
+ ],
+ "classes": [
+  "negative",
+  "neutral",
+  "positive"
+ ],
+ "fingerprint_sha256": "18c5c195603d81bc8481eef55837299c60cd9926f97305c840a5376279c1384a",
+ "kind": "text classification",
+ "lookahead_check": {
+  "cuts": [],
+  "note": "sentences have no time order",
+  "problems": 0
+ },
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "panel": "T15",
+ "problem": "t15_sentiment",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "removed": {
+  "duplicate_copies_removed": 520,
+  "rows": 5842,
+  "sentences_with_conflicting_labels_dropped": 514
+ },
+ "samples": {
+  "test": 962,
+  "train": 2885,
+  "validation": 961
+ },
+ "sources": {
+  "kaggle_financial_sentiment.zip": "51ad14ce0b58f642f475e4aae7f04595125431fd16b2b5de7db8161ffe368b3f",
+  "loughran_mcdonald_master_dictionary_1993_2025.csv": "e2d1328682bab7d2187684fb9f5420bb730401c9eefc00daf835edd203f4859d"
+ },
+ "split": {
+  "rule": "no time order: 60/20/20 drawn at random within each class (stratified), rounded half up per class",
+  "samples": [
+   2885,
+   961,
+   962
+  ],
+  "seed": 0
+ },
+ "timing": [
+  "no time order: duplicates removed before a stratified random split, so no sentence is in two parts",
+  "no pretrained language model is used (protocol section 3)"
+ ],
+ "title": "Sentiment class of a financial sentence (FiQA + Financial PhraseBank)",
+ "training_class_counts": {
+  "negative": 208,
+  "neutral": 1566,
+  "positive": 1111
+ }
+}

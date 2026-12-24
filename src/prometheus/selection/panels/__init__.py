@@ -7,13 +7,14 @@ data it came from; `check_and_record` runs the look-ahead check and writes the p
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 import numpy as np
 
 from prometheus.selection.panels import (
     accounts,
+    allocation,
     core,
     credit,
     cycle,
@@ -21,6 +22,8 @@ from prometheus.selection.panels import (
     macro,
     markets,
     rates,
+    risk,
+    text,
 )
 from prometheus.selection.panels.core import Panel, Raw
 
@@ -51,6 +54,15 @@ TIMINGS = {
     **history.TIMINGS,
     **credit.TIMINGS,
 }
+
+
+OTHERS: dict[str, Callable[..., dict[str, object]]] = {
+    "T15": text.record,
+    "T16": risk.record,
+    "T17": allocation.record,
+}
+"""Tasks that are not window panels (text, daily quantiles, a decision layer): each records its
+own manifest, `record(directory, write)`."""
 
 
 def build(panel_id: str, data_dir: Path = core.DATA) -> tuple[Panel, Raw]:

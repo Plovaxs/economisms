@@ -556,3 +556,70 @@ def credit_cards(n: int = 600) -> bytes:
         row += [int(rng.integers(0, 7)), int(rng.integers(0, 4)), int(rng.integers(21, 70))]
         lines.append(",".join(str(x) for x in [*row, *status, *bills, *paid, label]))
     return _zip({"UCI_Credit_Card.csv": ("\n".join(lines) + "\n").encode()})
+
+
+def sentiment_zip(n: int = 300) -> bytes:
+    """The Kaggle sentiment file's layout: sentences with a class, one exact duplicate with the
+    same class and two negative/neutral conflicts (as in the real file)."""
+    rng = np.random.default_rng(13)
+    words = {
+        "negative": ("loss", "decline", "weak"),
+        "neutral": ("company", "said", "report"),
+        "positive": ("gain", "strong", "growth"),
+    }
+    rows = []
+    for i in range(n):
+        label = str(rng.choice(["negative", "neutral", "neutral", "positive"]))
+        rows.append(
+            {"Sentence": f"The {rng.choice(words[label])} item {i} may", "Sentiment": label}
+        )
+    rows.append(dict(rows[0]))
+    for j in (1, 2):
+        rows.append({"Sentence": f"Conflict {j}", "Sentiment": "negative"})
+        rows.append({"Sentence": f"Conflict {j}", "Sentiment": "neutral"})
+    return _zip({"data.csv": _csv(rows)})
+
+
+def lm_dictionary() -> bytes:
+    """The Loughran-McDonald master dictionary's layout (years added; a negative year: removed)."""
+    head = (
+        "Word,Seq_num,Negative,Positive,Uncertainty,Litigious,Strong_Modal,Weak_Modal,Constraining"
+    )
+    rows = [
+        "LOSS,1,2009,0,0,0,0,0,0",
+        "DECLINE,2,2009,0,0,0,0,0,0",
+        "GAIN,3,0,2009,0,0,0,0,0",
+        "STRONG,4,0,-2020,0,0,0,0,0",
+        "MAY,5,0,0,2009,0,0,2009,0",
+        "COMPANY,6,0,0,0,0,0,0,0",
+    ]
+    return ("\n".join([head, *rows]) + "\n").encode()
+
+
+def french_daily(first: str = "1990-06-01", days: int = 2400) -> tuple[bytes, bytes]:
+    """The arena's daily portfolio file (percent returns; regions blank before 1990-07-02) and
+    its digest manifest."""
+    import hashlib
+    import json
+
+    from prometheus.arena.v2 import sources
+
+    rng = np.random.default_rng(17)
+    names = [*sources.REGIONS, *sources.INDUSTRIES]
+    lines = [",".join(["date", *names, "rf"])]
+    start = np.datetime64(first, "D")
+    volatility = 1.0
+    for d in range(days):
+        day = start + np.timedelta64(d, "D")
+        if day.astype(object).weekday() >= 5:
+            continue
+        volatility = float(np.clip(0.94 * volatility + 0.06 * rng.uniform(0.3, 2.5), 0.3, 3.0))
+        late = day < np.datetime64("1990-07-02", "D")
+        values = [
+            "" if late and name in sources.REGIONS else f"{rng.normal(0.03, volatility):.4f}"
+            for name in names
+        ]
+        lines.append(",".join([str(day), *values, "0.01"]))
+    payload = ("\n".join(lines) + "\n").encode()
+    manifest = json.dumps({sources.DAILY_FILE: hashlib.sha256(payload).hexdigest()}).encode()
+    return payload, manifest

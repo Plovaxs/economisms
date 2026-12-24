@@ -1,0 +1,126 @@
+{
+ "basic_rules": [
+  "historical_simulation_q01",
+  "historical_simulation_q05",
+  "riskmetrics_q01",
+  "riskmetrics_q05"
+ ],
+ "channels": [
+  {
+   "definition": "log return of the day, percent",
+   "group": "R",
+   "name": "return",
+   "scaled": true
+  },
+  {
+   "definition": "absolute log return of the day, percent",
+   "group": "R",
+   "name": "abs_return",
+   "scaled": true
+  },
+  {
+   "definition": "root mean squared return over the last 5 days (HAR)",
+   "group": "E",
+   "name": "rv_week",
+   "scaled": true
+  },
+  {
+   "definition": "root mean squared return over the last 22 days (HAR)",
+   "group": "E",
+   "name": "rv_month",
+   "scaled": true
+  },
+  {
+   "definition": "RiskMetrics EWMA volatility, decay 0.94 (IGARCH(1,1))",
+   "group": "E",
+   "name": "ewma_vol",
+   "scaled": true
+  },
+  {
+   "definition": "negative part of the return (leverage effect)",
+   "group": "E",
+   "name": "leverage",
+   "scaled": true
+  },
+  {
+   "definition": "root mean squared negative return over the last 22 days",
+   "group": "E",
+   "name": "downside_vol",
+   "scaled": true
+  }
+ ],
+ "fingerprint_sha256": "e73a9716baa117471fd705641788d6762a13166b204d638d82e09f498c820294",
+ "frequency": "D",
+ "horizon_periods": 1,
+ "kind": "quantile (a regression on the return until the arena has a quantile kind)",
+ "lookahead_check": {
+  "cuts": [
+   "0.3 of each series",
+   "0.6 of each series",
+   "0.8 of each series"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  5,
+  22
+ ],
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "panel": "T16",
+ "problem": "t16_value_at_risk",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "quantiles": [
+  0.01,
+  0.05
+ ],
+ "samples": {
+  "test": 26784,
+  "train": 80535,
+  "validation": 26811
+ },
+ "series": [
+  "japan",
+  "europe",
+  "asia_pacific_ex_japan",
+  "nodur",
+  "durbl",
+  "manuf",
+  "enrgy",
+  "chems",
+  "buseq",
+  "telcm",
+  "utils",
+  "shops",
+  "hlth",
+  "money",
+  "other"
+ ],
+ "sources": {
+  "french_daily_total_returns.csv": "checked by arena.v2.sources.read_checked"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 9208,
+  "test": [
+   "2019-09-12",
+   "2026-09-30"
+  ],
+  "train": [
+   "1991-06-17",
+   "2012-08-17"
+  ],
+  "validation": [
+   "2012-08-21",
+   "2019-09-10"
+  ]
+ },
+ "target_channel": 0,
+ "timing": [
+  "a day's return is known at its close, when the next day is forecast",
+  "the panel starts on 1990-07-02, the regions' first day; the first sample follows 250 days of history (historical simulation)",
+  "no S&P 500 file and no confirmatory data are read"
+ ],
+ "title": "Next day's 1% and 5% value at risk, 15 portfolios (daily)",
+ "window_periods": 22
+}

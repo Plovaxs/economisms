@@ -557,6 +557,10 @@ RECORDED = Path(__file__).resolve().parents[2] / "docs" / "model_selection" / "m
 def test_recorded_panel_manifests_hold_no_data_values() -> None:
     for path in sorted(RECORDED.glob("T*.json")):
         recorded = json.loads(path.read_text(encoding="utf-8"))
+        if recorded["panel"] == "T17":  # a decision layer over N2 and N3 forecasts
+            split = recorded["split"]
+            assert split["train_end"] < split["validation_end"] and "decision" in recorded
+            continue
         assert recorded["panel"] == path.stem and recorded["lookahead_check"]["problems"] == 0
         split = recorded["split"]
         if "seed" in split:  # a cross-section: stratified at random
@@ -570,4 +574,5 @@ def test_recorded_panel_manifests_hold_no_data_values() -> None:
             )
         assert set(recorded) >= {"channels", "fingerprint_sha256", "sources", "samples"}
         groups = {c["group"] for c in recorded["channels"]}
-        assert groups == {"R", "E"}
+        # a text panel's raw input is the sentence itself; its channels are the lexicon shares
+        assert groups == ({"E"} if recorded.get("kind") == "text classification" else {"R", "E"})

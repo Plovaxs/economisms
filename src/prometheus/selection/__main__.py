@@ -96,7 +96,11 @@ def _matrix() -> int:
 def _panels(ids: Sequence[str], write: bool) -> int:
     from prometheus.selection import panels
 
-    for panel_id in ids or sorted(panels.BUILDERS):
+    for panel_id in ids or sorted(panels.BUILDERS) + sorted(panels.OTHERS):
+        if panel_id in panels.OTHERS:
+            entry = panels.OTHERS[panel_id](write=write)
+            print(f"{panel_id} {entry.get('kind', '')}: samples {entry['samples']}")
+            continue
         panel, raw = panels.build(panel_id)
         panels.check_and_record(panel, raw, write=write)
         split, problem = panel.split, panel.problem
