@@ -64,7 +64,8 @@ class Fitted:
 def _standardiser(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     mean = x.mean(axis=0)
     spread = x.std(axis=0)
-    return mean, np.where(spread > 0, spread, 1.0)
+    safe: np.ndarray = np.where(spread > 0, spread, 1.0)
+    return mean, safe
 
 
 def _glm(problem: Problem, family: str) -> Fitted:

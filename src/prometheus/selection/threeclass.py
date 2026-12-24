@@ -24,7 +24,8 @@ def combine(hike: np.ndarray, cut: np.ndarray) -> np.ndarray:
     over = total > 1.0
     h = np.where(over, h / np.where(over, total, 1.0), h)
     c = np.where(over, c / np.where(over, total, 1.0), c)
-    return np.column_stack([h, np.maximum(1.0 - h - c, 0.0), c])
+    result: np.ndarray = np.column_stack([h, np.maximum(1.0 - h - c, 0.0), c])
+    return result
 
 
 def outcomes(hike: np.ndarray, cut: np.ndarray) -> np.ndarray:

@@ -354,7 +354,8 @@ def _neural(
         with torch.no_grad():
             index = torch.tensor(rows)
             out = torch.softmax(model(ids[index], extra[index]), dim=1)
-        return out.numpy().astype(float)
+        result: np.ndarray = out.numpy().astype(float)
+        return result
 
     best, best_state, best_epoch, waited, epoch = math.inf, None, 0, 0, 0
     start = time.perf_counter()

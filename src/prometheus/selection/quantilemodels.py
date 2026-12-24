@@ -211,7 +211,8 @@ def _lightgbm(problem: Problem, p: Params, seed: int) -> Fitted:
 
     def features(rows: np.ndarray) -> np.ndarray:
         last = problem.windows[rows, -LAST_DAYS:, :].reshape(len(rows), -1)
-        return np.column_stack([last, problem.series[rows]]).astype(np.float32)
+        result: np.ndarray = np.column_stack([last, problem.series[rows]]).astype(np.float32)
+        return result
 
     train, validation = problem.train, problem.validation
     models = []
