@@ -120,13 +120,16 @@ def fit(
         assert level is not None  # noqa: S101
         return pinball_tensor(scaled_y, out, level)
 
-    @torch.no_grad()
     def outputs(rows: np.ndarray) -> np.ndarray:
         model.eval()
         part = take(rows)
-        out = torch.cat(
-            [model(part.x[i : i + 2048], part.s[i : i + 2048]) for i in range(0, len(part), 2048)]
-        )
+        with torch.no_grad():
+            out = torch.cat(
+                [
+                    model(part.x[i : i + 2048], part.s[i : i + 2048])
+                    for i in range(0, len(part), 2048)
+                ]
+            )
         result: np.ndarray = out.double().numpy()
         return result
 
