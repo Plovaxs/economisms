@@ -96,7 +96,8 @@ def windows(table: dict[str, np.ndarray]) -> np.ndarray:
     limit = table["LIMIT_BAL"] / THOUSAND
 
     def fixed(x: np.ndarray) -> np.ndarray:
-        return np.repeat(x[:, None], 6, axis=1)
+        result: np.ndarray = np.repeat(x[:, None], 6, axis=1)
+        return result
 
     previous = np.concatenate([np.full((n, 1), np.nan), bills[:, :-1]], axis=1)
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -123,7 +124,8 @@ def windows(table: dict[str, np.ndarray]) -> np.ndarray:
         change,
         known,
     ]
-    return np.stack(channels, axis=2)
+    result: np.ndarray = np.stack(channels, axis=2)
+    return result
 
 
 def build_t11(data_dir: Path = DATA) -> tuple[Panel, Raw]:

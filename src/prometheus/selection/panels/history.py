@@ -222,11 +222,13 @@ def _years_since(starts: np.ndarray) -> np.ndarray:
 
 
 def _flagged(values: np.ndarray, known: np.ndarray) -> np.ndarray:
-    return np.where(known.astype(bool), values, 0.0)
+    result: np.ndarray = np.where(known.astype(bool), values, 0.0)
+    return result
 
 
 def _known(*parts: np.ndarray) -> np.ndarray:
-    return np.isfinite(np.column_stack(parts)).all(axis=1).astype(float)
+    result: np.ndarray = np.isfinite(np.column_stack(parts)).all(axis=1).astype(float)
+    return result
 
 
 def _real_credit_growth(raw: Raw, country: str, periods: np.ndarray) -> np.ndarray:
@@ -326,7 +328,8 @@ def _t09_channels(raw: Raw, country: str, world: tuple[np.ndarray, np.ndarray]) 
         _flagged(real_rate, external_known),
         external_known,
     ]
-    return np.column_stack(columns)
+    result: np.ndarray = np.column_stack(columns)
+    return result
 
 
 def within_two_years(starts: np.ndarray, following: np.ndarray) -> np.ndarray:
@@ -334,7 +337,8 @@ def within_two_years(starts: np.ndarray, following: np.ndarray) -> np.ndarray:
     is not settled. The panel's target at decision year t is y[t + 1]: a start in t + 1 or t + 2."""
     out = np.fmax(starts, following)
     settled = (starts == 1.0) | (following == 1.0) | (np.isfinite(starts) & np.isfinite(following))
-    return np.where(settled, out, np.nan)
+    result: np.ndarray = np.where(settled, out, np.nan)
+    return result
 
 
 def _t09_series(raw: Raw, label: str) -> list[Series]:
