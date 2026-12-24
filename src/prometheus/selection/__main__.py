@@ -100,12 +100,18 @@ def _panels(ids: Sequence[str], write: bool) -> int:
         panel, raw = panels.build(panel_id)
         panels.check_and_record(panel, raw, write=write)
         split, problem = panel.split, panel.problem
-        print(
-            f"{panel.id} {problem.name:<18} series {len(problem.series_names):>3}  "
-            f"train {split.train[0]}..{split.train[1]} ({len(problem.train)})  "
-            f"validation {split.validation[0]}..{split.validation[1]} "
-            f"({len(problem.validation)})  test from {split.test[0]} ({len(problem.test)})"
-        )
+        head = f"{panel.id} {problem.name:<18} series {len(problem.series_names):>3}  "
+        if isinstance(split, panels.core.Split):
+            print(
+                f"{head}train {split.train[0]}..{split.train[1]} ({len(problem.train)})  "
+                f"validation {split.validation[0]}..{split.validation[1]} "
+                f"({len(problem.validation)})  test from {split.test[0]} ({len(problem.test)})"
+            )
+        else:
+            print(
+                f"{head}stratified split, seed {split.seed}: train {len(problem.train)}  "
+                f"validation {len(problem.validation)}  test {len(problem.test)}"
+            )
     return 0
 
 

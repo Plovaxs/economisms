@@ -559,9 +559,15 @@ def test_recorded_panel_manifests_hold_no_data_values() -> None:
         recorded = json.loads(path.read_text(encoding="utf-8"))
         assert recorded["panel"] == path.stem and recorded["lookahead_check"]["problems"] == 0
         split = recorded["split"]
-        assert (
-            split["train"][1] < split["validation"][0] <= split["validation"][1] < split["test"][0]
-        )
+        if "seed" in split:  # a cross-section: stratified at random
+            assert sum(split["samples"]) == sum(recorded["samples"].values())
+        else:
+            assert (
+                split["train"][1]
+                < split["validation"][0]
+                <= split["validation"][1]
+                < split["test"][0]
+            )
         assert set(recorded) >= {"channels", "fingerprint_sha256", "sources", "samples"}
         groups = {c["group"] for c in recorded["channels"]}
         assert groups == {"R", "E"}

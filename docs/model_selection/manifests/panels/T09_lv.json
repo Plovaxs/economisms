@@ -1,0 +1,201 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_3",
+  "persistence",
+  "zero"
+ ],
+ "channels": [
+  {
+   "definition": "1 if a systemic banking crisis started this year (JST)",
+   "group": "R",
+   "name": "crisis_start",
+   "scaled": false
+  },
+  {
+   "definition": "1 where JST rates this year",
+   "group": "R",
+   "name": "crisis_known",
+   "scaled": false
+  },
+  {
+   "definition": "years since the last JST crisis start (cap 20)",
+   "group": "R",
+   "name": "years_since_crisis",
+   "scaled": true
+  },
+  {
+   "definition": "100 x change of log real GDP per head (Maddison)",
+   "group": "R",
+   "name": "real_gdp_growth",
+   "scaled": true
+  },
+  {
+   "definition": "100 x change of log CPI",
+   "group": "R",
+   "name": "inflation",
+   "scaled": true
+  },
+  {
+   "definition": "1 where both exist",
+   "group": "R",
+   "name": "macro_known",
+   "scaled": false
+  },
+  {
+   "definition": "100 x change of log real bank loans (loans / CPI)",
+   "group": "E",
+   "name": "credit_growth",
+   "scaled": true
+  },
+  {
+   "definition": "5-year change of loans to GDP, percentage points",
+   "group": "E",
+   "name": "credit_gdp_change_5",
+   "scaled": true
+  },
+  {
+   "definition": "loans to GDP minus its one-sided HP trend (smoothing 1600, the annual equivalent of the Basel gap)",
+   "group": "E",
+   "name": "credit_gap",
+   "scaled": true
+  },
+  {
+   "definition": "1 where the three credit inputs exist",
+   "group": "E",
+   "name": "credit_known",
+   "scaled": false
+  },
+  {
+   "definition": "mean real credit growth across the JST countries this year",
+   "group": "E",
+   "name": "global_credit",
+   "scaled": true
+  },
+  {
+   "definition": "1 where any country has it",
+   "group": "E",
+   "name": "global_known",
+   "scaled": false
+  },
+  {
+   "definition": "100 x change of log real house prices",
+   "group": "E",
+   "name": "house_price_growth",
+   "scaled": true
+  },
+  {
+   "definition": "1 where it exists",
+   "group": "E",
+   "name": "house_known",
+   "scaled": false
+  },
+  {
+   "definition": "current account, % of GDP",
+   "group": "E",
+   "name": "current_account",
+   "scaled": true
+  },
+  {
+   "definition": "public debt, % of GDP",
+   "group": "E",
+   "name": "public_debt",
+   "scaled": true
+  },
+  {
+   "definition": "long-term rate minus inflation",
+   "group": "E",
+   "name": "real_rate",
+   "scaled": true
+  },
+  {
+   "definition": "1 where current account, debt and the rate exist",
+   "group": "E",
+   "name": "external_known",
+   "scaled": false
+  }
+ ],
+ "excluded": {},
+ "fingerprint_sha256": "5fc08efaa137589dc92d9d0abaea250450ca8d192ea5d00d19adcfbf1b269b88",
+ "frequency": "A",
+ "horizon_periods": 1,
+ "kind": "classification",
+ "lookahead_check": {
+  "cuts": [
+   "1985-01",
+   "1999-01",
+   "2009-01"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  3,
+  5,
+  10
+ ],
+ "missing_target_periods": {},
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {
+  "post-crisis years": "kept, not dropped (Bussi\u00e8re-Fratzscher post-crisis bias): years_since_crisis tells the models where they are"
+ },
+ "panel": "T09_lv",
+ "problem": "t09_crisis_lv",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 162,
+  "train": 522,
+  "validation": 162
+ },
+ "series": [
+  "AUS",
+  "BEL",
+  "CAN",
+  "CHE",
+  "DEU",
+  "DNK",
+  "ESP",
+  "FIN",
+  "FRA",
+  "GBR",
+  "IRL",
+  "ITA",
+  "JPN",
+  "NLD",
+  "NOR",
+  "PRT",
+  "SWE",
+  "USA"
+ ],
+ "sources": {
+  "jst_macrohistory_r6.dta": "b0ebb74a8d1b5b1bc9033fc46a6dcc578736afff8ce1e1086b7840f2649e79b3",
+  "laeven_valencia_2026_table_a1.csv": "89784a8c81686fa7d96e3a0fdcaa3e3c1357a5701c18e68e6e10e68b4587dfcb"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 49,
+  "test": [
+   "2012-01",
+   "2020-01"
+  ],
+  "train": [
+   "1972-01",
+   "2000-01"
+  ],
+  "validation": [
+   "2002-01",
+   "2010-01"
+  ]
+ },
+ "target_channel": null,
+ "timing": [
+  "a year's values are treated as known when the next year is forecast (national accounts are published early in the next year; JST is a revised vintage, not real time)",
+  "the target at decision year t is a crisis start in t + 1 or t + 2; the basic rules read the label one year late (a start in t + 1 is known only at the end of t + 1)",
+  "the split is by year: every country's same years fall in the same part",
+  "the global credit input is the mean of the same year's values across countries",
+  "labels exist from 1970; the inputs (crisis history included) are JST's"
+ ],
+ "title": "Systemic banking crisis starting within two years (Laeven-Valencia 2026 dates, from 1970)",
+ "training_positives": 12,
+ "window_periods": 10
+}

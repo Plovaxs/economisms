@@ -1,0 +1,175 @@
+{
+ "basic_rules": [
+  "expanding_mean",
+  "mean_3",
+  "persistence",
+  "zero"
+ ],
+ "channels": [
+  {
+   "definition": "change of public debt to GDP this year, percentage points",
+   "group": "R",
+   "name": "debt_change",
+   "scaled": true
+  },
+  {
+   "definition": "public debt, % of GDP",
+   "group": "R",
+   "name": "debt",
+   "scaled": true
+  },
+  {
+   "definition": "1 where this and last year's debt exist",
+   "group": "R",
+   "name": "debt_known",
+   "scaled": false
+  },
+  {
+   "definition": "nominal GDP growth, %",
+   "group": "R",
+   "name": "nominal_growth",
+   "scaled": true
+  },
+  {
+   "definition": "100 x change of log real GDP per head (Maddison)",
+   "group": "R",
+   "name": "real_gdp_growth",
+   "scaled": true
+  },
+  {
+   "definition": "1 where both exist",
+   "group": "R",
+   "name": "growth_known",
+   "scaled": false
+  },
+  {
+   "definition": "debt-dynamics term (r - g) / (1 + g) x last year's debt, with r the long-term rate and g nominal GDP growth, percentage points",
+   "group": "E",
+   "name": "interest_growth_term",
+   "scaled": true
+  },
+  {
+   "definition": "1 where it exists",
+   "group": "E",
+   "name": "dynamics_known",
+   "scaled": false
+  },
+  {
+   "definition": "government revenue minus expenditure, % of GDP (the overall balance: JST has no interest payments, so no primary balance)",
+   "group": "E",
+   "name": "balance",
+   "scaled": true
+  },
+  {
+   "definition": "1 where it exists",
+   "group": "E",
+   "name": "balance_known",
+   "scaled": false
+  },
+  {
+   "definition": "100 x change of log CPI",
+   "group": "E",
+   "name": "inflation",
+   "scaled": true
+  },
+  {
+   "definition": "1 where it exists",
+   "group": "E",
+   "name": "inflation_known",
+   "scaled": false
+  },
+  {
+   "definition": "1 if a JST banking crisis started this year or in the two before",
+   "group": "E",
+   "name": "crisis_recent",
+   "scaled": false
+  }
+ ],
+ "excluded": {},
+ "fingerprint_sha256": "e9cb502ae5e09d55bd5ee47b55a4fc32fe2c366b5719cb40c47d67e0ea8ef416",
+ "frequency": "A",
+ "horizon_periods": 1,
+ "lookahead_check": {
+  "cuts": [
+   "1921-01",
+   "1963-01",
+   "1991-01"
+  ],
+  "problems": 0
+ },
+ "lookbacks": [
+  3,
+  5,
+  10
+ ],
+ "missing_target_periods": {
+  "BEL": 17,
+  "DEU": 21,
+  "DNK": 13,
+  "ESP": 5,
+  "FRA": 18,
+  "JPN": 2,
+  "NLD": 7,
+  "NOR": 8
+ },
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {
+  "primary balance": "JST has revenue and expenditure but no interest payments; the overall balance is used"
+ },
+ "panel": "T10",
+ "problem": "t10_public_debt",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 483,
+  "train": 1342,
+  "validation": 482
+ },
+ "series": [
+  "AUS",
+  "BEL",
+  "CAN",
+  "CHE",
+  "DEU",
+  "DNK",
+  "ESP",
+  "FIN",
+  "FRA",
+  "GBR",
+  "IRL",
+  "ITA",
+  "JPN",
+  "NLD",
+  "NOR",
+  "PRT",
+  "SWE",
+  "USA"
+ ],
+ "sources": {
+  "jst_macrohistory_r6.dta": "b0ebb74a8d1b5b1bc9033fc46a6dcc578736afff8ce1e1086b7840f2649e79b3"
+ },
+ "split": {
+  "gap_periods": 1,
+  "rule": "first 60% of target dates train, next 20% validation, rest test; rounded half up to whole periods; the first `gap` dates of validation and of test dropped",
+  "target_dates": 141,
+  "test": [
+   "1994-01",
+   "2020-01"
+  ],
+  "train": [
+   "1880-01",
+   "1964-01"
+  ],
+  "validation": [
+   "1966-01",
+   "1992-01"
+  ]
+ },
+ "target_channel": 0,
+ "timing": [
+  "a year's values are treated as known when the next year is forecast (national accounts are published early in the next year; JST is a revised vintage)",
+  "the split is by year: every country's same years fall in the same part",
+  "war years are kept: debt to GDP moves most then, and the protocol drops no period"
+ ],
+ "title": "Next year's change in public debt to GDP (JST R6)",
+ "window_periods": 10
+}

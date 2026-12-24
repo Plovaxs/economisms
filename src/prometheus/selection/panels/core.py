@@ -204,6 +204,41 @@ class Split:
         }
 
 
+@dataclass(frozen=True)
+class StratifiedSplit:
+    """A cross-section's split (protocol section 2, exceptions): random within each class."""
+
+    seed: int
+    counts: tuple[int, int, int]
+
+    def as_dict(self) -> dict[str, object]:
+        return {
+            "rule": "no time order: 60/20/20 drawn at random within each class (stratified), "
+            "rounded half up per class",
+            "seed": self.seed,
+            "samples": list(self.counts),
+        }
+
+
+def stratified_split(
+    labels: np.ndarray, seed: int = 0
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, StratifiedSplit]:
+    """Indices of the training, validation and test parts, each class split 60/20/20."""
+    rng = np.random.default_rng(seed)
+    parts: tuple[list[np.ndarray], list[np.ndarray], list[np.ndarray]] = ([], [], [])
+    for value in np.unique(labels):
+        rows = rng.permutation(np.flatnonzero(labels == value))
+        n_train = math.floor(TRAIN * len(rows) + 0.5)
+        n_validation = math.floor(VALIDATION * len(rows) + 0.5)
+        parts[0].append(rows[:n_train])
+        parts[1].append(rows[n_train : n_train + n_validation])
+        parts[2].append(rows[n_train + n_validation :])
+    train, validation, test = (np.sort(np.concatenate(p)) for p in parts)
+    if not (len(train) and len(validation) and len(test)):
+        raise DataError(f"{len(labels)} samples are too few to split")
+    return train, validation, test, StratifiedSplit(seed, (len(train), len(validation), len(test)))
+
+
 def split_dates(target_periods: np.ndarray, gap: int = 1) -> Split:
     """Protocol section 2: split by target date, 60/20/20, with a gap of one horizon."""
     dates = np.unique(target_periods)
@@ -260,7 +295,7 @@ class Panel:
     problem: Problem
     channels: tuple[Channel, ...]
     frequency: Frequency
-    split: Split
+    split: Split | StratifiedSplit
     sources: tuple[str, ...]
     excluded: Mapping[str, str] = field(default_factory=dict)
     """Entities left out, with the reason."""
@@ -540,7 +575,9 @@ def manifest(
         "basic_rules": sorted(problem.basic),
         "target_channel": problem.target_channel,
         "sources": dict(sorted(digests.items())),
-        "lookahead_check": {"cuts": list(lookahead_cuts), "problems": 0},
+        "lookahead_check": {"cuts": list(lookahead_cuts), "problems": 0}
+        if lookahead_cuts
+        else {"cuts": [], "problems": 0, "note": "a cross-section has no time order to check"},
         "fingerprint_sha256": fingerprint(problem),
         "note": "Written before any model was fitted on this panel. Research evidence only.",
     }

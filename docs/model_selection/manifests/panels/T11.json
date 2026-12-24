@@ -1,0 +1,152 @@
+{
+ "basic_rules": [
+  "base_rate",
+  "late_last_month"
+ ],
+ "channels": [
+  {
+   "definition": "repayment status (-2 no use, -1 paid in full, 0 revolving, k months late)",
+   "group": "R",
+   "name": "status",
+   "scaled": true
+  },
+  {
+   "definition": "statement amount, thousand NT$",
+   "group": "R",
+   "name": "bill",
+   "scaled": true
+  },
+  {
+   "definition": "amount paid this month, thousand NT$",
+   "group": "R",
+   "name": "payment",
+   "scaled": true
+  },
+  {
+   "definition": "credit limit, thousand NT$",
+   "group": "R",
+   "name": "limit",
+   "scaled": true
+  },
+  {
+   "definition": "age in years",
+   "group": "R",
+   "name": "age",
+   "scaled": true
+  },
+  {
+   "definition": "1 for women",
+   "group": "R",
+   "name": "female",
+   "scaled": false
+  },
+  {
+   "definition": "1 if married",
+   "group": "R",
+   "name": "married",
+   "scaled": false
+  },
+  {
+   "definition": "1 if single (other statuses are the base)",
+   "group": "R",
+   "name": "single",
+   "scaled": false
+  },
+  {
+   "definition": "1 for graduate school",
+   "group": "R",
+   "name": "graduate_school",
+   "scaled": false
+  },
+  {
+   "definition": "1 for university",
+   "group": "R",
+   "name": "university",
+   "scaled": false
+  },
+  {
+   "definition": "1 for high school (other and unknown are the base)",
+   "group": "R",
+   "name": "high_school",
+   "scaled": false
+  },
+  {
+   "definition": "statement amount over the credit limit",
+   "group": "E",
+   "name": "utilisation",
+   "scaled": true
+  },
+  {
+   "definition": "this month's payment over last month's statement (1 when nothing was owed; capped at 5)",
+   "group": "E",
+   "name": "payment_ratio",
+   "scaled": true
+  },
+  {
+   "definition": "months so far in the window with a late payment",
+   "group": "E",
+   "name": "months_late",
+   "scaled": true
+  },
+  {
+   "definition": "change of the repayment status since last month",
+   "group": "E",
+   "name": "status_change",
+   "scaled": true
+  },
+  {
+   "definition": "0 in the first month, which has no previous month",
+   "group": "E",
+   "name": "history_known",
+   "scaled": false
+  }
+ ],
+ "excluded": {},
+ "fingerprint_sha256": "2017f903e41c0501b2cce9e0824bad91a0c2c5c9bea923910af4c62b38802a14",
+ "frequency": "M",
+ "horizon_periods": 1,
+ "kind": "classification",
+ "lookahead_check": {
+  "cuts": [],
+  "note": "a cross-section has no time order to check",
+  "problems": 0
+ },
+ "lookbacks": [
+  3,
+  6
+ ],
+ "missing_target_periods": {},
+ "note": "Written before any model was fitted on this panel. Research evidence only.",
+ "omitted_inputs": {},
+ "panel": "T11",
+ "problem": "t11_credit_default",
+ "protocol": "docs/model_selection/PROTOCOL_PANELS.md",
+ "samples": {
+  "test": 6000,
+  "train": 18000,
+  "validation": 6000
+ },
+ "series": [
+  "TW"
+ ],
+ "sources": {
+  "kaggle_credit_card_default.zip": "841af51be5c1e60383a4d8e8ef03b90f619fda362af871455d1c1d326b8e7a2d"
+ },
+ "split": {
+  "rule": "no time order: 60/20/20 drawn at random within each class (stratified), rounded half up per class",
+  "samples": [
+   18000,
+   6000,
+   6000
+  ],
+  "seed": 0
+ },
+ "target_channel": null,
+ "timing": [
+  "a cross-section: every holder's window is April-September 2005 and the label is October 2005, so no input can postdate the label",
+  "the base rate is the training part's default rate"
+ ],
+ "title": "Credit-card default next month (UCI, Taiwan 2005)",
+ "training_positives": 3982,
+ "window_periods": 6
+}

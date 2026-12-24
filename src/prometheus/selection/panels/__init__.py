@@ -12,7 +12,16 @@ from pathlib import Path
 
 import numpy as np
 
-from prometheus.selection.panels import accounts, core, cycle, macro, markets, rates
+from prometheus.selection.panels import (
+    accounts,
+    core,
+    credit,
+    cycle,
+    history,
+    macro,
+    markets,
+    rates,
+)
 from prometheus.selection.panels.core import Panel, Raw
 
 BUILDERS = {
@@ -21,9 +30,27 @@ BUILDERS = {
     **accounts.BUILDERS,
     **rates.BUILDERS,
     **cycle.BUILDERS,
+    **history.BUILDERS,
+    **credit.BUILDERS,
 }
-SERIES = {**macro.SERIES, **markets.SERIES, **accounts.SERIES, **rates.SERIES, **cycle.SERIES}
-TIMINGS = {**macro.TIMINGS, **markets.TIMINGS, **accounts.TIMINGS, **rates.TIMINGS, **cycle.TIMINGS}
+SERIES = {
+    **macro.SERIES,
+    **markets.SERIES,
+    **accounts.SERIES,
+    **rates.SERIES,
+    **cycle.SERIES,
+    **history.SERIES,
+    **credit.SERIES,
+}
+TIMINGS = {
+    **macro.TIMINGS,
+    **markets.TIMINGS,
+    **accounts.TIMINGS,
+    **rates.TIMINGS,
+    **cycle.TIMINGS,
+    **history.TIMINGS,
+    **credit.TIMINGS,
+}
 
 
 def build(panel_id: str, data_dir: Path = core.DATA) -> tuple[Panel, Raw]:
@@ -34,7 +61,9 @@ def build(panel_id: str, data_dir: Path = core.DATA) -> tuple[Panel, Raw]:
 
 def cut_dates(panel: Panel) -> list[np.datetime64]:
     """Where the look-ahead check cuts: the end of training, the end of validation, and the
-    middle of training."""
+    middle of training (none for a cross-section, which has no time order)."""
+    if not isinstance(panel.split, core.Split):
+        return []
     step = np.timedelta64(core.STEP[panel.frequency], "M")
     first = np.datetime64(panel.split.train[0], "M")
     train_end = np.datetime64(panel.split.train[1], "M") - step
@@ -47,7 +76,11 @@ def check_and_record(
     panel: Panel, raw: Raw, directory: Path = core.PANEL_MANIFESTS, write: bool = True
 ) -> dict[str, object]:
     cuts = cut_dates(panel)
-    problems = core.lookahead(SERIES[panel.id], raw, cuts, panel.frequency, TIMINGS[panel.id])
+    problems = (
+        core.lookahead(SERIES[panel.id], raw, cuts, panel.frequency, TIMINGS[panel.id])
+        if cuts
+        else []
+    )
     if problems:
         raise core.DataError(f"{panel.id}: look-ahead check failed: {problems[:5]}")
     local = [s for s in panel.sources if "/" not in s]

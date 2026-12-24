@@ -482,3 +482,77 @@ def fdic_failures(first_year: int = 1960, last_year: int = 2016) -> bytes:
             kind = "ASSISTANCE" if RNG.random() < 0.1 else "FAILURE"
             rows.append({"data": {"FAILDATE": f"{month}/{day}/{year}", "RESTYPE": kind}})
     return json.dumps({"meta": {"total": len(rows)}, "data": rows}).encode()
+
+
+JST_COUNTRIES = ("AUS", "GBR", "USA")
+
+
+def jst_dta(countries: Iterable[str] = JST_COUNTRIES, first: int = 1870, last: int = 2000) -> bytes:
+    """The JST R6 layout as Stata 118 (written by pandas): one row per country-year, the
+    variables the panels read, a few missing values and crisis starts about one year in 25."""
+    import pandas as pd
+
+    rng = np.random.default_rng(9)  # its own generator: test order cannot change it
+    rows = []
+    for iso in countries:
+        level = {"rgdpmad": 1000.0, "cpi": 10.0, "gdp": 100.0, "tloans": 40.0, "hpnom": 50.0}
+        debt = 0.4
+        for year in range(first, last + 1):
+            for key in level:
+                level[key] *= float(np.exp(rng.normal(0.03, 0.05)))
+            debt = max(0.05, debt + float(rng.normal(0.0, 0.03)))
+            gdp = level["gdp"]
+            rows.append(
+                {
+                    "year": year,
+                    "country": {"AUS": "Australia", "GBR": "UK", "USA": "USA"}.get(iso, iso),
+                    "iso": iso,
+                    **level,
+                    "crisisJST": float(rng.random() < 0.04),
+                    "ca": gdp * float(rng.normal(0.0, 0.03)),
+                    "debtgdp": debt,
+                    "ltrate": float(rng.normal(5.0, 1.0)),
+                    "revenue": gdp * 0.2,
+                    "expenditure": gdp * float(rng.normal(0.21, 0.02)),
+                }
+            )
+    frame = pd.DataFrame(rows)
+    frame.loc[frame.sample(frac=0.03, random_state=1).index, "hpnom"] = np.nan
+    frame.loc[(frame.year >= 1914) & (frame.year <= 1918), "tloans"] = np.nan
+    frame.loc[frame.year == first + 40, "crisisJST"] = np.nan
+    out = io.BytesIO()
+    frame.to_stata(out, write_index=False, version=118)
+    return out.getvalue()
+
+
+def laeven_valencia(starts: Mapping[str, Iterable[int]] | None = None) -> bytes:
+    """Table A1's layout: every JST country Laeven-Valencia list, with the given start years."""
+    from prometheus.selection.panels import history
+
+    chosen = starts or {"United States": (1988, 2007), "United Kingdom": (1991, 2007)}
+    rows = []
+    for name in history.LV_NAMES.values():
+        for year in chosen.get(name, (1992,)):
+            rows.append({"country": name, "start": str(year), "end": str(year + 2)})
+    return _csv(rows)
+
+
+def credit_cards(n: int = 600) -> bytes:
+    """The UCI credit-card file's layout, zipped; default depends on late payments."""
+    header = ["ID", "LIMIT_BAL", "SEX", "EDUCATION", "MARRIAGE", "AGE"]
+    header += ["PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"]
+    header += [f"BILL_AMT{i}" for i in range(1, 7)] + [f"PAY_AMT{i}" for i in range(1, 7)]
+    header += ["default.payment.next.month"]
+    lines = [",".join(header)]
+    rng = np.random.default_rng(11)
+    for i in range(n):
+        status = [int(rng.choice([-2, -1, 0, 0, 1, 2])) for _ in range(6)]
+        bills = [float(rng.integers(-500, 50000)) for _ in range(6)]
+        bills[2] = 0.0 if i % 7 == 0 else bills[2]
+        paid = [float(rng.integers(0, 20000)) for _ in range(6)]
+        late = status[0] >= 1
+        label = int(rng.random() < (0.5 if late else 0.15))
+        row = [i + 1, 50000 + 10000 * int(rng.integers(0, 20)), int(rng.integers(1, 3))]
+        row += [int(rng.integers(0, 7)), int(rng.integers(0, 4)), int(rng.integers(21, 70))]
+        lines.append(",".join(str(x) for x in [*row, *status, *bills, *paid, label]))
+    return _zip({"UCI_Credit_Card.csv": ("\n".join(lines) + "\n").encode()})
