@@ -244,7 +244,7 @@ def _lightgbm(problem: Problem, p: Params, seed: int) -> Fitted:
 
     def predict(rows: np.ndarray) -> np.ndarray:
         x = features(rows)
-        out = np.column_stack([m.predict(x) for m in models]).astype(float)
+        out = np.column_stack([np.asarray(m.predict(x), dtype=float) for m in models])
         return np.sort(out, axis=1)
 
     return Fitted(
