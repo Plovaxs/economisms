@@ -4,7 +4,7 @@
  "updated": {
   "date": "2026-12-26",
   "seen": "Track L search finished and its champions committed (aacc7ae); its evaluation not started, so no Track L test prediction exists. No track T model had been fitted. Entries checked against selection/textmodels.py, quantilemodels.py, evt.py, countmodels.py and theorymodels.py.",
-  "change": "planned entries whose code now exists marked written with reasons from the code; text_hybrid's traits fixed; the text networks gain linear_path (their head reads the lexicon shares) and the text CNN multiscale (three kernel widths); eight new entries; the names map added"
+  "change": "planned entries whose code now exists marked written with reasons from the code; text_hybrid's traits fixed; the text networks gain linear_path (their head reads the lexicon shares) and the text CNN multiscale (three kernel widths); eight new entries; the names map added; ms_ar and the two regime-gated models marked written when they joined the track T plan (regimejobs.py)"
  },
  "protocol": "PROTOCOL_ATLAS.md section 10.4",
  "traits": {
@@ -88,7 +88,7 @@
   "garch": {"family": "econometric", "traits": ["state_space"], "reason": "conditional variance recursion; the variance is a function of squared shocks, not linear in the inputs", "planned": false},
   "egarch": {"family": "econometric", "traits": ["state_space"], "reason": "log-variance recursion with asymmetric shocks", "planned": false},
   "gjr_garch": {"family": "econometric", "traits": ["state_space"], "reason": "variance recursion with a leverage term", "planned": false},
-  "ms_ar": {"family": "econometric", "traits": ["linear_path", "regime_gate"], "reason": "two-regime Markov-switching autoregression (section 10.3): common autoregressive term, regime means weighted by filtered probabilities", "planned": true},
+  "ms_ar": {"family": "econometric", "traits": ["linear_path", "regime_gate"], "reason": "two-regime Markov-switching autoregression (selection/regimes.py, run per series by regimejobs.py): the forecast is the regime intercepts weighted by the filtered probabilities plus a common autoregressive term", "planned": false},
   "garch_evt": {"family": "econometric", "traits": ["state_space"], "reason": "GARCH(1,1) variance recursion with a generalised Pareto tail, threshold chosen on validation (selection/evt.py, quantilemodels.py)", "planned": false},
   "filtered_historical_simulation": {"family": "econometric", "traits": ["state_space"], "reason": "GARCH(1,1) variance recursion times empirical quantiles of the standardised training residuals (quantilemodels.py, code name fhs_garch)", "planned": false},
   "quantile_regression": {"family": "econometric", "traits": ["linear_path"], "reason": "linear quantile regression on the decision day's inputs (quantilemodels.py)", "planned": false},
@@ -111,8 +111,8 @@
   "catboost": {"family": "ml", "traits": ["tree_ensemble"], "reason": "boosted trees", "planned": false},
   "svr": {"family": "ml", "traits": ["kernel"], "reason": "support vector regression with a radial kernel", "planned": false},
   "kernel_ridge": {"family": "ml", "traits": ["kernel"], "reason": "kernel ridge regression with a radial kernel", "planned": false},
-  "regime_gated_ridge": {"family": "ml", "traits": ["regime_gate"], "reason": "two ridge experts weighted by a filtered regime probability (section 10.8); the data-dependent weights leave no single linear term", "planned": true},
-  "regime_gated_gbm": {"family": "ml", "traits": ["regime_gate", "tree_ensemble"], "reason": "two boosted-tree experts weighted by a filtered regime probability (section 10.8)", "planned": true},
+  "regime_gated_ridge": {"family": "ml", "traits": ["regime_gate"], "reason": "two ridge experts weighted by the filtered stress probability (selection/gated.py, regimejobs.py); the data-dependent weights leave no single linear term", "planned": false},
+  "regime_gated_gbm": {"family": "ml", "traits": ["regime_gate", "tree_ensemble"], "reason": "two histogram gradient-boosting experts weighted by the filtered stress probability (selection/gated.py, regimejobs.py)", "planned": false},
   "tfidf_logit": {"family": "ml", "traits": ["linear_path"], "reason": "logistic regression on TF-IDF features and the lexicon shares (textmodels.py, code name tfidf_logistic)", "planned": false},
   "tfidf_svm": {"family": "ml", "traits": ["linear_path"], "reason": "linear SVM on TF-IDF features and the lexicon shares, Platt-scaled (textmodels.py)", "planned": false},
   "tfidf_gbm": {"family": "ml", "traits": ["tree_ensemble"], "reason": "LightGBM on TF-IDF features and the lexicon shares (textmodels.py, code name tfidf_boosting)", "planned": false},

@@ -60,6 +60,7 @@ _THREADS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEX
 ORDER = {
     "reference": 0,
     "econometric": 1,
+    "regime": 1,
     "count": 1,
     "quantile": 1,
     "text": 2,
@@ -120,7 +121,7 @@ def _deep_targets(target_channel: int | None) -> tuple[str, ...]:
 
 def jobs_for(entry: Mapping[str, Any]) -> list[dict[str, Any]]:
     """The jobs of one panel, from its manifest."""
-    from prometheus.selection import countmodels, quantilemodels, textmodels
+    from prometheus.selection import countmodels, quantilemodels, regimejobs, textmodels
 
     panel = str(entry["panel"])
     samples = entry["samples"]
@@ -147,6 +148,12 @@ def jobs_for(entry: Mapping[str, Any]) -> list[dict[str, Any]]:
         return jobs
     if entry.get("kind") == "classification":
         jobs += [{**base, "kind": "econometric", "model": m} for m in ("logit", "probit")]
+    if regimejobs.applies(entry):  # PROTOCOL_ATLAS 10.3 and 10.8
+        frequency = str(entry["frequency"])
+        jobs += [
+            {**base, "kind": "regime", "model": m, "frequency": frequency}
+            for m in regimejobs.MODELS
+        ]
     jobs += [{**base, "kind": _family(m), "model": m} for m in _searched(target_channel)]
     return jobs
 
@@ -310,7 +317,13 @@ def _reference(panel: str, problem: Any) -> dict[str, Any]:
 def execute(job: Mapping[str, Any], *, journals: Path = JOURNALS) -> dict[str, Any]:
     """Run one job in this process and return its record (no test target is read)."""
     from prometheus.arena.v2 import econometric, measures, problems
-    from prometheus.selection import countmodels, deeptargets, quantilemodels, textmodels
+    from prometheus.selection import (
+        countmodels,
+        deeptargets,
+        quantilemodels,
+        regimejobs,
+        textmodels,
+    )
 
     panel, kind, model = str(job["panel"]), str(job["kind"]), str(job["model"])
     trials = int(job.get("trials", TRIALS))
@@ -323,6 +336,8 @@ def execute(job: Mapping[str, Any], *, journals: Path = JOURNALS) -> dict[str, A
         chosen, forecast, tried = econometric.select(built, data, model)
         loss = measures.score(built, data, built.validation, forecast)
         return {"validation_loss": loss, "best": chosen, "trials": tried}
+    if kind == "regime":
+        return regimejobs.run(built, model, str(job["frequency"]), trials)
     if kind in ("count", "quantile"):
         module: Any = countmodels if kind == "count" else quantilemodels
         if model.startswith("lightgbm"):
