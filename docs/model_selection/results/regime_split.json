@@ -1,0 +1,520 @@
+{
+ "assignments_version": "2",
+ "exploratory": true,
+ "problems": {
+  "n1_inflation": {
+   "basic_rule": "seasonal_naive",
+   "group_months": {
+    "S1_time": 88,
+    "S2_turbulence": 18,
+    "S3_hard_for_basic_rule": 36
+   },
+   "models": {
+    "dilated_cnn": {
+     "S1_time": {
+      "first": {
+       "interval90_high": 0.0759549723358841,
+       "interval90_low": -0.18857059196993567,
+       "months": 88,
+       "relative_difference": -0.02075184031469311
+      },
+      "second": {
+       "interval90_high": -0.1483009810804924,
+       "interval90_low": -0.710299439480407,
+       "months": 89,
+       "relative_difference": -0.3618090470434658
+      }
+     },
+     "S2_turbulence": {
+      "first": {
+       "interval90_high": 0.0897704384141541,
+       "interval90_low": -0.13309537697735163,
+       "months": 18,
+       "relative_difference": -0.056542203722518565
+      },
+      "second": {
+       "interval90_high": -0.13382917034598446,
+       "interval90_low": -0.7640612416610761,
+       "months": 159,
+       "relative_difference": -0.38241284745464355
+      }
+     },
+     "S3_hard_for_basic_rule": {
+      "first": {
+       "interval90_high": -0.1810448502628713,
+       "interval90_low": -0.6988450088178926,
+       "months": 36,
+       "relative_difference": -0.42852527769760157
+      },
+      "second": {
+       "interval90_high": 0.020287659780147536,
+       "interval90_low": -0.15604121720783964,
+       "months": 141,
+       "relative_difference": -0.057018910446499864
+      }
+     },
+     "roles": [
+      "D300"
+     ],
+     "whole_test": {
+      "interval90_high": -0.08700599420893883,
+      "interval90_low": -0.6075212596349823,
+      "months": 177,
+      "relative_difference": -0.29923395267035313
+     }
+    },
+    "hybrid_transformer": {
+     "S1_time": {
+      "first": {
+       "interval90_high": 0.26370084442852676,
+       "interval90_low": -0.028807641042916856,
+       "months": 88,
+       "relative_difference": 0.14583808303450316
+      },
+      "second": {
+       "interval90_high": -0.16069311304903647,
+       "interval90_low": -0.7260660267807346,
+       "months": 89,
+       "relative_difference": -0.3768115147634658
+      }
+     },
+     "S2_turbulence": {
+      "first": {
+       "interval90_high": 0.2747803795286075,
+       "interval90_low": -0.06775205345164508,
+       "months": 18,
+       "relative_difference": 0.05648642580971197
+      },
+      "second": {
+       "interval90_high": -0.1332483756114551,
+       "interval90_low": -0.788606509476086,
+       "months": 159,
+       "relative_difference": -0.3965595049340822
+      }
+     },
+     "S3_hard_for_basic_rule": {
+      "first": {
+       "interval90_high": -0.2218851667892656,
+       "interval90_low": -0.7097696055552241,
+       "months": 36,
+       "relative_difference": -0.4490986741912299
+      },
+      "second": {
+       "interval90_high": 0.1402146647672558,
+       "interval90_low": -0.07323342328734098,
+       "months": 141,
+       "relative_difference": 0.03414980188475142
+      }
+     },
+     "roles": [
+      "H300"
+     ],
+     "whole_test": {
+      "interval90_high": -0.05370872633372269,
+      "interval90_low": -0.5963049379869801,
+      "months": 177,
+      "relative_difference": -0.2809189569724617
+     }
+    },
+    "sarima": {
+     "S1_time": {
+      "first": {
+       "interval90_high": -0.11846052017420103,
+       "interval90_low": -0.2721096884446402,
+       "months": 88,
+       "relative_difference": -0.17015111416138515
+      },
+      "second": {
+       "interval90_high": -0.17450688478004106,
+       "interval90_low": -0.6910002920106986,
+       "months": 89,
+       "relative_difference": -0.37754389286054507
+      }
+     },
+     "S2_turbulence": {
+      "first": {
+       "interval90_high": -0.09505130021396342,
+       "interval90_low": -0.2570307256300069,
+       "months": 18,
+       "relative_difference": -0.1687898356049309
+      },
+      "second": {
+       "interval90_high": -0.1533851039175024,
+       "interval90_low": -0.7457827948107605,
+       "months": 159,
+       "relative_difference": -0.397998545483515
+      }
+     },
+     "S3_hard_for_basic_rule": {
+      "first": {
+       "interval90_high": -0.22825426441830038,
+       "interval90_low": -0.664490761984956,
+       "months": 36,
+       "relative_difference": -0.4402140971696999
+      },
+      "second": {
+       "interval90_high": -0.1008869743757496,
+       "interval90_low": -0.1969647352335039,
+       "months": 141,
+       "relative_difference": -0.15080080095613804
+      }
+     },
+     "roles": [
+      "champion",
+      "C300"
+     ],
+     "whole_test": {
+      "interval90_high": -0.13969698225395083,
+      "interval90_low": -0.6172697202448887,
+      "months": 177,
+      "relative_difference": -0.33949273181376355
+     }
+    }
+   },
+   "test_months": 177
+  },
+  "n2_volatility": {
+   "basic_rule": "persistence",
+   "group_months": {
+    "S1_time": 94,
+    "S2_turbulence": 26,
+    "S3_hard_for_basic_rule": 38
+   },
+   "models": {
+    "hybrid_transformer": {
+     "S1_time": {
+      "first": {
+       "interval90_high": -0.15494814694825995,
+       "interval90_low": -0.3723361963736802,
+       "months": 94,
+       "relative_difference": -0.27162202464951213
+      },
+      "second": {
+       "interval90_high": -0.17024407090750454,
+       "interval90_low": -0.37302185272214644,
+       "months": 95,
+       "relative_difference": -0.2614889633507321
+      }
+     },
+     "S2_turbulence": {
+      "first": {
+       "interval90_high": 0.04588762205051859,
+       "interval90_low": -0.1430208870665432,
+       "months": 26,
+       "relative_difference": -0.002983321462337794
+      },
+      "second": {
+       "interval90_high": -0.27061999194631814,
+       "interval90_low": -0.46992578698687615,
+       "months": 163,
+       "relative_difference": -0.3650769966520318
+      }
+     },
+     "S3_hard_for_basic_rule": {
+      "first": {
+       "interval90_high": -0.2480504902994656,
+       "interval90_low": -0.34951793772065987,
+       "months": 38,
+       "relative_difference": -0.32415466459440884
+      },
+      "second": {
+       "interval90_high": -0.1451448580383999,
+       "interval90_low": -0.2254843554077895,
+       "months": 151,
+       "relative_difference": -0.18967678236396338
+      }
+     },
+     "roles": [
+      "H300"
+     ],
+     "whole_test": {
+      "interval90_high": -0.19410851648905011,
+      "interval90_low": -0.3389611308556766,
+      "months": 189,
+      "relative_difference": -0.2665235425220859
+     }
+    },
+    "lightgbm": {
+     "S1_time": {
+      "first": {
+       "interval90_high": -0.1423132524561153,
+       "interval90_low": -0.38190094975221445,
+       "months": 94,
+       "relative_difference": -0.26895577600095194
+      },
+      "second": {
+       "interval90_high": -0.173819180638317,
+       "interval90_low": -0.3493311648991629,
+       "months": 95,
+       "relative_difference": -0.253048676921888
+      }
+     },
+     "S2_turbulence": {
+      "first": {
+       "interval90_high": 0.09801885669882168,
+       "interval90_low": -0.14829780049983796,
+       "months": 26,
+       "relative_difference": 0.011399502240857508
+      },
+      "second": {
+       "interval90_high": -0.2763281958012549,
+       "interval90_low": -0.46943614096676095,
+       "months": 163,
+       "relative_difference": -0.3628006131664574
+      }
+     },
+     "S3_hard_for_basic_rule": {
+      "first": {
+       "interval90_high": -0.2180642752891548,
+       "interval90_low": -0.3406628775982152,
+       "months": 38,
+       "relative_difference": -0.3125647075154023
+      },
+      "second": {
+       "interval90_high": -0.15532190802322007,
+       "interval90_low": -0.23603038829134626,
+       "months": 151,
+       "relative_difference": -0.19213050177451046
+      }
+     },
+     "roles": [
+      "C300"
+     ],
+     "whole_test": {
+      "interval90_high": -0.19021084980002761,
+      "interval90_low": -0.33591176792992183,
+      "months": 189,
+      "relative_difference": -0.26095206833922396
+     }
+    },
+    "lstm": {
+     "S1_time": {
+      "first": {
+       "interval90_high": -0.12615905760338672,
+       "interval90_low": -0.36886988889555894,
+       "months": 94,
+       "relative_difference": -0.2619134696136746
+      },
+      "second": {
+       "interval90_high": -0.18567738718572843,
+       "interval90_low": -0.39127927306020865,
+       "months": 95,
+       "relative_difference": -0.2810481193121716
+      }
+     },
+     "S2_turbulence": {
+      "first": {
+       "interval90_high": 0.046867204327987445,
+       "interval90_low": -0.1708288837925504,
+       "months": 26,
+       "relative_difference": -0.00768941748424122
+      },
+      "second": {
+       "interval90_high": -0.27030966724663374,
+       "interval90_low": -0.47784947563665225,
+       "months": 163,
+       "relative_difference": -0.370211068964295
+      }
+     },
+     "S3_hard_for_basic_rule": {
+      "first": {
+       "interval90_high": -0.26526560146390393,
+       "interval90_low": -0.3680227075801066,
+       "months": 38,
+       "relative_difference": -0.3410626654757739
+      },
+      "second": {
+       "interval90_high": -0.12766424879336502,
+       "interval90_low": -0.22194080403836497,
+       "months": 151,
+       "relative_difference": -0.1788393984535184
+      }
+     },
+     "roles": [
+      "champion",
+      "D300"
+     ],
+     "whole_test": {
+      "interval90_high": -0.19264547526867465,
+      "interval90_low": -0.3488910683830024,
+      "months": 189,
+      "relative_difference": -0.27154112966879473
+     }
+    }
+   },
+   "test_months": 189
+  },
+  "n3_return": {
+   "basic_rule": "expanding_mean",
+   "group_months": {
+    "S1_time": 94,
+    "S2_turbulence": 39,
+    "S3_hard_for_basic_rule": 38
+   },
+   "models": {
+    "arima": {
+     "S1_time": {
+      "first": {
+       "interval90_high": 0.04733144690770967,
+       "interval90_low": 0.0002879767161591002,
+       "months": 94,
+       "relative_difference": 0.01950652214185069
+      },
+      "second": {
+       "interval90_high": 0.05984229073797081,
+       "interval90_low": 0.012687147809370367,
+       "months": 95,
+       "relative_difference": 0.03641035063966388
+      }
+     },
+     "S2_turbulence": {
+      "first": {
+       "interval90_high": 0.05374789257696285,
+       "interval90_low": 0.016024152950604362,
+       "months": 39,
+       "relative_difference": 0.02620172245388113
+      },
+      "second": {
+       "interval90_high": 0.057054796988317065,
+       "interval90_low": 0.01911242210809909,
+       "months": 150,
+       "relative_difference": 0.03875678775523282
+      }
+     },
+     "S3_hard_for_basic_rule": {
+      "first": {
+       "interval90_high": 0.05845190056697614,
+       "interval90_low": 0.016031170066143335,
+       "months": 38,
+       "relative_difference": 0.030688624011939468
+      },
+      "second": {
+       "interval90_high": 0.05827682322377563,
+       "interval90_low": 0.014419034109718672,
+       "months": 151,
+       "relative_difference": 0.03230644666877055
+      }
+     },
+     "roles": [
+      "C300"
+     ],
+     "whole_test": {
+      "interval90_high": 0.053295995371051716,
+      "interval90_low": 0.015196278244351769,
+      "months": 189,
+      "relative_difference": 0.03135028902767094
+     }
+    },
+    "hybrid_tcn": {
+     "S1_time": {
+      "first": {
+       "interval90_high": 0.024190523442564327,
+       "interval90_low": -0.0005052545356751017,
+       "months": 94,
+       "relative_difference": 0.01036487591562057
+      },
+      "second": {
+       "interval90_high": 0.021416658210054184,
+       "interval90_low": 0.00763286147405001,
+       "months": 95,
+       "relative_difference": 0.015189620981032218
+      }
+     },
+     "S2_turbulence": {
+      "first": {
+       "interval90_high": 0.02504117023675653,
+       "interval90_low": 0.0038486205599997225,
+       "months": 39,
+       "relative_difference": 0.011825986668820872
+      },
+      "second": {
+       "interval90_high": 0.02674354741573107,
+       "interval90_low": 0.002697022605838322,
+       "months": 150,
+       "relative_difference": 0.016506489757473562
+      }
+     },
+     "S3_hard_for_basic_rule": {
+      "first": {
+       "interval90_high": 0.02533550413131664,
+       "interval90_low": 0.002516000926950363,
+       "months": 38,
+       "relative_difference": 0.012516513405717253
+      },
+      "second": {
+       "interval90_high": 0.02817773929502492,
+       "interval90_low": 0.00397774247817829,
+       "months": 151,
+       "relative_difference": 0.015521144054567903
+      }
+     },
+     "roles": [
+      "champion",
+      "H300"
+     ],
+     "whole_test": {
+      "interval90_high": 0.020284325118136277,
+      "interval90_low": 0.007591143905547257,
+      "months": 189,
+      "relative_difference": 0.013745361930705233
+     }
+    },
+    "nbeats": {
+     "S1_time": {
+      "first": {
+       "interval90_high": 0.02966781238509433,
+       "interval90_low": 0.0007866677710802413,
+       "months": 94,
+       "relative_difference": 0.013364772234672606
+      },
+      "second": {
+       "interval90_high": 0.022782753993148868,
+       "interval90_low": 0.003302510627459925,
+       "months": 95,
+       "relative_difference": 0.012381853622031548
+      }
+     },
+     "S2_turbulence": {
+      "first": {
+       "interval90_high": 0.010352822418633691,
+       "interval90_low": -0.006328161281995363,
+       "months": 39,
+       "relative_difference": -0.00020710854066644907
+      },
+      "second": {
+       "interval90_high": 0.044243122606838756,
+       "interval90_low": 0.020033070260757024,
+       "months": 150,
+       "relative_difference": 0.031209272683851843
+      }
+     },
+     "S3_hard_for_basic_rule": {
+      "first": {
+       "interval90_high": 0.013930452629723308,
+       "interval90_low": -0.006706634124732027,
+       "months": 38,
+       "relative_difference": 0.0020108358097198856
+      },
+      "second": {
+       "interval90_high": 0.04032762312510338,
+       "interval90_low": 0.01937623092940365,
+       "months": 151,
+       "relative_difference": 0.028088202156301485
+      }
+     },
+     "roles": [
+      "D300"
+     ],
+     "whole_test": {
+      "interval90_high": 0.02136595902578973,
+      "interval90_low": 0.0052086215382700415,
+      "months": 189,
+      "relative_difference": 0.012676084526005863
+     }
+    }
+   },
+   "test_months": 189
+  }
+ },
+ "rules": "docs/model_selection/ROBUSTNESS_PROTOCOL.md"
+}

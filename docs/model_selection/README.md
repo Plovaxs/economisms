@@ -49,7 +49,7 @@ real records.
 | 9. Multi-objective ranking, Pareto, weight sensitivity | **implemented, tested, computed** (descriptive; uses test losses, never changes a champion) | matrix section 4 |
 | 10. Assignment matrix from records | **implemented, tested, computed** (version 1); champions are validation minima, checked by a test | [ASSIGNMENT_MATRIX.md](ASSIGNMENT_MATRIX.md) |
 | 11. Registry and routing, promotion, rollback, no silent fallback | **implemented, tested**; no ECONOSIM module calls the router yet | `selection/router.py` |
-| 12. Robustness and stress | **partially validated**: walk-forward and training-size experiments exist; regime-split and synthetic stress tests of the champions **pending** | `docs/arena_v2/RESULTS_AND_LIMITATIONS.md` |
+| 12. Robustness and stress | **partially validated**: walk-forward and training-size experiments exist; regime split of the champions done (exploratory, [REGIME_SPLIT.md](REGIME_SPLIT.md)); synthetic stress tests **deferred** (need refits) | `docs/arena_v2/RESULTS_AND_LIMITATIONS.md` |
 | 13. Monitoring | **implemented, tested** as a command (`status`), with the remaining time labelled an estimate; no dashboard page yet | `selection/monitor.py` |
 | 14. Comparative analysis | **partially validated**: answered from the main study; Track L will add version 2 | [COMPARATIVE_ANALYSIS.md](COMPARATIVE_ANALYSIS.md) |
 | 15. Artifacts | matrix, manifest, detail JSON, SQLite registry and backups, protocol, reports; Parquet not used | this directory |
@@ -82,7 +82,8 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] Assignments version 2 from Track L, with the same rules; matrix regenerated (3825f35, 43d45a2: n2_volatility lstm provisional; n3_return hybrid_tcn basic rule only; n1_inflation sarima basic rule only)
 - [x] Model taxonomy: model × task × family table generated from the assignments ([MODEL_TAXONOMY.md](MODEL_TAXONOMY.md), `selection.taxonomy`, also written by `selection.documents`; 2026-12-26)
 - [x] A dashboard page for the monitor; the first ECONOSIM module that asks the router for its model (2026-12-26: `desktop/selection.py`; the Arena v2 page shows the router's answer for every task, the taxonomy and the search monitor; the INFLATIONCAST, RECESSIONNET and Q-MACRO labs show the router's answer for their task, never substituting a model)
-- [ ] Regime-split and synthetic stress tests of the champions
+- [x] Regime split of the champions (2026-12-26, exploratory; rules first in [ROBUSTNESS_PROTOCOL.md](ROBUSTNESS_PROTOCOL.md) f920d61, results [REGIME_SPLIT.md](REGIME_SPLIT.md), `selection.robustness`)
+- [ ] Synthetic stress tests of the champions: deferred until after Track T (they need refits; the arena stores predictions, not fitted models)
 
 **Track T: the 20 new task panels** ([PROTOCOL_PANELS.md](PROTOCOL_PANELS.md))
 - [x] Dataset search: Kaggle (1,567 found, 25 shortlisted) and the open web ([DATASET_CANDIDATES.md](DATASET_CANDIDATES.md))

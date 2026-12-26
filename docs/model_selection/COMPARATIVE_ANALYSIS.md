@@ -43,7 +43,11 @@ show this per panel.
 
 **8. Which models stay reliable under stress and distribution shifts?** Partly answered. In the walk-forward
 re-evaluation (refits as the test window advances) none of the six comparisons was significant, and the N1 circuit deficit shrank
-to +4.3% (p 0.26). Regime-split results and synthetic stress tests of the champions have **not been run**.
+to +4.3% (p 0.26). The regime split of the Track L champions (exploratory, rules committed first in
+[ROBUSTNESS_PROTOCOL.md](ROBUSTNESS_PROTOCOL.md); [REGIME_SPLIT.md](REGIME_SPLIT.md), 2026-12-26): on N2 every
+model's advantage over persistence disappears in turbulent months (LSTM -0.8%, interval -17.1% to +4.7%) and
+sits in calm ones (-37.0%); on N1 SARIMA beats the seasonal naive rule in every group; on N3 no role model beats
+the expanding mean in any group. Synthetic stress tests are **deferred**: they need the champions refitted.
 
 **9. Which models are unstable or fail?** No job failed (0 of 339 searches, 0 of 362 evaluations). The least
 stable model across seeds among the named champions is the N1 hybrid TCN (test loss standard deviation 0.143 over
