@@ -7,6 +7,8 @@ Like the findings page, the window keeps no copy. Every section is built from a 
   (`manifests/champions_large.json`), both named from validation losses before any test prediction;
 - the Track L hypotheses L1 to L9 (`results/large_results.json`), or a plain statement that they
   have not been reported yet;
+- what the model selection's router answers for every task, the model taxonomy and the search
+  monitor (`prometheus.desktop.selection`, reading `docs/model_selection/` and the search's files);
 - the arena's own documents, as the Markdown they were written in;
 - the figures in `docs/arena_v2/figures/`.
 
@@ -20,6 +22,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from prometheus.desktop import selection
 
 ROOT = Path(__file__).resolve().parents[3] / "docs" / "arena_v2"
 DOCUMENTS = (
@@ -172,6 +176,33 @@ def track_l_markdown(results: Any) -> tuple[str, bool]:
     return "\n".join(lines), True
 
 
+def selection_sections(root: Path) -> list[Section]:
+    """The router's answers, the model taxonomy and the search monitor, beside the arena."""
+    chosen = root.parent / "model_selection"
+    manifests = root / "manifests"
+    found = [
+        Section(
+            "selection",
+            "Model selection",
+            "markdown",
+            selection.routes_markdown(chosen / "assignments.json"),
+        )
+    ]
+    try:
+        taxonomy = (chosen / "MODEL_TAXONOMY.md").read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        taxonomy = ""
+    if taxonomy:
+        found.append(Section("doc:MODEL_TAXONOMY.md", "Model taxonomy", "markdown", taxonomy))
+    dirs = {stage: manifests / "selection_large" for stage in (0, 1, 2)}
+    dirs[3] = manifests / "selection_large_3000"
+    monitor = selection.monitor_markdown(
+        manifests / "large_plan.json", dirs, root.parent.parent / "arena_v2_work" / "search_large"
+    )
+    found.append(Section("monitor", "Search monitor", "markdown", monitor))
+    return found
+
+
 def load(root: Path = ROOT) -> Arena2:
     if not root.is_dir():
         return Arena2(False, (), False)
@@ -188,6 +219,7 @@ def load(root: Path = ROOT) -> Arena2:
     ]
     track_l, reported = track_l_markdown(_read_json(root / "results" / "large_results.json"))
     sections.append(Section("track_l", "Track L hypotheses", "markdown", track_l))
+    sections += selection_sections(root)
     for name, label in DOCUMENTS:
         path = root / name
         try:

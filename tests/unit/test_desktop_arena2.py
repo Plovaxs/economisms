@@ -57,7 +57,16 @@ def test_sections_come_from_the_files(tmp_path: Path) -> None:
     found = arena2.load(_root(tmp_path))
     assert found.available and not found.track_l_reported
     keys = [s.key for s in found.sections]
-    assert keys == ["champions", "track_l", "doc:METHODOLOGY.md", "figure:pareto_front.png"]
+    assert keys == [
+        "champions",
+        "track_l",
+        "selection",
+        "monitor",
+        "doc:METHODOLOGY.md",
+        "figure:pareto_front.png",
+    ]
+    assert "No assignment manifest" in found.get("selection").markdown
+    assert "No search plan" in found.get("monitor").markdown
     champions = found.get("champions").markdown
     assert "| n1_inflation | random_forest | tft | hybrid_cnn | — |" in champions
     assert "| n1_inflation | sarima | — | dilated_cnn | — | — |" in champions
@@ -102,3 +111,22 @@ def test_the_committed_arena_loads() -> None:
     assert found.available
     assert "Track L" in found.get("champions").markdown
     assert any(s.kind == "figure" for s in found.sections)
+
+
+def test_the_model_selection_sections_read_their_own_folders(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    chosen = tmp_path / "model_selection"
+    chosen.mkdir()
+    manifest = {
+        "active": "1",
+        "history": [],
+        "versions": {"1": {"detail": "d.json", "assignments": {}}},
+    }
+    (chosen / "assignments.json").write_text(json.dumps(manifest))
+    (chosen / "MODEL_TAXONOMY.md").write_text("# Taxonomy\n", encoding="utf-8")
+    (root / "manifests" / "large_plan.json").write_text(json.dumps({"jobs": []}))
+    found = arena2.load(root)
+    keys = [s.key for s in found.sections]
+    assert keys[2:5] == ["selection", "doc:MODEL_TAXONOMY.md", "monitor"]
+    assert "from version 1 of the assignments" in found.get("selection").markdown
+    assert "| 0 | 0 | 0 | 0 | 0 |" in found.get("monitor").markdown

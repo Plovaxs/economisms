@@ -1024,3 +1024,14 @@ def test_at_the_smallest_size_no_button_of_the_lab_page_is_clipped(window: MainW
     support.settle(0.4)
     for button in (window.labs.run_button, window.labs.reset_button):
         assert button.width() >= button.sizeHint().width(), button.text()
+
+
+def test_a_lab_that_measures_a_task_shows_what_the_model_selection_says(
+    window: MainWindow,
+) -> None:
+    window.show_page("labs")
+    window.labs.select_kind("inflationcast")
+    note = window.labs.selection_note
+    assert not note.isHidden() and "Model selection (assignments version" in note.text()
+    window.labs.select_kind("neural_sde")
+    assert note.isHidden() and note.text() == ""

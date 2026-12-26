@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from prometheus.desktop import catalog, forms
+from prometheus.desktop import catalog, forms, selection
 from prometheus.desktop.results import ResultView
 from prometheus.desktop.session import (
     JobSummary,
@@ -97,6 +97,10 @@ class LabsPage(PageBase):
         right.addLayout(title_row)
         self.kind_summary = make_label("", "secondary")
         right.addWidget(self.kind_summary)
+        self.selection_note = make_label("", "secondary")
+        self.selection_note.setAccessibleName("What the model selection says for this task")
+        self.selection_note.setVisible(False)
+        right.addWidget(self.selection_note)
 
         run_card = Card()
         run_row = QHBoxLayout()
@@ -236,6 +240,9 @@ class LabsPage(PageBase):
         self.network_badge.setVisible(info.network)
         self.kind_summary.setText(info.summary)
         self.kind_title.setToolTip(plain_tooltip(info.summary))
+        note = selection.advice(kind)
+        self.selection_note.setText(f"⇢  {note}" if note else "")
+        self.selection_note.setVisible(note is not None)
         self.form_stack.setCurrentWidget(self.form(kind))
         self.validate_now()
         known = self._latest.get(self._job_for_kind.get(kind, ""))

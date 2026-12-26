@@ -81,7 +81,7 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] Protocol (98c50c3), task registry, trial index with backups, assignments version 1, router, monitor (beca5c4)
 - [x] Assignments version 2 from Track L, with the same rules; matrix regenerated (3825f35, 43d45a2: n2_volatility lstm provisional; n3_return hybrid_tcn basic rule only; n1_inflation sarima basic rule only)
 - [x] Model taxonomy: model × task × family table generated from the assignments ([MODEL_TAXONOMY.md](MODEL_TAXONOMY.md), `selection.taxonomy`, also written by `selection.documents`; 2026-12-26)
-- [ ] A dashboard page for the monitor; the first ECONOSIM module that asks the router for its model
+- [x] A dashboard page for the monitor; the first ECONOSIM module that asks the router for its model (2026-12-26: `desktop/selection.py`; the Arena v2 page shows the router's answer for every task, the taxonomy and the search monitor; the INFLATIONCAST, RECESSIONNET and Q-MACRO labs show the router's answer for their task, never substituting a model)
 - [ ] Regime-split and synthetic stress tests of the champions
 
 **Track T: the 20 new task panels** ([PROTOCOL_PANELS.md](PROTOCOL_PANELS.md))
