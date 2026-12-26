@@ -1,10 +1,15 @@
 {
- "active": "1",
+ "active": "2",
  "history": [
   {
    "action": "add",
    "previous": null,
    "version": "1"
+  },
+  {
+   "action": "add",
+   "previous": "1",
+   "version": "2"
   }
  ],
  "versions": {
@@ -533,6 +538,537 @@
    ],
    "note": "Version 1: main study, 30 draws per search. Descriptive; test windows had been read.",
    "source": "arena_v2 track B (docs/arena_v2/manifests/champions.json)"
+  },
+  "2": {
+   "assignments": {
+    "e_inflation": {
+     "basic_rule": "mean_12",
+     "challengers": [
+      "hybrid_cnn",
+      "random_forest",
+      "xgboost_pc4"
+     ],
+     "champion": "tft",
+     "champion_family": "deep",
+     "hyperparameters": {
+      "batch": 64,
+      "dropout": 0.17344242404031157,
+      "heads": 4,
+      "learning_rate": 0.0024989077665648015,
+      "lookback": 12,
+      "optimizer": "adamw",
+      "weight_decay": 6.164489674996494e-07,
+      "width": 64
+     },
+     "rejected": [],
+     "status": "experimental"
+    },
+    "e_market_return": {
+     "basic_rule": "expanding_mean",
+     "challengers": [
+      "deep_mlp",
+      "vqc",
+      "hybrid_cnn"
+     ],
+     "champion": "lightgbm",
+     "champion_family": "ml",
+     "hyperparameters": {
+      "colsample": 0.8100760897202437,
+      "l2": 0.133278761102301,
+      "learning_rate": 0.0730318315233831,
+      "leaves": 4,
+      "lookback": 6,
+      "min_leaf": 7,
+      "subsample": 0.5070419694848537
+     },
+     "rejected": [
+      "deep_mlp",
+      "persistence",
+      "res_mlp"
+     ],
+     "status": "basic_rule_only"
+    },
+    "e_recession": {
+     "basic_rule": "base_rate",
+     "challengers": [
+      "hybrid_transformer",
+      "vqc",
+      "random_forest"
+     ],
+     "champion": "tft",
+     "champion_family": "deep",
+     "hyperparameters": {
+      "batch": 64,
+      "dropout": 0.20091100102110698,
+      "heads": 2,
+      "learning_rate": 0.0003236248790729652,
+      "lookback": 3,
+      "optimizer": "adam",
+      "weight_decay": 0.00014949328837629973,
+      "width": 64
+     },
+     "rejected": [],
+     "status": "basic_rule_only"
+    },
+    "e_volatility": {
+     "basic_rule": "mean_12",
+     "challengers": [
+      "hybrid_tcn",
+      "mlp_pc4",
+      "catboost"
+     ],
+     "champion": "bigru",
+     "champion_family": "deep",
+     "hyperparameters": {
+      "batch": 64,
+      "depth": 2,
+      "dropout": 0.36774430419964577,
+      "learning_rate": 0.0036204849426530513,
+      "lookback": 12,
+      "optimizer": "adam",
+      "weight_decay": 3.695295388428376e-07,
+      "width": 64
+     },
+     "rejected": [],
+     "status": "experimental"
+    },
+    "n1_inflation": {
+     "basic_rule": "seasonal_naive",
+     "challengers": [
+      "dilated_cnn",
+      "hybrid_transformer",
+      "svr"
+     ],
+     "champion": "sarima",
+     "champion_family": "econometric",
+     "hyperparameters": "chosen per series on validation; see the selection file",
+     "rejected": [
+      "persistence"
+     ],
+     "status": "basic_rule_only"
+    },
+    "n2_volatility": {
+     "basic_rule": "persistence",
+     "challengers": [
+      "hybrid_transformer",
+      "lightgbm",
+      "gjr_garch"
+     ],
+     "champion": "lstm",
+     "champion_family": "deep",
+     "hyperparameters": {
+      "batch": 32,
+      "dropout": 0.17452475827264521,
+      "learning_rate": 0.007000729674675737,
+      "lookback": 12,
+      "optimizer": "adam",
+      "weight_decay": 0.000733273843249676,
+      "width": 64
+     },
+     "rejected": [],
+     "status": "provisional"
+    },
+    "n3_return": {
+     "basic_rule": "expanding_mean",
+     "challengers": [
+      "nbeats",
+      "mlp_pc4",
+      "arima"
+     ],
+     "champion": "hybrid_tcn",
+     "champion_family": "hybrid",
+     "hyperparameters": {
+      "batch": 256,
+      "depth": 2,
+      "dropout": 0.4472273307201654,
+      "entanglement": "full",
+      "kernel": 5,
+      "learning_rate": 0.000590937132812618,
+      "lookback": 6,
+      "n_qubits": 2,
+      "optimizer": "adamw",
+      "q_layers": 1,
+      "reupload": false,
+      "weight_decay": 3.000476725868148e-06,
+      "width": 64
+     },
+     "rejected": [
+      "bigru",
+      "cnn",
+      "hybrid_lstm",
+      "hybrid_mlp",
+      "hybrid_tcn",
+      "mean_12",
+      "persistence",
+      "res_mlp",
+      "s4d",
+      "ssm_selective",
+      "stacked_gru",
+      "tcn",
+      "tft",
+      "vqc"
+     ],
+     "status": "basic_rule_only"
+    }
+   },
+   "detail": "results/assignment_v2.json",
+   "matrix": [
+    {
+     "basic_rule": "seasonal_naive",
+     "challengers": [
+      "dilated_cnn",
+      "hybrid_transformer",
+      "svr"
+     ],
+     "champion": "sarima",
+     "name": "Inflation prediction (CPI)",
+     "note": "N1: next month's annualised CPI inflation, 18 countries (BIS); E: US CPI, exploratory.",
+     "problem": "n1_inflation",
+     "related": [
+      "Finding 18",
+      "Finding 31",
+      "Finding 35"
+     ],
+     "status": "basic_rule_only",
+     "task": "inflation",
+     "task_status": "benchmarked"
+    },
+    {
+     "basic_rule": "mean_12",
+     "challengers": [
+      "hybrid_cnn",
+      "random_forest",
+      "xgboost_pc4"
+     ],
+     "champion": "tft",
+     "name": "Inflation prediction (CPI)",
+     "note": "N1: next month's annualised CPI inflation, 18 countries (BIS); E: US CPI, exploratory.",
+     "problem": "e_inflation",
+     "related": [
+      "Finding 18",
+      "Finding 31",
+      "Finding 35"
+     ],
+     "status": "experimental",
+     "task": "inflation",
+     "task_status": "benchmarked"
+    },
+    {
+     "name": "PPI forecasting",
+     "note": "No producer-price series in the data snapshots.",
+     "problem": null,
+     "related": [],
+     "status": "insufficient_evidence",
+     "task": "ppi",
+     "task_status": "not_studied"
+    },
+    {
+     "name": "GDP growth forecasting",
+     "note": "A feature of the recession studies; Finding 13 is a look-ahead fix, not a benchmark.",
+     "problem": null,
+     "related": [
+      "Finding 13"
+     ],
+     "status": "insufficient_evidence",
+     "task": "gdp_growth",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "basic_rule": "base_rate",
+     "challengers": [
+      "hybrid_transformer",
+      "vqc",
+      "random_forest"
+     ],
+     "champion": "tft",
+     "name": "Economic recession prediction",
+     "note": "US recession within the horizon (classification); exploratory, 14 positive test months.",
+     "problem": "e_recession",
+     "related": [
+      "Finding 3",
+      "Finding 11",
+      "Finding 12",
+      "Finding 14",
+      "Finding 35"
+     ],
+     "status": "basic_rule_only",
+     "task": "recession",
+     "task_status": "benchmarked"
+    },
+    {
+     "name": "Financial crisis projection",
+     "note": "Studied in the simulated economy only; no real crisis-prediction benchmark.",
+     "problem": null,
+     "related": [
+      "Finding 25",
+      "Finding 26",
+      "Finding 27"
+     ],
+     "status": "insufficient_evidence",
+     "task": "financial_crisis",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Stochastic (distributional) forecasting",
+     "note": "The arena records CRPS and 90% coverage of every regression model; no own task.",
+     "problem": null,
+     "related": [
+      "Finding 5",
+      "Finding 31"
+     ],
+     "status": "insufficient_evidence",
+     "task": "stochastic_forecasting",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Interest rate forecasting",
+     "note": "Policy rules fitted to the federal funds rate; no benchmark across families.",
+     "problem": null,
+     "related": [
+      "Finding 16"
+     ],
+     "status": "insufficient_evidence",
+     "task": "interest_rate",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Monetary policy analysis",
+     "note": "Rule comparison and simulation, not model selection.",
+     "problem": null,
+     "related": [
+      "Finding 16"
+     ],
+     "status": "insufficient_evidence",
+     "task": "monetary_policy",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Exchange rate forecasting",
+     "note": "No exchange-rate data.",
+     "problem": null,
+     "related": [],
+     "status": "insufficient_evidence",
+     "task": "exchange_rate",
+     "task_status": "not_studied"
+    },
+    {
+     "basic_rule": "expanding_mean",
+     "challengers": [
+      "nbeats",
+      "mlp_pc4",
+      "arima"
+     ],
+     "champion": "hybrid_tcn",
+     "name": "Stock market forecasting (excess return)",
+     "note": "N3: next month's excess return, 3 regions, 12 US industries; E: US market, exploratory.",
+     "problem": "n3_return",
+     "related": [
+      "Finding 24",
+      "Finding 35"
+     ],
+     "status": "basic_rule_only",
+     "task": "stock_market",
+     "task_status": "benchmarked"
+    },
+    {
+     "basic_rule": "expanding_mean",
+     "challengers": [
+      "deep_mlp",
+      "vqc",
+      "hybrid_cnn"
+     ],
+     "champion": "lightgbm",
+     "name": "Stock market forecasting (excess return)",
+     "note": "N3: next month's excess return, 3 regions, 12 US industries; E: US market, exploratory.",
+     "problem": "e_market_return",
+     "related": [
+      "Finding 24",
+      "Finding 35"
+     ],
+     "status": "basic_rule_only",
+     "task": "stock_market",
+     "task_status": "benchmarked"
+    },
+    {
+     "basic_rule": "persistence",
+     "challengers": [
+      "hybrid_transformer",
+      "lightgbm",
+      "gjr_garch"
+     ],
+     "champion": "lstm",
+     "name": "Financial volatility estimation",
+     "note": "N2: next month's log realised volatility, same 15 portfolios; E: S&P 500, exploratory.",
+     "problem": "n2_volatility",
+     "related": [
+      "Finding 15",
+      "Finding 17",
+      "Finding 35"
+     ],
+     "status": "provisional",
+     "task": "volatility",
+     "task_status": "benchmarked"
+    },
+    {
+     "basic_rule": "mean_12",
+     "challengers": [
+      "hybrid_tcn",
+      "mlp_pc4",
+      "catboost"
+     ],
+     "champion": "bigru",
+     "name": "Financial volatility estimation",
+     "note": "N2: next month's log realised volatility, same 15 portfolios; E: S&P 500, exploratory.",
+     "problem": "e_volatility",
+     "related": [
+      "Finding 15",
+      "Finding 17",
+      "Finding 35"
+     ],
+     "status": "experimental",
+     "task": "volatility",
+     "task_status": "benchmarked"
+    },
+    {
+     "name": "Sovereign debt risk",
+     "note": "Simulated.",
+     "problem": null,
+     "related": [
+      "Finding 27"
+     ],
+     "status": "insufficient_evidence",
+     "task": "sovereign_debt",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Credit risk prediction",
+     "note": "Bank block fit.",
+     "problem": null,
+     "related": [
+      "Finding 29"
+     ],
+     "status": "insufficient_evidence",
+     "task": "credit_risk",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Liquidity risk",
+     "note": "Simulated.",
+     "problem": null,
+     "related": [
+      "Finding 25"
+     ],
+     "status": "insufficient_evidence",
+     "task": "liquidity_risk",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Financial systemic risk",
+     "note": "Simulated economy and early-warning composites, not a benchmark.",
+     "problem": null,
+     "related": [
+      "Finding 25",
+      "Finding 26",
+      "Finding 27"
+     ],
+     "status": "insufficient_evidence",
+     "task": "systemic_risk",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Commodity price forecasting",
+     "note": "No commodity data.",
+     "problem": null,
+     "related": [],
+     "status": "insufficient_evidence",
+     "task": "commodity",
+     "task_status": "not_studied"
+    },
+    {
+     "name": "Unemployment forecasting",
+     "note": "Used as an input in other studies, never as an arena target.",
+     "problem": null,
+     "related": [],
+     "status": "insufficient_evidence",
+     "task": "unemployment",
+     "task_status": "not_studied"
+    },
+    {
+     "name": "Consumer behaviour",
+     "note": "No household micro data.",
+     "problem": null,
+     "related": [],
+     "status": "insufficient_evidence",
+     "task": "consumer_behaviour",
+     "task_status": "not_studied"
+    },
+    {
+     "name": "Economic sentiment analysis",
+     "note": "No text data.",
+     "problem": null,
+     "related": [],
+     "status": "insufficient_evidence",
+     "task": "sentiment",
+     "task_status": "not_studied"
+    },
+    {
+     "name": "Portfolio risk estimation (VaR, ES)",
+     "note": "VaR backtests of classical models; no deep or hybrid model compared.",
+     "problem": null,
+     "related": [
+      "Finding 15",
+      "Finding 17"
+     ],
+     "status": "insufficient_evidence",
+     "task": "portfolio_risk",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Asset allocation",
+     "note": "Simulated allocation rules and a decision-focused portfolio, not a benchmark.",
+     "problem": null,
+     "related": [
+      "Finding 25",
+      "Finding 32"
+     ],
+     "status": "insufficient_evidence",
+     "task": "asset_allocation",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Macroeconomic scenario analysis",
+     "note": "The simulated economy; scenarios are not forecasts and have no test window.",
+     "problem": null,
+     "related": [
+      "Finding 26",
+      "Finding 27",
+      "Finding 28"
+     ],
+     "status": "insufficient_evidence",
+     "task": "scenario_analysis",
+     "task_status": "related_evidence_only"
+    },
+    {
+     "name": "Economic regime detection",
+     "note": "No labelled regimes.",
+     "problem": null,
+     "related": [],
+     "status": "insufficient_evidence",
+     "task": "regime_detection",
+     "task_status": "not_studied"
+    },
+    {
+     "name": "Capital flow forecasting",
+     "note": "No capital-flow data.",
+     "problem": null,
+     "related": [],
+     "status": "insufficient_evidence",
+     "task": "capital_flows",
+     "task_status": "not_studied"
+    }
+   ],
+   "note": "Version 2 (PROTOCOL.md section 7): champions from the 300-draw validation losses; test comparisons from the Track L evaluation; the exploratory problems carry version 1's entries.",
+   "source": "arena_v2 Track L (300-draw selections, evaluated with seeds 0-4)"
   }
  }
 }
