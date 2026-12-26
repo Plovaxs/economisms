@@ -14,6 +14,7 @@ It is built on the second model arena (`docs/arena_v2/`) and does not re-run any
 | [results/assignment_v1.json](results/assignment_v1.json) | every number behind version 1: each model against the basic rule, rankings, Pareto fronts, weight sensitivity |
 | [COMPARATIVE_ANALYSIS.md](COMPARATIVE_ANALYSIS.md) | the twelve questions of the request, answered from this evidence |
 | [FAULT_TOLERANCE.md](FAULT_TOLERANCE.md) | what protects the running experiments, what was added, and what was not done |
+| [PROTOCOL_IMPROVEMENT.md](PROTOCOL_IMPROVEMENT.md) | combination, shrinkage and switching against the basic rule, tested on track T only (rules first, 2026-12-27) |
 
 Code: `src/prometheus/selection/` (`tasks`, `registry`, `assign`, `router`, `monitor`, `documents`).
 Commands: `python -m prometheus.selection {registry,assign,status,route,matrix}`.
@@ -112,6 +113,8 @@ Done items keep their commit. Order matters where a step says "before".
 - [ ] Atlas entries, HX1-HX5, leave-one-task-out and the regime split, after every primary panel is evaluated
 - [ ] Horizon 12 (stage B: N1, T01, T02, T03, T07; then stage C), **after** all horizon-1 evaluations and a cooling break of at least three days
 - [ ] Champions committed, evaluation, TD/TH/TE hypotheses with Holm, assignments version 3 covering the new tasks
+- [x] Improvement protocol written before any track T test prediction ([PROTOCOL_IMPROVEMENT.md](PROTOCOL_IMPROVEMENT.md), 2026-12-27): X1 HX4's combination against the basic rule, X2 shrinkage towards the basic rule, X3 a switch to the basic rule after turbulent periods; track T panels only, Holm over panels per candidate; the ideas came from the Track L results, so the Track L test months are never used to judge them
+- [ ] Track T evaluation stores what PROTOCOL_IMPROVEMENT section 8 needs (per-seed validation and test predictions of the champion, the three best by validation and the basic rules; targets, series, scales, dates), then X1-X3 computed with `selection.improve`
 
 **Schedule agreed with the owner (2026-12-20).** December: Track L finishes and is evaluated; the remaining track T
 panels, task descriptors and new model code are built (light work, no searches). The machine then rests for at
