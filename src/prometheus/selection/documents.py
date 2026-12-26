@@ -10,7 +10,7 @@ import textwrap
 from pathlib import Path
 from typing import Any
 
-from prometheus.selection import router, tasks
+from prometheus.selection import router, tasks, taxonomy
 
 OUTPUT = router.MANIFEST.parent
 
@@ -213,6 +213,9 @@ def main(output: Path = OUTPUT) -> int:
     info = manifest["versions"][manifest["active"]]
     detail = json.loads((output / info["detail"]).read_text(encoding="utf-8"))
     (output / "ASSIGNMENT_MATRIX.md").write_text(render(manifest, detail), encoding="utf-8")
+    (output / "MODEL_TAXONOMY.md").write_text(
+        taxonomy.render(manifest, detail["problems"]), encoding="utf-8"
+    )
     return 0
 
 

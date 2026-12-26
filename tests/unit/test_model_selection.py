@@ -437,6 +437,8 @@ def test_the_recorded_matrix_document_is_what_the_generator_writes(tmp_path: Pat
         target.write_text((RECORDED / name).read_text(encoding="utf-8"), encoding="utf-8")
     assert documents.main(tmp_path) == 0
     assert (tmp_path / "ASSIGNMENT_MATRIX.md").read_text(encoding="utf-8") == expected
+    recorded = (RECORDED / "MODEL_TAXONOMY.md").read_text(encoding="utf-8")
+    assert (tmp_path / "MODEL_TAXONOMY.md").read_text(encoding="utf-8") == recorded
 
 
 def test_the_command_line_routes_and_prints_the_matrix(capsys: pytest.CaptureFixture[str]) -> None:

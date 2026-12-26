@@ -80,7 +80,7 @@ Done items keep their commit. Order matters where a step says "before".
 **Task-specific model selection**
 - [x] Protocol (98c50c3), task registry, trial index with backups, assignments version 1, router, monitor (beca5c4)
 - [x] Assignments version 2 from Track L, with the same rules; matrix regenerated (3825f35, 43d45a2: n2_volatility lstm provisional; n3_return hybrid_tcn basic rule only; n1_inflation sarima basic rule only)
-- [ ] Model taxonomy: model × task × family table generated from the assignments
+- [x] Model taxonomy: model × task × family table generated from the assignments ([MODEL_TAXONOMY.md](MODEL_TAXONOMY.md), `selection.taxonomy`, also written by `selection.documents`; 2026-12-26)
 - [ ] A dashboard page for the monitor; the first ECONOSIM module that asks the router for its model
 - [ ] Regime-split and synthetic stress tests of the champions
 
