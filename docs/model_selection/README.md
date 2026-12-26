@@ -73,13 +73,13 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] Main study: 339 searches, 362 evaluations, statistics, report (af237b7); coverage gate repaired (e29d565)
 - [x] Track L search finishes (2026-12-17 to 2026-12-26, 165 of 165 jobs, 128,700 trials)
 - [x] Track L champions fixed from validation and committed **before** any Track L test prediction (aacc7ae, 2026-12-26) (code ready: `python -m prometheus.arena.v2.large_eval champions`, then commit, then `estimate`, `evaluate`, `report`; `evaluate` refuses to run before the commit)
-- [ ] Track L evaluation, hypotheses L1 to L9, tuning curves, report
+- [x] Track L evaluation, hypotheses L1 to L9, tuning curves, report (951dc7a, 2026-12-26: 205 evaluations; after Holm none better or worse, L6 and L8 equivalent, seven inconclusive; tables T6/T7 and figure F12 in `docs/thesis/`, f80f817)
 - [x] Commit `docs/arena_v2/manifests/selection_large/` once the search has finished (ca15344 and aacc7ae)
 - [x] Desktop app page for the second arena (2026-12-26: the **Arena v2** page, `desktop/arena2.py` + `ui/pages/arena2.py`, reads champions, the Track L hypotheses once reported, the documents and figures from `docs/arena_v2/`; the catalogue's `model_arena` runner still runs the first arena)
 
 **Task-specific model selection**
 - [x] Protocol (98c50c3), task registry, trial index with backups, assignments version 1, router, monitor (beca5c4)
-- [ ] Assignments version 2 from Track L, with the same rules; matrix regenerated
+- [x] Assignments version 2 from Track L, with the same rules; matrix regenerated (3825f35, 43d45a2: n2_volatility lstm provisional; n3_return hybrid_tcn basic rule only; n1_inflation sarima basic rule only)
 - [ ] Model taxonomy: model × task × family table generated from the assignments
 - [ ] A dashboard page for the monitor; the first ECONOSIM module that asks the router for its model
 - [ ] Regime-split and synthetic stress tests of the champions
