@@ -125,7 +125,7 @@ def test_the_window_has_a_settings_page_reachable_by_keyboard(window: MainWindow
     window.show_page("settings")
     assert window.current_page == "settings" and "Settings" in window.windowTitle()
     assert window.nav.item(window.nav.count() - 1).text() == "Settings"
-    assert window.page_actions["settings"].shortcut().toString() == "Ctrl+8"
+    assert window.page_actions["settings"].shortcut().toString() == "Ctrl+9"
 
 
 def test_a_choice_on_the_page_applies_at_once_and_is_saved(

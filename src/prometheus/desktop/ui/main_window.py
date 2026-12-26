@@ -47,6 +47,7 @@ from prometheus.desktop.runner import WorkerLoop
 from prometheus.desktop.session import JobSummary, LocalSession
 from prometheus.desktop.settings import DesktopSettings
 from prometheus.desktop.ui import theme
+from prometheus.desktop.ui.pages.arena2 import Arena2Page
 from prometheus.desktop.ui.pages.atlas import AtlasPage
 from prometheus.desktop.ui.pages.base import PageBase
 from prometheus.desktop.ui.pages.explorers import ExplorersPage
@@ -64,6 +65,7 @@ PAGES = (
     ("labs", "Labs"),
     ("explorers", "Explorers"),
     ("findings", "Findings"),
+    ("arena", "Arena v2"),
     ("atlas", "Atlas"),
     ("history", "History"),
     ("system", "System"),
@@ -130,6 +132,7 @@ class MainWindow(QMainWindow):
         self.labs = LabsPage(session)
         self.explorers = ExplorersPage()
         self.findings = FindingsPage(findings_document)
+        self.arena = Arena2Page()
         self.atlas = AtlasPage()
         self.history = HistoryPage(session)
         self.system = SystemPage(session, state_dir)
@@ -139,6 +142,7 @@ class MainWindow(QMainWindow):
             ("labs", self.labs),
             ("explorers", self.explorers),
             ("findings", self.findings),
+            ("arena", self.arena),
             ("atlas", self.atlas),
             ("history", self.history),
             ("system", self.system),

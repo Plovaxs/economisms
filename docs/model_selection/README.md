@@ -75,7 +75,7 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] Track L champions fixed from validation and committed **before** any Track L test prediction (aacc7ae, 2026-12-26) (code ready: `python -m prometheus.arena.v2.large_eval champions`, then commit, then `estimate`, `evaluate`, `report`; `evaluate` refuses to run before the commit)
 - [ ] Track L evaluation, hypotheses L1 to L9, tuning curves, report
 - [x] Commit `docs/arena_v2/manifests/selection_large/` once the search has finished (ca15344 and aacc7ae)
-- [ ] Desktop app page for the second arena (the catalogue's `model_arena` entry still runs the first arena only)
+- [x] Desktop app page for the second arena (2026-12-26: the **Arena v2** page, `desktop/arena2.py` + `ui/pages/arena2.py`, reads champions, the Track L hypotheses once reported, the documents and figures from `docs/arena_v2/`; the catalogue's `model_arena` runner still runs the first arena)
 
 **Task-specific model selection**
 - [x] Protocol (98c50c3), task registry, trial index with backups, assignments version 1, router, monitor (beca5c4)
