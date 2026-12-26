@@ -38,7 +38,9 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # The suite alone took 43.5 min on 3.12 (run 51974110839, 2026-12-26): 6116 passed, then
+    # the 45-minute limit cancelled the job during cleanup.
+    timeout-minutes: 60
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14.7"]
