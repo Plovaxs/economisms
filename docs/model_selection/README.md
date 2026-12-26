@@ -14,6 +14,7 @@ It is built on the second model arena (`docs/arena_v2/`) and does not re-run any
 | [results/assignment_v1.json](results/assignment_v1.json) | every number behind version 1: each model against the basic rule, rankings, Pareto fronts, weight sensitivity |
 | [COMPARATIVE_ANALYSIS.md](COMPARATIVE_ANALYSIS.md) | the twelve questions of the request, answered from this evidence |
 | [FAULT_TOLERANCE.md](FAULT_TOLERANCE.md) | what protects the running experiments, what was added, and what was not done |
+| [SNOOPING.md](SNOOPING.md) | Hansen's SPA over every Track L model against the basic rule, and the version 2 conclusions under blocks of 6, 12 and 24 months (robustness check; rules first in [SNOOPING_PROTOCOL.md](SNOOPING_PROTOCOL.md)) |
 | [PROTOCOL_IMPROVEMENT.md](PROTOCOL_IMPROVEMENT.md) | combination, shrinkage and switching against the basic rule, tested on track T only (rules first, 2026-12-27) |
 
 Code: `src/prometheus/selection/` (`tasks`, `registry`, `assign`, `router`, `monitor`, `documents`).
@@ -84,6 +85,7 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] Model taxonomy: model × task × family table generated from the assignments ([MODEL_TAXONOMY.md](MODEL_TAXONOMY.md), `selection.taxonomy`, also written by `selection.documents`; 2026-12-26)
 - [x] A dashboard page for the monitor; the first ECONOSIM module that asks the router for its model (2026-12-26: `desktop/selection.py`; the Arena v2 page shows the router's answer for every task, the taxonomy and the search monitor; the INFLATIONCAST, RECESSIONNET and Q-MACRO labs show the router's answer for their task, never substituting a model)
 - [x] Regime split of the champions (2026-12-26, exploratory; rules first in [ROBUSTNESS_PROTOCOL.md](ROBUSTNESS_PROTOCOL.md) f920d61, results [REGIME_SPLIT.md](REGIME_SPLIT.md), `selection.robustness`)
+- [x] Data snooping and block length (2026-12-27, robustness check raised by an external review; rules first b3f17e6, `selection.snooping`, [SNOOPING.md](SNOOPING.md)): N2 robust (SPA_c p < 0.0001; 46 of 53 models beat persistence, so persistence is a weak benchmark, not the LSTM a special model); N3 robust (nothing beats the mean; champion worse under every block); N1 borderline (SPA_c p 0.033 alone, 0.066 after Holm over the three problems; provisional with a 6-month block, basic rule only with 12 and 24). The written expectation for N1 (SPA_c above 0.05) was wrong
 - [ ] Synthetic stress tests of the champions: deferred until after Track T (they need refits; the arena stores predictions, not fitted models)
 
 **Track T: the 20 new task panels** ([PROTOCOL_PANELS.md](PROTOCOL_PANELS.md))
