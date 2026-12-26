@@ -443,7 +443,7 @@ def test_the_command_line_routes_and_prints_the_matrix(capsys: pytest.CaptureFix
     assert entry.main(["route", "exchange_rate"]) == 3
     assert "insufficient_evidence" in capsys.readouterr().out
     assert entry.main(["route", "volatility", "--problem", "n2_volatility"]) == 0
-    assert '"model": "gru"' in capsys.readouterr().out
+    assert '"model": "lstm"' in capsys.readouterr().out  # version 2, from Track L
     assert entry.main(["matrix"]) == 0
     assert "nothing is approved" in capsys.readouterr().out
 
@@ -479,12 +479,16 @@ def test_the_assign_command_adds_a_version(
 ) -> None:
     computed = assign.finish([assign.problem_assignment("n2_volatility", **_synthetic(tmp_path))])  # type: ignore[arg-type]
     monkeypatch.setattr(assign, "compute", lambda: computed)
+    recorded = sorted(p.name for p in (RECORDED / "results").iterdir())
+    manifest = (RECORDED / "assignments.json").read_bytes()
     defaults = dict(assign.write.__kwdefaults__ or {})
     monkeypatch.setattr(assign.write, "__kwdefaults__", defaults | {"output": tmp_path / "out"})
     assert entry.main(["assign"]) == 0
     assert "n2_volatility    provisional" in capsys.readouterr().out
     assert (tmp_path / "out" / "assignments.json").is_file()
-    assert not (RECORDED / "results" / "assignment_v2.json").exists()
+    # the recorded manifest and its results are left alone
+    assert sorted(p.name for p in (RECORDED / "results").iterdir()) == recorded
+    assert (RECORDED / "assignments.json").read_bytes() == manifest
 
 
 # ---------------------------------------------------------------- downloads (no network)
