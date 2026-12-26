@@ -21,6 +21,12 @@ def compare(
     """`a` against `b`, both monthly losses: a negative difference means `a` is more accurate."""
     if a.shape != b.shape or a.ndim != 1:
         raise ValueError("the two loss series must be equally long vectors")
+    if a.size < 2:
+        raise ValueError("at least two months are needed to compare two loss series")
+    if not (np.all(np.isfinite(a)) and np.all(np.isfinite(b))):
+        raise ValueError("a loss series holds a missing or infinite value")
+    if float(b.mean()) == 0.0:
+        raise ValueError("the reference's mean loss is zero, so no relative difference exists")
     difference = a - b
     mean = float(difference.mean())
     boot = inference.block_bootstrap_means(

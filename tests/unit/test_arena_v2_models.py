@@ -350,6 +350,25 @@ def test_a_loss_needs_one_forecast_a_sample_and_two_series_must_be_as_long(
         statistics.compare(np.zeros(5), np.zeros(6))
 
 
+def test_compare_refuses_inputs_with_no_defined_answer() -> None:
+    ones = np.ones(24)
+    with pytest.raises(ValueError, match="two months"):
+        statistics.compare(np.ones(1), np.ones(1))
+    with pytest.raises(ValueError, match="two months"):
+        statistics.compare(np.ones(0), np.ones(0))
+    for bad in (np.nan, np.inf):
+        broken = ones.copy()
+        broken[3] = bad
+        with pytest.raises(ValueError, match="missing or infinite"):
+            statistics.compare(broken, ones)
+        with pytest.raises(ValueError, match="missing or infinite"):
+            statistics.compare(ones, broken)
+    with pytest.raises(ValueError, match="zero"):
+        statistics.compare(ones, np.zeros(24))
+    # the guards leave valid inputs alone: a model with a zero loss is fine
+    assert statistics.compare(np.zeros(24), ones, resamples=200)["relative_difference"] == -1.0
+
+
 def test_a_window_longer_than_the_problem_has_is_refused(control: problems.Problem) -> None:
     data = problems.scaled(control)
     with pytest.raises(ValueError, match="no window of"):
