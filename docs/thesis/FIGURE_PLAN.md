@@ -1,7 +1,13 @@
 # Figures and tables planned for the thesis (draft)
 
-Each item names the result file it will be drawn from. Nothing here is drawn yet; the figures are
-generated from result files after the analyses run, never by hand.
+Each item names the result file it will be drawn from. Figures are generated from result files,
+never by hand.
+
+**Drawn so far (2026-12-26), the items that need no test result:** F1, F3 and F4 in
+`docs/thesis/figures/`; T1, T2, the source table of F2 and the Track L search part of T5 in
+`docs/thesis/TABLES.md`. All come from `python -m prometheus.selection.thesisfigures`, which reads
+panel manifests, the Track T plan and the Track L selection files (validation losses only). The rest
+waits for the Track L evaluation (T3 v2), Track T (F5-F11) and the confirmatory write-up (T4).
 
 | # | Figure or table | Chapter | Source (when it exists) |
 |---|---|---|---|
