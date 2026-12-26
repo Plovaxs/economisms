@@ -107,7 +107,7 @@ Done items keep their commit. Order matters where a step says "before".
 - [x] GARCH(1,1)-EVT (`prometheus.selection.evt`): Student-t GARCH by maximum likelihood, GPD tail of the residual losses, threshold 0.90 or 0.95 chosen on validation pinball loss; tests recover parameters and coverage on new data
 - [x] Linear-skip transplant (`prometheus.selection.graft`, 2026-12-23): ridge on the flattened window with its penalty from 13 values chosen on validation, the deep model's searched settings refitted on the ridge residuals (arena code imported, not changed), three seeds, the ridge alone kept for the second comparison; donors are the two deep models with the lowest validation loss. Runs per panel after its search
 - [ ] Section 10 extensions: C1a accounting-constrained neural drift on simulated banks; C1b on FDIC data (if a new 8-quarter window exists by 2027-02-28); C2 BIS cross-border network (data check written before download, by 2027-01-31); C3 copula VaR once T16 is built
-- [ ] Task descriptors computed from training parts and written to each panel manifest, before its test predictions
+- [x] Task descriptors computed from training parts, before any test prediction (2026-12-26, `prometheus.selection.descriptors`; written to `manifests/descriptors.json` beside the manifests, see the PROTOCOL_ATLAS amendment)
 - [ ] Atlas entries, HX1-HX5, leave-one-task-out and the regime split, after every primary panel is evaluated
 - [ ] Horizon 12 (stage B: N1, T01, T02, T03, T07; then stage C), **after** all horizon-1 evaluations and a cooling break of at least three days
 - [ ] Champions committed, evaluation, TD/TH/TE hypotheses with Holm, assignments version 3 covering the new tasks
