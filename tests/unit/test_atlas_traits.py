@@ -49,7 +49,7 @@ def test_the_recorded_table_is_well_formed() -> None:
             assert entry.planned
     # planned models named by the protocols are present
     for name in ("ms_ar", "regime_gated_ridge", "regime_gated_gbm", "garch_evt"):
-        assert table[name].planned
+        assert name in table
 
 
 def test_traits_follow_the_code() -> None:
@@ -71,12 +71,13 @@ def test_traits_follow_the_code() -> None:
         assert table[hybrid].traits == base, hybrid
 
 
-def test_has_refuses_basic_rules_open_entries_and_unknown_traits() -> None:
+def test_has_refuses_basic_rules_open_entries_and_unknown_traits(tmp_path: Path) -> None:
     table = traits.load()
     with pytest.raises(traits.TraitError, match="basic rule"):
         traits.has(table, "persistence", "linear_path")
+    open_entry = _write(tmp_path, {"m": _model(traits=None, planned=True)})
     with pytest.raises(traits.TraitError, match="no traits yet"):
-        traits.has(table, "text_hybrid", "attention")
+        traits.has(traits.load(open_entry), "m", "attention")
     with pytest.raises(traits.TraitError, match="unknown trait"):
         traits.has(table, "ridge", "wavelet")
 
@@ -123,3 +124,32 @@ def test_bad_tables_are_refused(tmp_path: Path) -> None:
         traits.load(_write(tmp_path, {"m": _model()}, {"kernel": "k"}))
     planned_open = _model(traits=None, planned=True)
     assert traits.load(_write(tmp_path, {"m": planned_open}))["m"].traits is None
+
+
+def test_every_track_t_model_resolves_to_a_fixed_entry() -> None:
+    """Before any track T test prediction, every learned model of the plan has its traits."""
+    from prometheus.selection import theorymodels, trackt
+
+    table, mapping = traits.load(), traits.names()
+    pairs = [(j["panel"], j["model"]) for j in trackt.plan()["jobs"] if j["kind"] != "reference"]
+    pairs += [(s.panel, s.name) for s in theorymodels.SPECS]
+    for panel, model in pairs:
+        entry = table[traits.resolve(panel, model, mapping)]
+        assert entry.traits is not None and not entry.planned, (panel, model)
+    # the T15 networks are not the arena's networks of the same name
+    assert traits.resolve("T15", "cnn", mapping) == "text_cnn"
+    assert traits.resolve("T01", "cnn", mapping) == "cnn"
+    assert traits.has(table, "text_hybrid", "convolution")
+    assert table["text_hybrid"].traits == table["text_cnn"].traits
+
+
+def test_names_are_checked(tmp_path: Path) -> None:
+    raw = json.loads(traits.TABLE.read_text(encoding="utf-8"))
+    raw["names"] = {"panels": {"T15": {"cnn": 3}}}
+    path = tmp_path / "t.json"
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    with pytest.raises(traits.TraitError, match="names.panels"):
+        traits.names(path)
+    del raw["names"]
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    assert traits.names(path) == {}

@@ -79,6 +79,22 @@ def load(path: Path = TABLE) -> dict[str, Entry]:
     return {name: _entry(name, value) for name, value in models.items()}
 
 
+def names(path: Path = TABLE) -> dict[str, dict[str, str]]:
+    """Panel -> (code name -> table entry), for code names that differ from the table's."""
+    raw = json.loads(path.read_text(encoding="utf-8")).get("names", {})
+    panels = raw.get("panels", {}) if isinstance(raw, dict) else {}
+    if not isinstance(panels, dict) or not all(
+        isinstance(m, dict) and all(isinstance(v, str) for v in m.values()) for m in panels.values()
+    ):
+        raise TraitError("names.panels must map each panel to code name -> entry name")
+    return {str(p): dict(m) for p, m in panels.items()}
+
+
+def resolve(panel: str, model: str, mapping: dict[str, dict[str, str]]) -> str:
+    """The table entry a model of a panel is read from: its mapped name, else its own."""
+    return mapping.get(panel, {}).get(model, model)
+
+
 def uncovered(names: tuple[str, ...] | list[str], table: dict[str, Entry]) -> list[str]:
     """Models that have no entry, in the order given."""
     return [n for n in names if n not in table]

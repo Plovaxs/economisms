@@ -71,10 +71,10 @@ Done items keep their commit. Order matters where a step says "before".
 
 **Model arena v2 and Track L**
 - [x] Main study: 339 searches, 362 evaluations, statistics, report (af237b7); coverage gate repaired (e29d565)
-- [ ] Track L search finishes (running since 2026-12-17; about 31% of its work done on 2026-12-19)
-- [ ] Track L champions fixed from validation and committed **before** any Track L test prediction (code ready: `python -m prometheus.arena.v2.large_eval champions`, then commit, then `estimate`, `evaluate`, `report`; `evaluate` refuses to run before the commit)
+- [x] Track L search finishes (2026-12-17 to 2026-12-26, 165 of 165 jobs, 128,700 trials)
+- [x] Track L champions fixed from validation and committed **before** any Track L test prediction (aacc7ae, 2026-12-26) (code ready: `python -m prometheus.arena.v2.large_eval champions`, then commit, then `estimate`, `evaluate`, `report`; `evaluate` refuses to run before the commit)
 - [ ] Track L evaluation, hypotheses L1 to L9, tuning curves, report
-- [ ] Commit `docs/arena_v2/manifests/selection_large/` once the search has finished
+- [x] Commit `docs/arena_v2/manifests/selection_large/` once the search has finished (ca15344 and aacc7ae)
 - [ ] Desktop app page for the second arena (the catalogue's `model_arena` entry still runs the first arena only)
 
 **Task-specific model selection**

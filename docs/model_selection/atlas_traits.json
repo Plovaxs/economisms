@@ -1,6 +1,11 @@
 {
  "written": "2026-12-22",
  "seen": "Written from the models' code (src/prometheus/arena/v2: networks.py, classical.py, econometric.py, models.py; modelzoo/forecasting.py SSMBlock) and from PROTOCOL_PANELS.md sections 3 and 8.2 and PROTOCOL_ATLAS.md section 10 for models not yet written. No track T model had been fitted; Track L search running, no Track L champion named, no Track L test prediction.",
+ "updated": {
+  "date": "2026-12-26",
+  "seen": "Track L search finished and its champions committed (aacc7ae); its evaluation not started, so no Track L test prediction exists. No track T model had been fitted. Entries checked against selection/textmodels.py, quantilemodels.py, evt.py, countmodels.py and theorymodels.py.",
+  "change": "planned entries whose code now exists marked written with reasons from the code; text_hybrid's traits fixed; the text networks gain linear_path (their head reads the lexicon shares) and the text CNN multiscale (three kernel widths); eight new entries; the names map added"
+ },
  "protocol": "PROTOCOL_ATLAS.md section 10.4",
  "traits": {
   "linear_path": "the forecast (or, for classification and counts, its index before the link) contains a term that is a linear function of the input window, whatever else the model adds; inputs that are constant per entity (static values) do not count",
@@ -19,6 +24,48 @@
   "Hybrid controls (frozen, classical, no_circuit, no_bottleneck) and R-only refits carry the traits of their model.",
   "The section 10.4 analysis uses learned models only: basic rules, the combination of section 5 and the grafted models of section 10.5 are listed here for completeness and are not part of it."
  ],
+ "names": {
+  "rule": "Code name -> table entry, per panel, where the code's name differs from the table's or would collide with an arena model of another design. A panel not listed uses the code name itself.",
+  "panels": {
+   "T01": {
+    "phillips_triangle_no_slack": "phillips"
+   },
+   "T04": {
+    "uip_fama": "uip"
+   },
+   "T05": {
+    "har": "har_rv"
+   },
+   "T07": {
+    "taylor_gap_reversion": "taylor"
+   },
+   "T08_hike": {
+    "taylor_logit": "taylor"
+   },
+   "T08_cut": {
+    "taylor_logit": "taylor"
+   },
+   "T09": {
+    "schularick_taylor_logit": "credit_logit"
+   },
+   "T09_lv": {
+    "schularick_taylor_logit": "credit_logit"
+   },
+   "T15": {
+    "tfidf_logistic": "tfidf_logit",
+    "tfidf_svm": "tfidf_svm",
+    "tfidf_boosting": "tfidf_gbm",
+    "cnn": "text_cnn",
+    "bilstm": "text_bilstm",
+    "transformer": "text_transformer",
+    "hybrid": "text_hybrid",
+    "hybrid_classical": "text_hybrid"
+   },
+   "T16": {
+    "fhs_garch": "filtered_historical_simulation"
+   }
+  }
+ },
  "models": {
   "persistence": {"family": "basic", "traits": [], "reason": "basic rule: the last value", "planned": false},
   "expanding_mean": {"family": "basic", "traits": [], "reason": "basic rule: the mean of all past targets", "planned": false},
@@ -29,7 +76,6 @@
   "random_walk": {"family": "basic", "traits": [], "reason": "basic rule for exchange rates (no change), the Meese-Rogoff benchmark", "planned": true},
   "majority_class": {"family": "basic", "traits": [], "reason": "basic rule for text: the commonest class", "planned": true},
   "historical_simulation": {"family": "basic", "traits": [], "reason": "basic rule for value at risk: the empirical quantile of past returns", "planned": true},
-
   "ar": {"family": "econometric", "traits": ["linear_path"], "reason": "autoregression: linear in past values", "planned": false},
   "arima": {"family": "econometric", "traits": ["linear_path", "state_space"], "reason": "SARIMAX in state-space form: linear in past values, moving-average terms as a hidden state", "planned": false},
   "sarima": {"family": "econometric", "traits": ["linear_path", "state_space"], "reason": "as arima, with seasonal terms (lags, not aggregation, so not multiscale)", "planned": false},
@@ -43,18 +89,17 @@
   "egarch": {"family": "econometric", "traits": ["state_space"], "reason": "log-variance recursion with asymmetric shocks", "planned": false},
   "gjr_garch": {"family": "econometric", "traits": ["state_space"], "reason": "variance recursion with a leverage term", "planned": false},
   "ms_ar": {"family": "econometric", "traits": ["linear_path", "regime_gate"], "reason": "two-regime Markov-switching autoregression (section 10.3): common autoregressive term, regime means weighted by filtered probabilities", "planned": true},
-  "garch_evt": {"family": "econometric", "traits": ["state_space"], "reason": "GARCH(1,1) variance recursion with a generalised Pareto tail (section 10.6)", "planned": true},
-  "filtered_historical_simulation": {"family": "econometric", "traits": ["state_space"], "reason": "past returns rescaled by a GARCH variance recursion", "planned": true},
-  "quantile_regression": {"family": "econometric", "traits": ["linear_path"], "reason": "linear quantile regression", "planned": true},
-  "poisson": {"family": "econometric", "traits": ["linear_path"], "reason": "Poisson regression: linear index, log link", "planned": true},
-  "negative_binomial": {"family": "econometric", "traits": ["linear_path"], "reason": "negative binomial regression: linear index, log link", "planned": true},
-  "phillips": {"family": "econometric", "traits": ["linear_path"], "reason": "Phillips-curve regression (T01)", "planned": true},
-  "okun": {"family": "econometric", "traits": ["linear_path"], "reason": "Okun regression (T02)", "planned": true},
-  "uip": {"family": "econometric", "traits": ["linear_path"], "reason": "uncovered interest parity regression (T04)", "planned": true},
-  "taylor": {"family": "econometric", "traits": ["linear_path"], "reason": "Taylor-rule regression (T07; ordered for T08)", "planned": true},
-  "credit_logit": {"family": "econometric", "traits": ["linear_path"], "reason": "Schularick-Taylor logit on credit growth (T09)", "planned": true},
-  "debt_identity": {"family": "econometric", "traits": [], "reason": "debt-dynamics identity (T10): debt scaled by interest and growth rates, not linear in them", "planned": true},
-
+  "garch_evt": {"family": "econometric", "traits": ["state_space"], "reason": "GARCH(1,1) variance recursion with a generalised Pareto tail, threshold chosen on validation (selection/evt.py, quantilemodels.py)", "planned": false},
+  "filtered_historical_simulation": {"family": "econometric", "traits": ["state_space"], "reason": "GARCH(1,1) variance recursion times empirical quantiles of the standardised training residuals (quantilemodels.py, code name fhs_garch)", "planned": false},
+  "quantile_regression": {"family": "econometric", "traits": ["linear_path"], "reason": "linear quantile regression on the decision day's inputs (quantilemodels.py)", "planned": false},
+  "poisson": {"family": "econometric", "traits": ["linear_path"], "reason": "Poisson regression: linear index on standardised inputs with counts as log(1 + count), log link (countmodels.py)", "planned": false},
+  "negative_binomial": {"family": "econometric", "traits": ["linear_path"], "reason": "negative binomial regression: linear index on the same inputs as poisson, log link (countmodels.py)", "planned": false},
+  "phillips": {"family": "econometric", "traits": ["linear_path"], "reason": "Phillips triangle without the slack term: linear regression on inflation inertia and fuel prices (theorymodels.py, code name phillips_triangle_no_slack)", "planned": false},
+  "okun": {"family": "econometric", "traits": ["linear_path"], "reason": "Okun regression: linear in output growth (theorymodels.py)", "planned": false},
+  "uip": {"family": "econometric", "traits": ["linear_path"], "reason": "Fama's UIP regression: linear in the carry (theorymodels.py, code name uip_fama)", "planned": false},
+  "taylor": {"family": "econometric", "traits": ["linear_path"], "reason": "linear in the Taylor-rule gap and the curve's slope for T07 (taylor_gap_reversion); a logit with a linear index for T08 (taylor_logit) (theorymodels.py)", "planned": false},
+  "credit_logit": {"family": "econometric", "traits": ["linear_path"], "reason": "Schularick-Taylor logit: linear index on credit growth (theorymodels.py, code name schularick_taylor_logit)", "planned": false},
+  "debt_identity": {"family": "econometric", "traits": [], "reason": "the debt-dynamics identity (theorymodels.py): fixed terms, nothing estimated", "planned": false},
   "ridge": {"family": "ml", "traits": ["linear_path"], "reason": "linear in the window", "planned": false},
   "lasso": {"family": "ml", "traits": ["linear_path"], "reason": "linear in the window", "planned": false},
   "elastic_net": {"family": "ml", "traits": ["linear_path"], "reason": "linear in the window", "planned": false},
@@ -68,14 +113,12 @@
   "kernel_ridge": {"family": "ml", "traits": ["kernel"], "reason": "kernel ridge regression with a radial kernel", "planned": false},
   "regime_gated_ridge": {"family": "ml", "traits": ["regime_gate"], "reason": "two ridge experts weighted by a filtered regime probability (section 10.8); the data-dependent weights leave no single linear term", "planned": true},
   "regime_gated_gbm": {"family": "ml", "traits": ["regime_gate", "tree_ensemble"], "reason": "two boosted-tree experts weighted by a filtered regime probability (section 10.8)", "planned": true},
-  "tfidf_logit": {"family": "ml", "traits": ["linear_path"], "reason": "logistic regression on TF-IDF features (T15)", "planned": true},
-  "tfidf_svm": {"family": "ml", "traits": ["linear_path"], "reason": "linear support vector machine on TF-IDF features (T15)", "planned": true},
-  "tfidf_gbm": {"family": "ml", "traits": ["tree_ensemble"], "reason": "boosted trees on TF-IDF features (T15)", "planned": true},
-
+  "tfidf_logit": {"family": "ml", "traits": ["linear_path"], "reason": "logistic regression on TF-IDF features and the lexicon shares (textmodels.py, code name tfidf_logistic)", "planned": false},
+  "tfidf_svm": {"family": "ml", "traits": ["linear_path"], "reason": "linear SVM on TF-IDF features and the lexicon shares, Platt-scaled (textmodels.py)", "planned": false},
+  "tfidf_gbm": {"family": "ml", "traits": ["tree_ensemble"], "reason": "LightGBM on TF-IDF features and the lexicon shares (textmodels.py, code name tfidf_boosting)", "planned": false},
   "ridge_pc4": {"family": "compressed", "traits": ["linear_path"], "reason": "ridge on four principal components, a linear map of the window", "planned": false},
   "xgboost_pc4": {"family": "compressed", "traits": ["tree_ensemble"], "reason": "boosted trees on four principal components", "planned": false},
   "mlp_pc4": {"family": "compressed", "traits": [], "reason": "a small perceptron on four principal components", "planned": false},
-
   "mlp": {"family": "deep", "traits": [], "reason": "fully connected layers on the flattened window", "planned": false},
   "deep_mlp": {"family": "deep", "traits": [], "reason": "deeper fully connected layers with layer normalisation", "planned": false},
   "res_mlp": {"family": "deep", "traits": ["linear_path"], "reason": "a linear embedding followed by identity-skip residual blocks with no final normalisation, so a linear map reaches the head", "planned": false},
@@ -98,19 +141,25 @@
   "transformer": {"family": "deep", "traits": ["attention"], "reason": "pre-norm transformer over time steps with a final layer norm (no linear path)", "planned": false},
   "s4d": {"family": "deep", "traits": ["state_space"], "reason": "diagonal state-space layers with a fixed step", "planned": false},
   "ssm_selective": {"family": "deep", "traits": ["state_space"], "reason": "diagonal state-space layers whose step depends on the input (the Mamba idea); not a regime gate", "planned": false},
-  "text_cnn": {"family": "deep", "traits": ["convolution"], "reason": "convolutions over word embeddings trained from scratch (T15)", "planned": true},
-  "text_bilstm": {"family": "deep", "traits": ["recurrent"], "reason": "bidirectional LSTM over word embeddings trained from scratch (T15)", "planned": true},
-  "text_transformer": {"family": "deep", "traits": ["attention"], "reason": "small transformer trained from scratch (T15)", "planned": true},
-
+  "text_cnn": {"family": "deep", "traits": ["convolution", "multiscale", "linear_path"], "reason": "word embeddings from scratch, parallel convolutions of widths 3, 4 and 5, max-pooled (textmodels.py, code name cnn); its linear head reads the lexicon shares directly, a linear term in an input", "planned": false},
+  "text_bilstm": {"family": "deep", "traits": ["recurrent", "linear_path"], "reason": "bidirectional LSTM over word embeddings from scratch, mean and max pooled (textmodels.py, code name bilstm); its linear head reads the lexicon shares directly, a linear term in an input", "planned": false},
+  "text_transformer": {"family": "deep", "traits": ["attention", "linear_path"], "reason": "small transformer over word embeddings from scratch, mean pooled (textmodels.py, code name transformer); its linear head reads the lexicon shares directly, a linear term in an input", "planned": false},
   "hybrid_mlp": {"family": "hybrid", "traits": [], "reason": "MLP encoder, qubit bottleneck, circuit", "planned": false},
   "hybrid_gru": {"family": "hybrid", "traits": ["recurrent"], "reason": "GRU encoder, qubit bottleneck, circuit", "planned": false},
   "hybrid_lstm": {"family": "hybrid", "traits": ["recurrent"], "reason": "LSTM encoder, qubit bottleneck, circuit", "planned": false},
   "hybrid_cnn": {"family": "hybrid", "traits": ["convolution"], "reason": "convolutional encoder, qubit bottleneck, circuit", "planned": false},
   "hybrid_tcn": {"family": "hybrid", "traits": ["convolution", "multiscale"], "reason": "TCN encoder, qubit bottleneck, circuit", "planned": false},
   "hybrid_transformer": {"family": "hybrid", "traits": ["attention"], "reason": "transformer encoder, qubit bottleneck, circuit", "planned": false},
-  "text_hybrid": {"family": "hybrid", "traits": null, "reason": "text model with a circuit layer (T15); encoder not yet designed", "planned": true},
-
+  "text_hybrid": {"family": "hybrid", "traits": ["convolution", "multiscale", "linear_path"], "reason": "the text CNN encoder (widths 3, 4, 5), a bottleneck of one angle per qubit and the arena's circuit (textmodels.py, code name hybrid; its classical control hybrid_classical carries these traits); its linear head reads the lexicon shares directly, a linear term in an input", "planned": false},
   "vqc": {"family": "quantum", "traits": [], "reason": "re-uploading circuit on four components, linear readout of its expectations (the circuit is not linear in the inputs)", "planned": false},
-  "quantum_kernel": {"family": "quantum", "traits": ["kernel"], "reason": "kernel ridge with a circuit fidelity kernel", "planned": false}
+  "quantum_kernel": {"family": "quantum", "traits": ["kernel"], "reason": "kernel ridge with a circuit fidelity kernel", "planned": false},
+  "lightgbm_quantile": {"family": "ml", "traits": ["tree_ensemble"], "reason": "LightGBM with the quantile objective on the last days' inputs and the portfolio id (quantilemodels.py)", "planned": false},
+  "lightgbm_poisson": {"family": "ml", "traits": ["tree_ensemble"], "reason": "LightGBM with the Poisson objective (countmodels.py)", "planned": false},
+  "okun_inverse": {"family": "econometric", "traits": ["linear_path"], "reason": "Okun's law read the other way: linear regression of growth on the change of unemployment and the gap (theorymodels.py, T03)", "planned": false},
+  "ppp_reversion": {"family": "econometric", "traits": ["linear_path"], "reason": "linear regression on the gap to the relative-price level (theorymodels.py, T04)", "planned": false},
+  "permanent_income": {"family": "econometric", "traits": ["linear_path"], "reason": "linear regression on 12- and 36-month mean growth (theorymodels.py, T14)", "planned": false},
+  "yield_curve_probit": {"family": "econometric", "traits": ["linear_path"], "reason": "Estrella-Mishkin probit: linear index on the term spread (theorymodels.py, T18)", "planned": false},
+  "markov_switching_logit": {"family": "econometric", "traits": ["linear_path"], "reason": "logit with a linear index on the filtered stress probability; the probability is an input, it does not weight regime forecasts (theorymodels.py, T18)", "planned": false},
+  "debt_identity_regression": {"family": "econometric", "traits": ["linear_path"], "reason": "the debt identity's two terms with estimated weights: a linear regression (theorymodels.py, T10)", "planned": false}
  }
 }
