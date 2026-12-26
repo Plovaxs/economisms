@@ -366,7 +366,9 @@ def test_the_loop_works_through_the_queue_while_the_caller_is_free(session: Loca
     try:
         job = session.submit("inflationcast", small_inflationcast())
         wait_for(lambda: session.get(job.job_id).status == "succeeded", what="the job to finish")
-        assert loop.processed == 1 and loop.alive and loop.last_error is None
+        # the job's status is stored inside work_once, a moment before the loop counts it
+        wait_for(lambda: loop.processed == 1, what="the loop to count the job")
+        assert loop.alive and loop.last_error is None
     finally:
         assert loop.stop()
     assert not loop.alive
