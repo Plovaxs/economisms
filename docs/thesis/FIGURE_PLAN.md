@@ -7,7 +7,12 @@ never by hand.
 `docs/thesis/figures/`; T1, T2, the source table of F2 and the Track L search part of T5 in
 `docs/thesis/TABLES.md`. All come from `python -m prometheus.selection.thesisfigures`, which reads
 panel manifests, the Track T plan and the Track L selection files (validation losses only). The rest
-waits for the Track L evaluation (T3 v2), Track T (F5-F11) and the confirmatory write-up (T4).
+waits for Track T (F5-F11) and the confirmatory write-up (T4).
+
+**Drawn after the Track L evaluation (2026-12-26):** T3 (both versions of the assignments), F12 and
+T6 (L1-L9) and T7 (what 300 search draws changed on the test period against 30), in
+`docs/thesis/RESULTS_TABLES.md` and `docs/thesis/figures/f12_track_l_hypotheses.png`, from
+`python -m prometheus.selection.thesisresults`, which reads only committed result files.
 
 | # | Figure or table | Chapter | Source (when it exists) |
 |---|---|---|---|
@@ -18,6 +23,8 @@ waits for the Track L evaluation (T3 v2), Track T (F5-F11) and the confirmatory 
 | T2 | Model families and how many models each panel can read | Methodology 4 | model registry, panel manifests (`excluded`) |
 | F4 | Validation loss against search draws (Track L: 30 vs 300 vs 3,000) | Results | `docs/arena_v2/manifests/selection_large*/` |
 | T3 | Champion per problem, first and second version of the assignments | Results | `docs/model_selection/assignments.json` (v1, v2) |
+| F12, T6 | Track L hypotheses L1-L9: relative difference, 90% interval, decision after Holm | Results | `docs/arena_v2/results/large_results.json` |
+| T7 | Track L: test loss after 300 draws against 30, per problem and family | Results | `docs/arena_v2/results/large_results.json` |
 | F5 | Champion against the best basic rule per panel: loss ratio with 90% interval | Results | Track T evaluation |
 | F6 | TD and TH decisions across panels (better, worse, equivalent, inconclusive) | Results | Track T evaluation |
 | F7 | What theory adds: TE ablation per panel | Results | Track T evaluation |
