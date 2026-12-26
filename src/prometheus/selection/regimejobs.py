@@ -66,6 +66,23 @@ def position(on: np.ndarray, months: np.ndarray) -> np.ndarray:
     return where
 
 
+def known_values(problem: Any, mine: np.ndarray, on: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Fill grid periods with no target sample from the windows' target channel at lag 0: the
+    value at each sample's decision date, which the sample's own window holds. This restores the
+    dates the split's gap drops (known when the next date is forecast); a period missing from
+    the data is in no window and stays missing."""
+    if problem.target_channel is None:
+        return y
+    decisions = problem.decision_month[mine].astype("datetime64[M]")
+    where = np.searchsorted(on, decisions)
+    inside = (where < len(on)) & (on[np.minimum(where, len(on) - 1)] == decisions)
+    out = y.copy()
+    known = problem.windows[mine, -1, problem.target_channel]
+    empty = inside & np.isnan(out[np.minimum(where, len(on) - 1)])
+    out[where[empty]] = known[empty]
+    return out
+
+
 def _rows(problem: Any) -> np.ndarray:
     return np.sort(np.concatenate([problem.train, problem.validation]))
 
@@ -99,6 +116,7 @@ def ms_ar(problem: Any, frequency: str) -> tuple[np.ndarray, dict[str, Any]]:
         on = grid(months.min() - np.timedelta64(step, "M"), months.max(), step)
         y = np.full(len(on), np.nan)
         y[position(on, months)] = problem.target[mine]
+        y = known_values(problem, mine, on, y)
         own_train = mine[train[mine]]
         mean = float(np.mean(problem.target[own_train])) if len(own_train) else 0.0
         last_train = (

@@ -55,31 +55,31 @@ Written by `python -m prometheus.selection.thesisfigures` from the panel manifes
 
 ## T2. Models fitted per panel in Track T
 
-| Panel | reference | econometric | regime | count | quantile | text | ml | compressed | deep | deep_count | deep_quantile | hybrid | quantum | Jobs |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T01 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| T02 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| T03 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| T04 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| T05 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| T06 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| T07 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| T08_cut | 1 | 2 |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
-| T08_hike | 1 | 2 |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
-| T09 | 1 | 2 |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
-| T09_lv | 1 | 2 |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
-| T10 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| T11 | 1 | 2 |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
-| T12 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| T13 | 1 |  |  | 3 |  |  |  |  |  | 27 |  |  |  | 31 |
-| T14 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| T15 |  |  |  |  |  | 8 |  |  |  |  |  |  |  | 8 |
-| T16 |  |  |  |  | 4 |  |  |  |  |  | 54 |  |  | 58 |
-| T18 | 1 | 2 |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
-| T19 | 1 |  | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 48 |
-| all | 18 | 12 | 33 | 3 | 4 | 8 | 187 | 51 | 356 | 27 | 54 | 102 | 34 | 889 |
+| Panel | reference | econometric | regime | univariate | count | quantile | text | ml | compressed | deep | deep_count | deep_quantile | hybrid | quantum | Jobs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T01 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| T02 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| T03 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| T04 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| T05 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| T06 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| T07 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| T08_cut | 1 | 2 |  |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
+| T08_hike | 1 | 2 |  |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
+| T09 | 1 | 2 |  |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
+| T09_lv | 1 | 2 |  |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
+| T10 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| T11 | 1 | 2 |  |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
+| T12 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| T13 | 1 |  |  |  | 3 |  |  |  |  |  | 27 |  |  |  | 31 |
+| T14 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| T15 |  |  |  |  |  |  | 8 |  |  |  |  |  |  |  | 8 |
+| T16 |  |  |  |  |  | 4 |  |  |  |  |  | 54 |  |  | 58 |
+| T18 | 1 | 2 |  |  |  |  |  | 11 | 3 | 19 |  |  | 6 | 2 | 44 |
+| T19 | 1 |  | 3 | 3 |  |  |  | 11 | 3 | 22 |  |  | 6 | 2 | 51 |
+| all | 18 | 12 | 33 | 33 | 3 | 4 | 8 | 187 | 51 | 356 | 27 | 54 | 102 | 34 | 922 |
 
-Left out of the plan: T17: an evaluation of N2 and N3 forecasts through the allocation rule, not a search; ar, arima, ets: they read Problem.values, which the panels do not fill.
+Left out of the plan: T17: an evaluation of N2 and N3 forecasts through the allocation rule, not a search; garch family for T05: the panel holds monthly realised volatility, not daily returns (Problem.daily is empty); the HAR theory model is its volatility model.
 
 ## T5 (Track L search). Compute by family
 

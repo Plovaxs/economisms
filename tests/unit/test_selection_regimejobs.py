@@ -9,65 +9,9 @@ import numpy as np
 import pytest
 
 from prometheus.arena.v2 import problems
-from prometheus.arena.v2.problems import Problem
 from prometheus.selection import gated, trackt
 from prometheus.selection import regimejobs as rj
-
-
-def _switching(n: int, seed: int) -> np.ndarray:
-    rng = np.random.default_rng(seed)
-    state, y = 0, np.zeros(n)
-    for t in range(1, n):
-        if rng.random() < (0.03 if state == 0 else 0.15):
-            state = 1 - state
-        y[t] = (
-            (0.2 if state == 0 else -1.5)
-            + 0.4 * y[t - 1]
-            + rng.normal() * (0.5 if state == 0 else 2.0)
-        )
-    return y
-
-
-def _panel(
-    lengths: tuple[int, ...] = (300, 300, 40), gap: bool = True, start: str = "1990-02"
-) -> Problem:
-    """Series of monthly targets; the window's one channel holds the target's past values."""
-    target, series, months = [], [], []
-    for s, n in enumerate(lengths):
-        y = _switching(n + 1, s)
-        keep = np.ones(n, dtype=bool)
-        if gap and s == 0:
-            keep[150] = False  # a missing target period
-        target.append(y[1:][keep])
-        series.append(np.full(int(keep.sum()), s))
-        months.append((np.datetime64(start, "M") + np.arange(n))[keep])
-    y_all, s_all, m_all = (np.concatenate(a) for a in (target, series, months))
-    n_rows = len(y_all)
-    windows = np.zeros((n_rows, 3, 1))
-    windows[:, -1, 0] = np.roll(y_all, 1)
-    rows = np.arange(n_rows)
-    cut_v, cut_t = np.datetime64("2005-01", "M"), np.datetime64("2010-01", "M")
-    return Problem(
-        name="synthetic",
-        title="synthetic",
-        track="N",
-        kind="regression",
-        channel_names=("past",),
-        scaled_channels=(True,),
-        windows=windows,
-        static=np.zeros((n_rows, 0)),
-        target=y_all,
-        series=s_all,
-        series_names=tuple(f"s{i}" for i in range(len(lengths))),
-        decision_month=m_all - np.timedelta64(1, "M"),
-        target_month=m_all,
-        train=rows[m_all < cut_v],
-        validation=rows[(m_all >= cut_v) & (m_all < cut_t)],
-        test=rows[m_all >= cut_t],
-        basic={},
-        lookbacks=(1, 3),
-        target_channel=0,
-    )
+from tests.unit import regime_synthetic
 
 
 def test_grid_and_positions() -> None:
@@ -81,14 +25,14 @@ def test_grid_and_positions() -> None:
 
 
 def test_ms_ar_forecasts_every_row_and_falls_back_where_it_must() -> None:
-    development = problems.development(_panel())
+    development = problems.development(regime_synthetic.panel())
     forecast, record = rj.ms_ar(development, "M")
     rows = np.sort(np.concatenate([development.train, development.validation]))
     assert np.isfinite(forecast[rows]).all()
     assert record["series"]["s0"]["fitted"] and record["series"]["s1"]["fitted"]
     assert record["series"]["s2"] == {"fitted": False}  # 40 values: too short
     s2 = rows[development.series[rows] == 2]
-    assert record["fallback_rows"] >= len(s2) + 1  # the short series and the gap's next sample
+    assert record["fallback_rows"] >= len(s2)
     own_mean = development.target[development.train][
         development.series[development.train] == 2
     ].mean()
@@ -97,7 +41,7 @@ def test_ms_ar_forecasts_every_row_and_falls_back_where_it_must() -> None:
 
 def test_ms_ar_uses_no_later_data() -> None:
     """Changing a validation target changes no forecast made before it."""
-    development = problems.development(_panel(gap=False))
+    development = problems.development(regime_synthetic.panel(gap=False))
     before, _ = rj.ms_ar(development, "M")
     later = development.validation[development.series[development.validation] == 0][-5]
     changed = development.target.copy()
@@ -109,7 +53,7 @@ def test_ms_ar_uses_no_later_data() -> None:
 
 
 def test_gates_are_probabilities_read_at_the_decision_date() -> None:
-    development = problems.development(_panel())
+    development = problems.development(regime_synthetic.panel())
     g, record = rj.gates(development, "M")
     rows = np.sort(np.concatenate([development.train, development.validation]))
     assert np.all((g[rows] >= 0) & (g[rows] <= 1))
@@ -119,14 +63,16 @@ def test_gates_are_probabilities_read_at_the_decision_date() -> None:
 
 
 def test_gate_refuses_a_pooled_target_too_short() -> None:
-    development = problems.development(_panel(lengths=(60,), gap=False, start="2002-01"))
+    development = problems.development(
+        regime_synthetic.panel(lengths=(60,), gap=False, start="2002-01")
+    )
     with pytest.raises(rj.RegimeJobError, match="too short"):
         rj.gates(development, "M")
 
 
 @pytest.mark.parametrize("model", ["ms_ar", "regime_gated_ridge", "regime_gated_gbm"])
 def test_run_scores_on_validation(model: str) -> None:
-    development = problems.development(_panel())
+    development = problems.development(regime_synthetic.panel())
     out = rj.run(development, model, "M", trials=3)
     assert np.isfinite(out["validation_loss"])
     if model != "ms_ar":
@@ -137,8 +83,8 @@ def test_run_refuses_a_test_part_unknown_models_and_failed_searches(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     with pytest.raises(rj.RegimeJobError, match="without its test part"):
-        rj.run(_panel(), "ms_ar", "M", 1)
-    development = problems.development(_panel())
+        rj.run(regime_synthetic.panel(), "ms_ar", "M", 1)
+    development = problems.development(regime_synthetic.panel())
     with pytest.raises(rj.RegimeJobError, match="unknown regime model"):
         rj.run(development, "ridge", "M", 1)
 
@@ -161,7 +107,24 @@ def test_the_plan_adds_regime_jobs_to_regression_panels_only() -> None:
 
 
 def test_execute_dispatches_regime_jobs(monkeypatch: pytest.MonkeyPatch) -> None:
-    development = problems.development(_panel())
+    development = problems.development(regime_synthetic.panel())
     monkeypatch.setattr(trackt, "load", lambda panel: development)
     out = trackt.execute({"panel": "X", "kind": "regime", "model": "ms_ar", "frequency": "M"})
     assert np.isfinite(out["validation_loss"])
+
+
+def test_known_values_restore_the_split_gap_but_not_missing_data() -> None:
+    development = problems.development(regime_synthetic.panel())
+    rows = np.sort(np.concatenate([development.train, development.validation]))
+    mine = rows[development.series[rows] == 0]
+    months = development.target_month[mine].astype("datetime64[M]")
+    on = rj.grid(months.min(), months.max(), 1)
+    y = np.full(len(on), np.nan)
+    y[rj.position(on, months)] = development.target[mine]
+    filled = rj.known_values(development, mine, on, y)
+    split_gap = rj.position(on, np.array(["2005-01"], dtype="datetime64[M]"))[0]
+    assert np.isnan(y[split_gap]) and np.isfinite(filled[split_gap])
+    missing = np.isnan(filled)
+    assert missing.sum() == 1  # month 151 of the series: in no window
+    no_channel = dataclasses.replace(development, target_channel=None)
+    assert np.array_equal(rj.known_values(no_channel, mine, on, y), y, equal_nan=True)

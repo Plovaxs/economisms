@@ -61,6 +61,7 @@ ORDER = {
     "reference": 0,
     "econometric": 1,
     "regime": 1,
+    "univariate": 1,
     "count": 1,
     "quantile": 1,
     "text": 2,
@@ -121,7 +122,7 @@ def _deep_targets(target_channel: int | None) -> tuple[str, ...]:
 
 def jobs_for(entry: Mapping[str, Any]) -> list[dict[str, Any]]:
     """The jobs of one panel, from its manifest."""
-    from prometheus.selection import countmodels, quantilemodels, regimejobs, textmodels
+    from prometheus.selection import countmodels, quantilemodels, regimejobs, textmodels, tsjobs
 
     panel = str(entry["panel"])
     samples = entry["samples"]
@@ -148,6 +149,11 @@ def jobs_for(entry: Mapping[str, Any]) -> list[dict[str, Any]]:
         return jobs
     if entry.get("kind") == "classification":
         jobs += [{**base, "kind": "econometric", "model": m} for m in ("logit", "probit")]
+    if tsjobs.applies(entry):  # section 3: AR, ARIMA, ETS
+        jobs += [
+            {**base, "kind": "univariate", "model": m, "frequency": str(entry["frequency"])}
+            for m in tsjobs.MODELS
+        ]
     if regimejobs.applies(entry):  # PROTOCOL_ATLAS 10.3 and 10.8
         frequency = str(entry["frequency"])
         jobs += [
@@ -178,7 +184,8 @@ def plan(manifests: Path | None = None) -> dict[str, Any]:
         "max_workers": MAX_WORKERS,
         "left_out": {
             **LEFT_OUT,
-            "ar, arima, ets": "they read Problem.values, which the panels do not fill",
+            "garch family for T05": "the panel holds monthly realised volatility, not daily "
+            "returns (Problem.daily is empty); the HAR theory model is its volatility model",
         },
         "jobs": jobs,
     }
@@ -323,6 +330,7 @@ def execute(job: Mapping[str, Any], *, journals: Path = JOURNALS) -> dict[str, A
         quantilemodels,
         regimejobs,
         textmodels,
+        tsjobs,
     )
 
     panel, kind, model = str(job["panel"]), str(job["kind"]), str(job["model"])
@@ -338,6 +346,8 @@ def execute(job: Mapping[str, Any], *, journals: Path = JOURNALS) -> dict[str, A
         return {"validation_loss": loss, "best": chosen, "trials": tried}
     if kind == "regime":
         return regimejobs.run(built, model, str(job["frequency"]), trials)
+    if kind == "univariate":
+        return tsjobs.run(built, model, str(job["frequency"]))
     if kind in ("count", "quantile"):
         module: Any = countmodels if kind == "count" else quantilemodels
         if model.startswith("lightgbm"):
